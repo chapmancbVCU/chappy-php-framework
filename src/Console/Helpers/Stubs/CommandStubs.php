@@ -24,7 +24,7 @@ use Symfony\Component\Console\Input\InputOption;
 /**
  * Undocumented class
  */
-class FooCommand extends ConsoleCommand {
+class {$commandName}Command extends ConsoleCommand {
     /**
      * Configures the command.
      *
