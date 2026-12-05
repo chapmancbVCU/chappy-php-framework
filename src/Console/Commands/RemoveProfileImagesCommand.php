@@ -4,6 +4,7 @@ namespace Console\Commands;
 
 use Console\ConsoleCommand;
 use Console\Helpers\ProfileImageDir;
+use Console\Helpers\Tools;
 
 /**
  * Run this after performing the migrate:refresh command to delete all 
@@ -30,6 +31,11 @@ class RemoveProfileImagesCommand extends ConsoleCommand
      */
     protected function handle(): int
     {
+        if(Tools::isProduction()) {
+            console_info("Cannot run operation in production mode.  Cancelling operation...");
+            return self::SUCCESS;
+        }
+
         $message = "Are you sure you want to delete all profile images? (y/n)";
         if(ProfileImageDir::confirm($message, $this->question())) {
             return ProfileImageDir::rmdirProfileImageDirectories();
