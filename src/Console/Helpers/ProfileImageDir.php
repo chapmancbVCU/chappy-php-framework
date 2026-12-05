@@ -25,6 +25,8 @@ class ProfileImageDir extends Console {
         $it = new RecursiveDirectoryIterator(self::IMAGES_PATH, RecursiveDirectoryIterator::SKIP_DOTS);
         $files = new RecursiveIteratorIterator($it,
                      RecursiveIteratorIterator::CHILD_FIRST);
+
+        $response = false;
         foreach($files as $file) {
             if ($file->isDir()){
                 $response = rmdir($file->getPathname());
