@@ -278,20 +278,27 @@ class Uploads {
      * @param string $path Directory where file will exist when uploaded.
      * @param string $uploadName The actual name for the file when uploaded.
      * @param string $fileName The temporary file name.
-     * @return void
+     * @return bool True if successful, otherwise false.
      */
-    public function upload(string $path, string $uploadName, string $fileName): void {
+    public function upload(string $path, string $uploadName, string $fileName): bool {
         info("Attempting to upload file: $uploadName | Path: $path");
-        if (!file_exists($path)) {
-            mkdir($path);
+
+        $base = rtrim($this->_bucket, '/\\');
+        $dir  = ($base === '' ? '' : $base . DS) . trim($path, '/\\');
+
+        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
+            error("File upload failed: Could not create directory $dir");
+            return false;
         }
-        
-        $destination = $this->_bucket.$path.$uploadName;
-        if(move_uploaded_file($fileName, $destination)) {
+
+        $destination = $dir . DS . $uploadName;
+        if (move_uploaded_file($fileName, $destination)) {
             info("File uploaded successfully: $uploadName | Destination: $destination");
-        } else {
-            error("File upload failed: Could not move $uploadName to $destination");
+            return true;
         }
+
+        error("File upload failed: Could not move $uploadName to $destination");
+        return false;
     }
 
     /**
