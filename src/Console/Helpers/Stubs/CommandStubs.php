@@ -15,7 +15,7 @@ class CommandStubs {
     public static function commandTemplate(string $commandName): string {
         return <<<PHP
 <?php
-namespace App\Lib\Console\Commands;
+namespace App\Console\Commands;
 
 use Console\ConsoleCommand;
 use Symfony\Component\Console\Input\InputArgument;
@@ -57,7 +57,7 @@ PHP;
     public static function helperTemplate(string $helperName): string {
         return <<<PHP
 <?php
-namespace App\Lib\Console\Helpers;
+namespace App\Console\Helpers;
 
 use Symfony\Component\Console\Command\Command;
 
