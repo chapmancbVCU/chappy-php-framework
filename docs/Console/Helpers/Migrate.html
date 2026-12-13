@@ -762,6 +762,17 @@ when in production mode.</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_removeDuplicateAdminEntries">removeDuplicateAdminEntries</a>()
+        
+                                            <p><p>Checks for duplicate &quot;Admin&quot; acl entries during migration and removes
+them.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;int
                 </div>
                 <div class="col-md-8">
@@ -2705,7 +2716,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_batchExists">
-        <div class="location">at line 32</div>
+        <div class="location">at line 33</div>
         <code>        static        private    bool
     <strong>batchExists</strong>(int $batch)
         </code>
@@ -2747,7 +2758,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_confirmDropAllTables">
-        <div class="location">at line 47</div>
+        <div class="location">at line 48</div>
         <code>        static            mixed
     <strong>confirmDropAllTables</strong>(<a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question)
         </code>
@@ -2789,7 +2800,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_confirmMigrationInProduction">
-        <div class="location">at line 59</div>
+        <div class="location">at line 60</div>
         <code>        static            mixed
     <strong>confirmMigrationInProduction</strong>(<a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question)
         </code>
@@ -2832,7 +2843,7 @@ when in production mode.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_dropAllTables">
-        <div class="location">at line 69</div>
+        <div class="location">at line 70</div>
         <code>        static            int
     <strong>dropAllTables</strong>()
         </code>
@@ -2864,7 +2875,7 @@ when in production mode.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_migrate">
-        <div class="location">at line 102</div>
+        <div class="location">at line 103</div>
         <code>        static            int
     <strong>migrate</strong>()
         </code>
@@ -2896,7 +2907,7 @@ when in production mode.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_refresh">
-        <div class="location">at line 174</div>
+        <div class="location">at line 176</div>
         <code>        static            int
     <strong>refresh</strong>(<abbr title="Console\Helpers\bool|int">bool|int</abbr> $step = false)
         </code>
@@ -2938,8 +2949,41 @@ back.  When set to false all tables are dropped one by one.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_removeDuplicateAdminEntries">
+        <div class="location">at line 230</div>
+        <code>        static        private    void
+    <strong>removeDuplicateAdminEntries</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Checks for duplicate &quot;Admin&quot; acl entries during migration and removes
+them.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_rollback">
-        <div class="location">at line 229</div>
+        <div class="location">at line 254</div>
         <code>        static            int
     <strong>rollback</strong>(<abbr title="Console\Helpers\string|int|bool">string|int|bool</abbr> $batch = false)
         </code>
@@ -2982,7 +3026,7 @@ that we want to roll back latest batch of migrations.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_rollbackStep">
-        <div class="location">at line 277</div>
+        <div class="location">at line 302</div>
         <code>        static            int
     <strong>rollbackStep</strong>(<abbr title="Console\Helpers\string|int">string|int</abbr> $step)
         </code>
@@ -3024,7 +3068,7 @@ that we want to roll back latest batch of migrations.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_status">
-        <div class="location">at line 290</div>
+        <div class="location">at line 315</div>
         <code>        static            int
     <strong>status</strong>()
         </code>
@@ -3056,7 +3100,7 @@ that we want to roll back latest batch of migrations.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_step">
-        <div class="location">at line 346</div>
+        <div class="location">at line 371</div>
         <code>        static        private    <abbr title="Console\Helpers\bool|int">bool|int</abbr>
     <strong>step</strong>(string $klassNamespace, <abbr title="Console\Helpers\bool|int">bool|int</abbr> $step = false)
         </code>
@@ -3106,7 +3150,7 @@ when no number of steps is provided.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_tableCount">
-        <div class="location">at line 367</div>
+        <div class="location">at line 392</div>
         <code>        static        private    int
     <strong>tableCount</strong>()
         </code>

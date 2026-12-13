@@ -900,7 +900,7 @@ then warnings are presented to the user.</p></dd><dt><a href="Core/Lib/Database/
 <abbr title="Core\Lib\Database\Factories\ProfileImageFactory">ProfileImageFactory</abbr>::definition</a>() &mdash; <em>Method in class <a href="Core/Lib/Database/Factories/ProfileImageFactory.html"><abbr title="Core\Lib\Database\Factories\ProfileImageFactory">ProfileImageFactory</abbr></a></em></dt>
                     <dd><p>Define the model's default state.</p></dd><dt><a href="Core/Lib/Database/Factories/UserFactory.html#method_definition">
 <abbr title="Core\Lib\Database\Factories\UserFactory">UserFactory</abbr>::definition</a>() &mdash; <em>Method in class <a href="Core/Lib/Database/Factories/UserFactory.html"><abbr title="Core\Lib\Database\Factories\UserFactory">UserFactory</abbr></a></em></dt>
-                    <dd><p>Define the model's default state.</p></dd><dt><a href="Core/Lib/Database/Factories/UserFactory.html#method_deleted">
+                    <dd><p>Definition for UsersFactory.</p></dd><dt><a href="Core/Lib/Database/Factories/UserFactory.html#method_deleted">
 <abbr title="Core\Lib\Database\Factories\UserFactory">UserFactory</abbr>::deleted</a>() &mdash; <em>Method in class <a href="Core/Lib/Database/Factories/UserFactory.html"><abbr title="Core\Lib\Database\Factories\UserFactory">UserFactory</abbr></a></em></dt>
                     <dd><p>Overrides default value for deleted.</p></dd><dt><a href="Core/Lib/Database/Factory.html#method_definition">
 <abbr title="Core\Lib\Database\Factory">Factory</abbr>::definition</a>() &mdash; <em>Method in class <a href="Core/Lib/Database/Factory.html"><abbr title="Core\Lib\Database\Factory">Factory</abbr></a></em></dt>
@@ -3052,7 +3052,10 @@ has been processed the contents for the controller class is returned.</p></dd><d
                     <dd><p>Asks user which type of controller they want generated and returns
 requested version's contents.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_refresh">
 <abbr title="Console\Helpers\Migrate">Migrate</abbr>::refresh</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
-                    <dd><p>Performs refresh operation.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_rollback">
+                    <dd><p>Performs refresh operation.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_removeDuplicateAdminEntries">
+<abbr title="Console\Helpers\Migrate">Migrate</abbr>::removeDuplicateAdminEntries</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
+                    <dd><p>Checks for duplicate &quot;Admin&quot; acl entries during migration and removes
+them.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_rollback">
 <abbr title="Console\Helpers\Migrate">Migrate</abbr>::rollback</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
                     <dd><p>Performs roll back operation</p></dd><dt><a href="Console/Helpers/Migrate.html#method_rollbackStep">
 <abbr title="Console\Helpers\Migrate">Migrate</abbr>::rollbackStep</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
@@ -4219,8 +4222,9 @@ class, and notifiable id) to aid logging and retries.</p></dd><dt><a href="Core/
                     <dd><p>Constructor for Faker class.  Should be called by any child class that
 overrides this constructor.</p></dd><dt><a href="Core/Lib/Database/Factories/UserFactory.html#method___construct">
 <abbr title="Core\Lib\Database\Factories\UserFactory">UserFactory</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Core/Lib/Database/Factories/UserFactory.html"><abbr title="Core\Lib\Database\Factories\UserFactory">UserFactory</abbr></a></em></dt>
-                    <dd><p>Constructor for Faker class.  Should be called by any child class that
-overrides this constructor.</p></dd><dt><a href="Core/Lib/Database/Factory.html#method___construct">
+                    <dd><p>Sets the model to the application's configured user model so created
+records are instances of <code>App\Models\Users</code> (or whatever
+<code>auth.user_model</code> points to), not the base User class.</p></dd><dt><a href="Core/Lib/Database/Factory.html#method___construct">
 <abbr title="Core\Lib\Database\Factory">Factory</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Core/Lib/Database/Factory.html"><abbr title="Core\Lib\Database\Factory">Factory</abbr></a></em></dt>
                     <dd><p>Constructor for Faker class.  Should be called by any child class that
 overrides this constructor.</p></dd><dt>$<a href="Core/Lib/Database/Migration.html#property__db">

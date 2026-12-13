@@ -278,7 +278,7 @@ presentable to user during validation.</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
-                    void
+                    bool
                 </div>
                 <div class="col-md-8">
                     <a href="#method_upload">upload</a>(string $path, string $uploadName, string $fileName)
@@ -724,7 +724,7 @@ Uploads::MULTIPLE for multiple file uploads.</p></td>
                     <div class="method-item">
                     <h3 id="method_upload">
         <div class="location">at line 283</div>
-        <code>                    void
+        <code>                    bool
     <strong>upload</strong>(string $path, string $uploadName, string $fileName)
         </code>
     </h3>
@@ -761,8 +761,8 @@ Uploads::MULTIPLE for multiple file uploads.</p></td>
 
                     <table class="table table-condensed">
         <tr>
-            <td>void</td>
-            <td></td>
+            <td>bool</td>
+            <td><p>True if successful, otherwise false.</p></td>
         </tr>
     </table>
 
@@ -775,7 +775,7 @@ Uploads::MULTIPLE for multiple file uploads.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_validates">
-        <div class="location">at line 303</div>
+        <div class="location">at line 310</div>
         <code>                    bool|array
     <strong>validates</strong>()
         </code>
@@ -808,7 +808,7 @@ we return the $_errors array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_validateFileType">
-        <div class="location">at line 312</div>
+        <div class="location">at line 319</div>
         <code>            protected        void
     <strong>validateFileType</strong>()
         </code>
@@ -840,7 +840,7 @@ we return the $_errors array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_validateSize">
-        <div class="location">at line 350</div>
+        <div class="location">at line 357</div>
         <code>            protected        void
     <strong>validateSize</strong>()
         </code>
