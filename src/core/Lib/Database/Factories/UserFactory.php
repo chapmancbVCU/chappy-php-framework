@@ -44,13 +44,14 @@ class UserFactory extends Factory {
         $max = max($min, (int) env('PW_MAX_LENGTH') - 5);
         $tempPassword = $this->faker->password($min, $max);
         $tempPassword .= $this->append();
-    
+        $cleanPassword  = str_replace(":", "*", $tempPassword);
+        
         return [
             'username' => $this->faker->userName() . $this->append(),
             'email' => $this->faker->safeEmail(),
             'acl' => json_encode([""]),
-            'password' => $tempPassword,
-            'confirm' => $tempPassword,
+            'password' => $cleanPassword,
+            'confirm' => $cleanPassword,
             'fname' => $this->faker->firstName(),
             'lname' => $this->faker->lastName(),
             'description' => $this->faker->sentence(3),
