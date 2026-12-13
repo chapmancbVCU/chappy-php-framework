@@ -147,7 +147,7 @@ class ACLService {
      */
     public static function setAclAtRegistration(): string {
         if(Auth::userModel()::findTotal() == 0) {
-            return '["Admin"]';
+            return '["Admin", "DBInspector"]';
         }
         return '[""]';
     }

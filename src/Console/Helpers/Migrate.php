@@ -162,7 +162,8 @@ class Migrate extends Console {
             console_info('Migrations completed.  Check console logging for any warnings.');
         }
 
-        Self::removeDuplicateAdminEntries();
+        Self::removeDuplicateACLEntries("Admin");
+        Self::removeDuplicateACLEntries("DBInspector");
         return Command::SUCCESS;
     }
     
@@ -227,20 +228,20 @@ class Migrate extends Console {
      *
      * @return void
      */
-    private static function removeDuplicateAdminEntries(): void {
-        $adminAcls = ACL::find([
+    private static function removeDuplicateACLEntries(string $acl): void {
+        $acls = ACL::find([
             'conditions' => 'acl = ?',
-            'bind' => ['Admin']
+            'bind' => [$acl]
         ]);
 
-        if(sizeof($adminAcls) > 1) {
-            console_debug("Found duplicate Admin ACL entries.  Removing duplicates...");
-            array_shift($adminAcls);
-            foreach($adminAcls as $admin) {
-                $admin->delete();
+        if(sizeof($acls) > 1) {
+            console_debug("Found duplicate {$acl} ACL entries.  Removing duplicates...");
+            array_shift($acls);
+            foreach($acls as $newAcl) {
+                $newAcl->delete();
             }
         } else {
-            console_debug("No duplicate Admin ACL entries found");
+            console_debug("No duplicate {$acl} ACL entries found");
         }
     }
 

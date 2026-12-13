@@ -47,6 +47,7 @@ abstract class Migration {
         $timestamp = DateTime::timeStamps();
         if($table == 'acl') {
             $this->_db->insert('acl', ['acl' => 'Admin', 'deleted' => 0, 'created_at' => $timestamp, 'updated_at' => $timestamp]);
+            $this->_db->insert('acl', ['acl' => 'DBInspector', 'deleted' => 0, 'created_at' => $timestamp, 'updated_at' => $timestamp]);
         }
     }
 
