@@ -12,6 +12,7 @@ use Core\Lib\Utilities\Str;
 use Core\Lib\Database\Migration;
 use Console\Helpers\MigrationStatus;
 use Core\Lib\Logging\Logger;
+use Core\Models\ACL;
 use Symfony\Component\Console\Command\Command;
 
 /**
@@ -161,6 +162,7 @@ class Migrate extends Console {
             console_info('Migrations completed.  Check console logging for any warnings.');
         }
 
+        Self::removeDuplicateAdminEntries();
         return Command::SUCCESS;
     }
     
@@ -218,6 +220,29 @@ class Migrate extends Console {
         console_info('All tables have been dropped.');
         return Command::SUCCESS;
     }  
+
+    /**
+     * Checks for duplicate "Admin" acl entries during migration and removes 
+     * them.
+     *
+     * @return void
+     */
+    private static function removeDuplicateAdminEntries(): void {
+        $adminAcls = ACL::find([
+            'conditions' => 'acl = ?',
+            'bind' => ['Admin']
+        ]);
+
+        if(sizeof($adminAcls) > 1) {
+            console_debug("Found duplicate Admin ACL entries.  Removing duplicates...");
+            array_shift($adminAcls);
+            foreach($adminAcls as $admin) {
+                $admin->delete();
+            }
+        } else {
+            console_debug("No duplicate Admin ACL entries found");
+        }
+    }
 
     /**
      * Performs roll back operation
