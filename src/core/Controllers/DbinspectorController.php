@@ -143,7 +143,7 @@ class DbinspectorController extends Controller {
      */
     private function audit(string $action, string $table = '', string $term = ''): void {
         $user = AuthService::currentUser();
-        info(sprintf(
+        warning(sprintf(
             '[db-inspector] user=%s action=%s table=%s q=%s ip=%s',
             $user->username ?? 'unknown',
             $action,
