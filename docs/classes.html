@@ -791,6 +791,11 @@ authentication.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                    <a href="Core/Controllers/DbinspectorController.html"><abbr title="Core\Controllers\DbinspectorController">DbinspectorController</abbr></a>    </div>
+                <div class="col-md-6"><p>Read-only database inspector.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                     <a href="Core/Controllers/HomeController.html"><abbr title="Core\Controllers\HomeController">HomeController</abbr></a>    </div>
                 <div class="col-md-6"><p>Implements support for our Home controller.  Functions found in this class
 will support tasks related to the home page.</p></div>
@@ -1028,6 +1033,50 @@ them, and verify a principal's credentials without re-fetching it.</p></div>
                 <div class="col-md-6">
                     <a href="Core/Lib/Database/Factory.html"><abbr title="Core\Lib\Database\Factory">Factory</abbr></a>    </div>
                 <div class="col-md-6"><p>Base abstract class for all factory classes.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Database/Inspector/ColumnInfo.html"><abbr title="Core\Lib\Database\Inspector\ColumnInfo">ColumnInfo</abbr></a>    </div>
+                <div class="col-md-6"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Database/Inspector/ForeignKey.html"><abbr title="Core\Lib\Database\Inspector\ForeignKey">ForeignKey</abbr></a>    </div>
+                <div class="col-md-6"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Database/Inspector/IndexInfo.html"><abbr title="Core\Lib\Database\Inspector\IndexInfo">IndexInfo</abbr></a>    </div>
+                <div class="col-md-6"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Database/Inspector/MySqlSchemaInspector.html"><abbr title="Core\Lib\Database\Inspector\MySqlSchemaInspector">MySqlSchemaInspector</abbr></a>    </div>
+                <div class="col-md-6"><p>MySQL / MariaDB inspector backed by information_schema. Every query is
+scoped to DATABASE(), so it can only see the app's own schema.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                                            <em><a href="Core/Lib/Database/Inspector/SchemaInspector.html"><abbr title="Core\Lib\Database\Inspector\SchemaInspector">SchemaInspector</abbr></a></em>
+                        </div>
+                <div class="col-md-6"><p>Read-only view of a database schema. One implementation per PDO driver.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Database/Inspector/SchemaInspectorFactory.html"><abbr title="Core\Lib\Database\Inspector\SchemaInspectorFactory">SchemaInspectorFactory</abbr></a>    </div>
+                <div class="col-md-6"><p>Builds the inspector for the configured connection.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Database/Inspector/SqliteSchemaInspector.html"><abbr title="Core\Lib\Database\Inspector\SqliteSchemaInspector">SqliteSchemaInspector</abbr></a>    </div>
+                <div class="col-md-6"><p>SQLite inspector. Uses the pragma table-valued functions
+(pragma_table_info(?) etc., SQLite 3.16+) so the table name is a bound
+parameter instead of being interpolated into a PRAGMA statement.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Database/Inspector/TableInfo.html"><abbr title="Core\Lib\Database\Inspector\TableInfo">TableInfo</abbr></a>    </div>
+                <div class="col-md-6"><p>Summary row for the table list.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
@@ -1450,6 +1499,11 @@ so Core never depends on the application's user model directly.</p></div>
                 <div class="col-md-6">
                     <a href="Core/Services/DashboardService.html"><abbr title="Core\Services\DashboardService">DashboardService</abbr></a>    </div>
                 <div class="col-md-6"><p>Supports admin dashboard operations.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Services/DatabaseInspectorService.html"><abbr title="Core\Services\DatabaseInspectorService">DatabaseInspectorService</abbr></a>    </div>
+                <div class="col-md-6"><p>Read-only database inspection for the admin dashboard.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">

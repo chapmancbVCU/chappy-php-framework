@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="index, follow, all" />
+    <title>Core\Controllers\DbinspectorController | Chappy.php API</title>
+
+            <link rel="stylesheet" type="text/css" href="../../css/bootstrap.min.css">
+        <link rel="stylesheet" type="text/css" href="../../css/bootstrap-theme.min.css">
+        <link rel="stylesheet" type="text/css" href="../../css/doctum.css">
+        <link rel="stylesheet" type="text/css" href="../../fonts/doctum-font.css">
+        <script src="../../js/jquery-3.5.1.slim.min.js"></script>
+        <script async defer src="../../doctum.js"></script>
+        <script async defer src="../../js/bootstrap.min.js"></script>
+        <script async defer src="../../js/autocomplete.min.js"></script>
+        <meta name="MobileOptimized" content="width">
+        <meta name="HandheldFriendly" content="true">
+        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+
+        <link rel="search"
+          type="application/opensearchdescription+xml"
+          href="/docs/opensearch.xml"
+          title="Chappy.php API (main)" />
+    </head>
+
+    <body id="class" data-name="class:Core_Controllers_DbinspectorController" data-root-path="../../" data-search-index-url="../../doctum-search.json">
+            <div id="content">
+        <div id="left-column">
+                <div id="control-panel">
+                <div class="search-bar hidden" id="search-progress-bar-container">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" id="search-progress-bar"
+                    aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+            </div>
+        </div>
+        <form id="search-form" action="../../search.html">
+            <span class="icon icon-search"></span>
+            <input name="search"
+                   id="doctum-search-auto-complete"
+                   class="typeahead form-control"
+                   type="search"
+                   placeholder="Search"
+                   spellcheck="false"
+                   autocorrect="off"
+                   autocomplete="off"
+                   autocapitalize="off">
+            <div class="auto-complete-results" id="auto-complete-results"></div>
+        </form>
+    </div>
+
+                <div id="api-tree"></div>
+
+        </div>
+        <div id="right-column">
+                <nav id="site-nav" class="navbar navbar-default" role="navigation">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-elements">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="../../index.html">Chappy.php API</a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar-elements">
+                <ul class="nav navbar-nav">
+                    <li><a href="../../classes.html">Classes</a></li>
+                    <li><a href="../../namespaces.html">Namespaces</a></li>
+                    <li><a href="../../interfaces.html">Interfaces</a></li>
+                    <li><a href="../../traits.html">Traits</a></li>
+                    <li><a href="../../doc-index.html">Index</a></li>
+                    <li><a href="../../search.html">Search</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+                        <div class="namespace-breadcrumbs">
+            <ol class="breadcrumb">
+                <li><span class="label label-default">class</span></li>
+                        <li><a href="../../Core.html">Core</a></li><li class="backslash">\</li><li><a href="../../Core/Controllers.html">Controllers</a></li><li class="backslash">\</li><li>DbinspectorController</li>
+            </ol>
+        </div>
+                <div id="page-content">
+    <div class="page-header">
+        <h1>DbinspectorController    
+            </h1>
+    </div>
+
+    
+    <p>        class
+    <strong>DbinspectorController</strong>        extends <a href="../../Core/Controller.html"><abbr title="Core\Controller">Controller</abbr></a>
+</p>
+
+        
+    
+        
+
+            <div class="description">
+            <p><p>Read-only database inspector.</p></p>            <p><p>A separate controller (not actions on AdmindashboardController) so it gets
+its own ACL entry: &quot;Admin&quot; can have Admindashboard.* without being able to
+read raw tables. See acl.json.snippet for the &quot;DBInspector&quot; level.</p>
+<p>Routes (Chappy's /controller/action/params convention):
+GET /dbinspector                      -&gt; indexAction       table list
+GET /dbinspector/table/{table}        -&gt; tableAction       schema, indexes, FKs, model, migrations
+GET /dbinspector/rows/{table}?q=&amp;sort=&amp;dir=&amp;page=
+-&gt; rowsAction        paginated, masked rows
+GET /dbinspector/migrations           -&gt; migrationsAction  ran / pending</p>
+<p>Don't name this controller after a folder in the project root (e.g.
+&quot;Database&quot;): /database/migrations is a real directory, so nginx,
+Apache and <code>php -S</code> serve it directly and the router never runs.</p>
+<p>No POST routes exist, by design. There is nothing to CSRF-protect because
+nothing here changes state.</p></p>        </div>
+            
+        
+    
+            <h2>Properties</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td class="type" id="property__action">
+                                        protected                                        string
+                                                                                
+                                    </td>
+                <td>$_action</td>
+                <td class="last"><p>The name of the current action.</p></td>
+                <td><small>from&nbsp;<a href="../../Core/Controller.html#property__action">
+<abbr title="Core\Controller">Controller</abbr></a></small></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property__controller">
+                                        protected                                        string
+                                                                                
+                                    </td>
+                <td>$_controller</td>
+                <td class="last"><p>The name of the current controller.</p></td>
+                <td><small>from&nbsp;<a href="../../Core/Controller.html#property__controller">
+<abbr title="Core\Controller">Controller</abbr></a></small></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_request">
+                                                                                <a href="../../Core/Input.html"><abbr title="Core\Input">Input</abbr></a>
+                                                                                
+                                    </td>
+                <td>$request</td>
+                <td class="last"><p>Instance of Input class that performs much of our request tasks.</p></td>
+                <td><small>from&nbsp;<a href="../../Core/Controller.html#property_request">
+<abbr title="Core\Controller">Controller</abbr></a></small></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_view">
+                                                                                <a href="../../Core/View.html"><abbr title="Core\View">View</abbr></a>
+                                                                                
+                                    </td>
+                <td>$view</td>
+                <td class="last"><p>Instance of view class.</p></td>
+                <td><small>from&nbsp;<a href="../../Core/Controller.html#property_view">
+<abbr title="Core\Controller">Controller</abbr></a></small></td>
+            </tr>
+            </table>
+
+    
+            <h2>Methods</h2>
+
+            <div class="container-fluid underlined">
+                    <div class="row">
+                <div class="col-md-2 type">
+                    
+                </div>
+                <div class="col-md-8">
+                    <a href="#method___construct">__construct</a>(string $controller, string $action)
+        
+                                            <p><p>Constructor for the parent Controller class.  This constructor gets
+called when an instance of the child class is instantiated.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../Core/Controller.html#method___construct">
+<abbr title="Core\Controller">Controller</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_appStart">appStart</a>()
+        
+                                            <p><p>Initializes ErrorHandler and SessionManager and starts execution of the app.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../Core/Application.html#method_appStart">
+<abbr title="Core\Application">Application</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method__set_reporting">_set_reporting</a>()
+        
+                                            <p><p>Manages the displaying of error messages and other reporting for this
+application.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../Core/Application.html#method__set_reporting">
+<abbr title="Core\Application">Application</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_logViewForTesting">logViewForTesting</a>(<a href="../../Core/View.html"><abbr title="Core\View">View</abbr></a> $view)
+        
+                                            <p><p>Captures the current View instance during testing so that test assertions
+(e.g., assertViewContains) can access view-bound variables.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../Core/Controller.html#method_logViewForTesting">
+<abbr title="Core\Controller">Controller</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_onConstruct">onConstruct</a>()
+        
+                                            <p><p>Gate every action: feature flag + environment check. ACL has already
+run by the time we get here (Router checks acl.json before dispatch).</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_indexAction">indexAction</a>()
+        
+                                            <p><p>Table list with estimated rows and sizes.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_tableAction">tableAction</a>(string $table = &#039;&#039;)
+        
+                                            <p><p>Schema for one table: columns (masked ones flagged), indexes,
+foreign keys, owning model, and the migrations that touch it.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_rowsAction">rowsAction</a>(string $table = &#039;&#039;)
+        
+                                            <p><p>Paginated row browser. Search hits textual, unmasked columns only;
+sort is limited to unmasked columns (SearchFilter enforces both).</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_migrationsAction">migrationsAction</a>()
+        
+                                            <p><p>Ran and pending migrations, with the tables each one touches.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_visibleTableNames">visibleTableNames</a>()
+        
+                                            <p><p>Names the views may link to. Foreign keys and migrations can mention
+excluded tables; those render as plain text, not links.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_resolveOrBail">resolveOrBail</a>(string $requested)
+        
+                                            <p><p>Allow-list gate for the {table} URL segment. Unknown and excluded
+tables get the same response so the page can't be used to probe
+which excluded tables exist.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_audit">audit</a>(string $action, string $table = &#039;&#039;, string $term = &#039;&#039;)
+        
+                                            <p><p>Inspection is read-only, but reading still leaves a trail: who looked
+at which table and what they searched for.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+            </div>
+
+
+        <h2>Details</h2>
+
+            <div id="method-details">
+                    <div class="method-item">
+                    <h3 id="method___construct">
+        <div class="location">in <a href="../../Core/Controller.html#method___construct">
+<abbr title="Core\Controller">Controller</abbr></a> at line 47</div>
+        <code>                    
+    <strong>__construct</strong>(string $controller, string $action)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Constructor for the parent Controller class.  This constructor gets
+called when an instance of the child class is instantiated.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$controller</td>
+                <td><p>The name of the controller obtained while
+parsing the URL.</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$action</td>
+                <td><p>The name of the action specified in the path of
+the URL.</p></td>
+            </tr>
+            </table>
+
+            
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_appStart">
+        <div class="location">in <a href="../../Core/Application.html#method_appStart">
+<abbr title="Core\Application">Application</abbr></a> at line 26</div>
+        <code>        static            void
+    <strong>appStart</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Initializes ErrorHandler and SessionManager and starts execution of the app.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method__set_reporting">
+        <div class="location">in <a href="../../Core/Application.html#method__set_reporting">
+<abbr title="Core\Application">Application</abbr></a> at line 51</div>
+        <code>                private    void
+    <strong>_set_reporting</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Manages the displaying of error messages and other reporting for this
+application.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_logViewForTesting">
+        <div class="location">in <a href="../../Core/Controller.html#method_logViewForTesting">
+<abbr title="Core\Controller">Controller</abbr></a> at line 67</div>
+        <code>            protected        void
+    <strong>logViewForTesting</strong>(<a href="../../Core/View.html"><abbr title="Core\View">View</abbr></a> $view)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Captures the current View instance during testing so that test assertions
+(e.g., assertViewContains) can access view-bound variables.</p></p>                <p><p>This method should be called in controller actions before rendering a view.
+It stores the View object in ApplicationTestCase::$controllerOutput['view']
+when the application is running in the 'testing' environment.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="../../Core/View.html"><abbr title="Core\View">View</abbr></a></td>
+                <td>$view</td>
+                <td><p>The View instance to capture.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_onConstruct">
+        <div class="location">at line 38</div>
+        <code>                    void
+    <strong>onConstruct</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Gate every action: feature flag + environment check. ACL has already
+run by the time we get here (Router checks acl.json before dispatch).</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_indexAction">
+        <div class="location">at line 51</div>
+        <code>                    void
+    <strong>indexAction</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Table list with estimated rows and sizes.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_tableAction">
+        <div class="location">at line 62</div>
+        <code>                    void
+    <strong>tableAction</strong>(string $table = &#039;&#039;)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Schema for one table: columns (masked ones flagged), indexes,
+foreign keys, owning model, and the migrations that touch it.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$table</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_rowsAction">
+        <div class="location">at line 84</div>
+        <code>                    void
+    <strong>rowsAction</strong>(string $table = &#039;&#039;)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Paginated row browser. Search hits textual, unmasked columns only;
+sort is limited to unmasked columns (SearchFilter enforces both).</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$table</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_migrationsAction">
+        <div class="location">at line 108</div>
+        <code>                    void
+    <strong>migrationsAction</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Ran and pending migrations, with the tables each one touches.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_visibleTableNames">
+        <div class="location">at line 121</div>
+        <code>                private    array
+    <strong>visibleTableNames</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Names the views may link to. Foreign keys and migrations can mention
+excluded tables; those render as plain text, not links.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_resolveOrBail">
+        <div class="location">at line 130</div>
+        <code>                private    string
+    <strong>resolveOrBail</strong>(string $requested)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Allow-list gate for the {table} URL segment. Unknown and excluded
+tables get the same response so the page can't be used to probe
+which excluded tables exist.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$requested</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_audit">
+        <div class="location">at line 144</div>
+        <code>                private    void
+    <strong>audit</strong>(string $action, string $table = &#039;&#039;, string $term = &#039;&#039;)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Inspection is read-only, but reading still leaves a trail: who looked
+at which table and what they searched for.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$action</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$table</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$term</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+            </div>
+
+    
+</div><div id="footer">
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.</div></div>
+    </div>
+    </body>
+
+</html>

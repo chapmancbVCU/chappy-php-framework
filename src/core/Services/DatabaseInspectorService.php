@@ -209,7 +209,7 @@ final class DatabaseInspectorService {
     }
 
     /**
-     * @return array{0: string, 1: list<mixed>}
+     * @return array {0: string, 1: list<mixed>}
      */
     private static function whereClause(SearchFilter $filter): array {
         $p = $filter->findParams();
@@ -226,7 +226,7 @@ final class DatabaseInspectorService {
      * Ran + pending migrations, plus the tables each one touches (parsed
      * from Schema::create/table/drop calls in the file).
      *
-     * @return list<array{name: string, batch: int|null, ran: bool, tables: list<string>}>
+     * @return list <array{name: string, batch: int|null, ran: bool, tables: list<string>}>
      */
     public static function migrations(): array {
         $ran = [];
@@ -260,7 +260,7 @@ final class DatabaseInspectorService {
     /**
      * Migrations that touch one table, for the schema page.
      *
-     * @return list<array{name: string, batch: int|null, ran: bool, tables: list<string>}>
+     * @return list <array{name: string, batch: int|null, ran: bool, tables: list<string>}>
      */
     public static function migrationsFor(string $table): array {
         return array_values(array_filter(self::migrations(), fn($m) => in_array($table, $m['tables'], true)));
