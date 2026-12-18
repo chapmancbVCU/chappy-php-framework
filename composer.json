@@ -39,7 +39,8 @@
       "symfony/http-client": "^7.3",
         "tijsverkoyen/css-to-inline-styles": "^2.3",
         "predis/predis": "^3.1",
-        "symfony/finder": "^8.0"
+        "symfony/finder": "^8.0",
+        "symfony/process": "^8.2"
     },
     "require-dev": {
       "phpstan/phpstan": "^2.1"
