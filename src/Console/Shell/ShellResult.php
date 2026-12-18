@@ -2,18 +2,31 @@
 declare(strict_types=1);
 namespace Console\Shell;
 
-readonly class ShellResult {
+use Symfony\Component\Process\Process as SymfonyProcess;
+
+readonly class ShellResult
+{
     public function __construct(
-        public int $exitCode,
-        public string $output,
-        public string $errorOutput
+        protected SymfonyProcess $process
     ) {}
 
-    public function success(): bool {
-        return $this->exitCode === 0;
+    public function successful(): bool {
+        return $this->process->isSuccessful();
     }
 
-    public function fail(): bool {
-        return !$this->success();
+    public function failed(): bool {
+        return !$this->successful();
+    }
+
+    public function output(): string {
+        return $this->process->getOutput();
+    }
+
+    public function errorOutput(): string {
+        return $this->process->getErrorOutput();
+    }
+
+    public function exitCode(): ?int {
+        return $this->process->getExitCode();
     }
 }
