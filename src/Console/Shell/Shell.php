@@ -4,6 +4,7 @@ namespace Console\Shell;
 use Symfony\Component\Process\Process as SymfonyProcess;
 use Core\Lib\Logging\Logger;
 use Console\ConsoleLogger;
+use Symfony\Component\Console\Command\Command;
 
 class Shell {
     protected ?string $cwd = null;
@@ -40,6 +41,31 @@ class Shell {
     }
 
     /**
+     * Generates console output using the Console Logger.
+     *
+     * @param ShellResult $result The result of execution of the command.
+     * @return void
+     */
+    public static function output(ShellResult $result): void {
+        if($result->successful()) {
+            ConsoleLogger::log($result->output(), Logger::NOTICE, ConsoleLogger::BG_BLACK);
+        } else {
+            console_error($result->errorOutput());
+        }
+    }
+
+    /**
+     * Represents $result->successful() result as Command class constants 
+     * Command::SUCCESS and Command::FAILURE.
+     *
+     * @param ShellResult $result The result of execution of the command.
+     * @return int Command::SUCCESS if true, otherwise Command::FAILURE.
+     */
+    public static function status(ShellResult $result): int {
+        return $result->successful() ? Command::SUCCESS : Command::FAILURE;
+    }
+
+    /**
      * Accepts either an array (safe, escaped) or a string (runs via shell).
      */
     public function run(array|string $command, ?callable $outputCallback = null): ShellResult
@@ -56,9 +82,6 @@ class Shell {
             : SymfonyProcess::fromShellCommandline($command, $this->cwd, $this->env, $this->input, $this->timeout);
 
         $process->run($outputCallback);
-
-        $result = new ShellResult($process);
-        ConsoleLogger::log($result->output(), Logger::NOTICE, ConsoleLogger::BG_BLACK);
-        return $result;
+        return new ShellResult($process);
     }
 }
