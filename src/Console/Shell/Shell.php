@@ -2,12 +2,18 @@
 declare(strict_types=1);
 namespace Console\Shell;
 use Symfony\Component\Process\Process as SymfonyProcess;
+use Core\Lib\Logging\Logger;
+use Console\ConsoleLogger;
 
 class Shell {
     protected ?string $cwd = null;
     protected array $env = [];
     protected ?float $timeout = 60.0;
     protected mixed $input = null;
+
+    public static function make(): self {
+        return new self();
+    }
 
     public function path(string $cwd): self
     {
@@ -38,12 +44,21 @@ class Shell {
      */
     public function run(array|string $command, ?callable $outputCallback = null): ShellResult
     {
+        $output = "Command: " . $command;
+        ConsoleLogger::log($output, Logger::NOTICE, ConsoleLogger::BG_BLACK);
+
+        if($this->cwd) {
+            $cwdOutput = "Run path: " . $this->cwd;
+            ConsoleLogger::log($cwdOutput, Logger::NOTICE, ConsoleLogger::BG_BLACK);
+        }
         $process = is_array($command)
             ? new SymfonyProcess($command, $this->cwd, $this->env, $this->input, $this->timeout)
             : SymfonyProcess::fromShellCommandline($command, $this->cwd, $this->env, $this->input, $this->timeout);
 
         $process->run($outputCallback);
 
-        return new ShellResult($process);
+        $result = new ShellResult($process);
+        ConsoleLogger::log($result->output(), Logger::NOTICE, ConsoleLogger::BG_BLACK);
+        return $result;
     }
 }
