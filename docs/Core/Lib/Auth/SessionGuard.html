@@ -190,7 +190,8 @@ authenticated or resolution has not yet occurred.</p></td>
                 <div class="col-md-8">
                     <a href="#method_id">id</a>()
         
-                                            <p><p>Gets the identifier of the currently authenticated user.</p></p>                </div>
+                                            <p><p>Retrieves the identifier of the currently authenticated user without
+requiring the full user object to be used by the caller.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -200,9 +201,9 @@ authenticated or resolution has not yet occurred.</p></td>
                 <div class="col-md-8">
                     <a href="#method_login">login</a>(<a href="../../../Core/Lib/Contracts/Principal.html"><abbr title="Core\Lib\Contracts\Principal">Principal</abbr></a> $user, bool $remember = false)
         
-                                            <p><p>Logs the given user in, storing their identifier in the session and
-caching them for the current request.  When $remember is true, a
-remember-me token is also persisted.</p></p>                </div>
+                                            <p><p>Logs the given user in, establishing authentication state for the
+current request and subsequent ones.  When <code>$remember</code> is true,
+implementations should also persist a remember-me token.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -222,8 +223,8 @@ remember-me token is also persisted.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_logout">logout</a>()
         
-                                            <p><p>Logs the current user out, clearing the session, the cached user,
-and any persisted remember-me token.</p></p>                </div>
+                                            <p><p>Logs the current user out, clearing authentication state for the
+request and removing any persisted remember-me token.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -233,7 +234,8 @@ and any persisted remember-me token.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_user">user</a>()
         
-                                            <p><p>Resolves the current user from the session once, then caches it.</p></p>                </div>
+                                            <p><p>Retrieves the currently authenticated user.  Implementations
+typically resolve the user once per request and cache the result.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -243,7 +245,8 @@ and any persisted remember-me token.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_validate">validate</a>(array $credentials)
         
-                                            <p><p>Checks credentials WITHOUT logging anyone in.</p></p>                </div>
+                                            <p><p>Validates a set of credentials without logging the user in or
+modifying any authentication state.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
             </div>
@@ -345,7 +348,8 @@ otherwise false.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Gets the identifier of the currently authenticated user.</p></p>                        
+                            <p><p>Retrieves the identifier of the currently authenticated user without
+requiring the full user object to be used by the caller.</p></p>                        
         </div>
         <div class="tags">
             
@@ -378,9 +382,9 @@ user is authenticated.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Logs the given user in, storing their identifier in the session and
-caching them for the current request.  When $remember is true, a
-remember-me token is also persisted.</p></p>                        
+                            <p><p>Logs the given user in, establishing authentication state for the
+current request and subsequent ones.  When <code>$remember</code> is true,
+implementations should also persist a remember-me token.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -471,8 +475,8 @@ matches the given identifier.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Logs the current user out, clearing the session, the cached user,
-and any persisted remember-me token.</p></p>                        
+                            <p><p>Logs the current user out, clearing authentication state for the
+request and removing any persisted remember-me token.</p></p>                        
         </div>
         <div class="tags">
             
@@ -504,7 +508,8 @@ and any persisted remember-me token.</p></p>
             
 
         <div class="method-description">
-                            <p><p>Resolves the current user from the session once, then caches it.</p></p>                        
+                            <p><p>Retrieves the currently authenticated user.  Implementations
+typically resolve the user once per request and cache the result.</p></p>                        
         </div>
         <div class="tags">
             
@@ -537,7 +542,8 @@ is authenticated.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Checks credentials WITHOUT logging anyone in.</p></p>                        
+                            <p><p>Validates a set of credentials without logging the user in or
+modifying any authentication state.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -547,7 +553,7 @@ is authenticated.</p></td>
                 <td>array</td>
                 <td>$credentials</td>
                 <td><p>The credentials to validate (e.g.
-['username' =&gt; ..., 'password' =&gt; ...]).</p></td>
+<code>['username' =&gt; ..., 'password' =&gt; ...]</code>).</p></td>
             </tr>
             </table>
 

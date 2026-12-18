@@ -161,8 +161,10 @@ without depending on it directly.</p></p>                    </div>
                     <a href="#method_retrieveByCredentials">retrieveByCredentials</a>(array $credentials)
         
                                             <p><p>Retrieves a principal matching the given credentials, without
-verifying them.  Looks the user up by username only; password
-verification is performed separately by validateCredentials().</p></p>                </div>
+verifying them.  Implementations should look the principal up by
+its identifying credential(s) only (e.g. username) and must not
+treat the password as part of the lookup; verification is the
+responsibility of validateCredentials().</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -172,8 +174,9 @@ verification is performed separately by validateCredentials().</p></p>          
                 <div class="col-md-8">
                     <a href="#method_validateCredentials">validateCredentials</a>(<a href="../../../Core/Lib/Contracts/Principal.html"><abbr title="Core\Lib\Contracts\Principal">Principal</abbr></a> $user, array $credentials)
         
-                                            <p><p>Verifies that the supplied password matches the principal's stored
-hash.</p></p>                </div>
+                                            <p><p>Verifies that the given credentials are valid for the given
+principal, typically by checking the supplied password against the
+principal's stored hash.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
             </div>
@@ -278,8 +281,10 @@ exists for the given identifier.</p></td>
 
         <div class="method-description">
                             <p><p>Retrieves a principal matching the given credentials, without
-verifying them.  Looks the user up by username only; password
-verification is performed separately by validateCredentials().</p></p>                        
+verifying them.  Implementations should look the principal up by
+its identifying credential(s) only (e.g. username) and must not
+treat the password as part of the lookup; verification is the
+responsibility of validateCredentials().</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -289,7 +294,7 @@ verification is performed separately by validateCredentials().</p></p>
                 <td>array</td>
                 <td>$credentials</td>
                 <td><p>The credentials used to locate the
-principal (e.g. ['username' =&gt; ...]).</p></td>
+principal (e.g. <code>['username' =&gt; ...]</code>).</p></td>
             </tr>
             </table>
 
@@ -323,8 +328,9 @@ found.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Verifies that the supplied password matches the principal's stored
-hash.</p></p>                        
+                            <p><p>Verifies that the given credentials are valid for the given
+principal, typically by checking the supplied password against the
+principal's stored hash.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
