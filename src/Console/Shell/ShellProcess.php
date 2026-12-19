@@ -6,7 +6,7 @@ use Core\Lib\Logging\Logger;
 use Console\ConsoleLogger;
 use Symfony\Component\Console\Command\Command;
 
-class Process {
+class ShellProcess {
     protected ?string $cwd = null;
     protected array $env = [];
     protected ?float $timeout = 60.0;
