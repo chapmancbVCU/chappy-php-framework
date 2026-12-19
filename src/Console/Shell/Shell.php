@@ -5,10 +5,18 @@ namespace Console\Shell;
 use Console\ConsoleLogger;
 use Core\Lib\Logging\Logger;
 
+/**
+ * A facade class that creates a fresh Process instance.
+ */
 class Shell {
-
-    public static function env(array $env): Process {
-        return (new Process())->env($env);
+    /**
+     * Undocumented function
+     *
+     * @param array $env
+     * @return ShellProcess
+     */
+    public static function env(array $env): ShellProcess {
+        return (new ShellProcess())->env($env);
     }
 
     /**
@@ -25,15 +33,15 @@ class Shell {
         }
     }
 
-    public static function path(string $cwd): Process {
-        return (new Process())->path($cwd);
+    public static function path(string $cwd): ShellProcess {
+        return (new ShellProcess())->path($cwd);
     }
     
-    public static function run(array|string $command, ?callable $outputCallback = null): ShellResult {
-        return (new Process())->run($command, $outputCallback);
+    public static function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
+        return (new ShellProcess())->run($command, $outputCallback, $shouldLog);
     }
 
-    public static function timeout(?float $seconds): Process {
-        return (new Process())->timeout($seconds);
+    public static function timeout(?float $seconds): ShellProcess {
+        return (new ShellProcess())->timeout($seconds);
     }
 }
