@@ -46,9 +46,9 @@ class Shell {
      * @param ShellResult $result The result of execution of the command.
      * @return void
      */
-    public static function output(ShellResult $result): void {
+    public static function output(ShellResult $result, string $level = Logger::INFO): void {
         if($result->successful()) {
-            ConsoleLogger::log($result->output(), Logger::NOTICE, ConsoleLogger::BG_BLACK);
+            ConsoleLogger::log($result->output(), $level);
         } else {
             console_error($result->errorOutput());
         }
@@ -66,17 +66,38 @@ class Shell {
     }
 
     /**
+     * Reports command inputs to the console.
+     *
+     * @param array|string $command
+     * @return void
+     */
+    private function logArgs(array|string $command, string $level = Logger::INFO): void {
+        $output = "Command: " ;
+        if(is_array($command)) {
+            $output .= json_encode($command);
+        } else {
+            $output .= $command;
+        }
+        
+        if($this->cwd) {
+            $output .= "\n   Run path: " . $this->cwd;
+        }
+
+        if(sizeof($this->env) > 0) {
+            $output .= "\n   Env: " . json_encode($this->env);
+        }
+
+        $output .= "\n   Timeout: " . $this->timeout;
+        ConsoleLogger::log($output, $level);
+    }
+
+    /**
      * Accepts either an array (safe, escaped) or a string (runs via shell).
      */
-    public function run(array|string $command, ?callable $outputCallback = null): ShellResult
+    public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult
     {
-        $output = "Command: " . $command;
-        ConsoleLogger::log($output, Logger::NOTICE, ConsoleLogger::BG_BLACK);
+        if($shouldLog) $this->logArgs($command);
 
-        if($this->cwd) {
-            $cwdOutput = "Run path: " . $this->cwd;
-            ConsoleLogger::log($cwdOutput, Logger::NOTICE, ConsoleLogger::BG_BLACK);
-        }
         $process = is_array($command)
             ? new SymfonyProcess($command, $this->cwd, $this->env, $this->input, $this->timeout)
             : SymfonyProcess::fromShellCommandline($command, $this->cwd, $this->env, $this->input, $this->timeout);
