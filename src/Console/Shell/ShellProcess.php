@@ -9,8 +9,9 @@ use Symfony\Component\Console\Command\Command;
 class ShellProcess {
     protected ?string $cwd = null;
     protected array $env = [];
-    protected ?float $timeout = 60.0;
     protected mixed $input = null; 
+    protected ?array $shellWrapper = null;
+    protected ?float $timeout = 60.0;
 
     /**
      * Set an environmental variable for the command.
@@ -35,6 +36,11 @@ class ShellProcess {
      */
     public static function make(): self {
         return new self();
+    }
+
+    public function shell(array $shellWrapper): self {
+        $this->shellWrapper = $shellWrapper;
+        return $this;
     }
 
     /**
@@ -95,6 +101,11 @@ class ShellProcess {
      */
     public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
         if($shouldLog) $this->logArgs($command);
+
+        if ($this->shellWrapper !== null) {
+            $commandString = is_array($command) ? implode(' ', $command) : $command;
+            $command = [...$this->shellWrapper, $commandString];
+        }
 
         $process = is_array($command)
             ? new SymfonyProcess($command, $this->cwd, $this->env, $this->input, $this->timeout)

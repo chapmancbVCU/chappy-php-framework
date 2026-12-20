@@ -55,6 +55,10 @@ class Shell {
         return (new ShellProcess())->run($command, $outputCallback, $shouldLog);
     }
 
+    public static function shell(array $shellWrapper): ShellProcess {
+        return (new ShellProcess())->shell($shellWrapper);
+    }
+
     /**
      * Sets timeout in seconds.
      *
