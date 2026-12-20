@@ -28,6 +28,11 @@ class ShellProcess {
         return $this;
     }
 
+    /**
+     * Returns new instance of this class.
+     *
+     * @return self
+     */
     public static function make(): self {
         return new self();
     }
