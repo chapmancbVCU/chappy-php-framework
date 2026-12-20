@@ -46,7 +46,7 @@ class ShellProcess {
     /**
      * Reports command inputs to the console.
      *
-     * @param array|string $command
+     * @param array|string $command The command as a string or as an array
      * @return void
      */
     private function logArgs(array|string $command, string $level = Logger::INFO): void {
@@ -99,6 +99,12 @@ class ShellProcess {
         return new ShellResult($process);
     }
 
+    /**
+     * Sets timeout in seconds.
+     *
+     * @param float|null $seconds The timeout in seconds
+     * @return self
+     */
     public function timeout(?float $seconds): self
     {
         $this->timeout = $seconds;

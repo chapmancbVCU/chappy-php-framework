@@ -55,6 +55,12 @@ class Shell {
         return (new ShellProcess())->run($command, $outputCallback, $shouldLog);
     }
 
+    /**
+     * Sets timeout in seconds.
+     *
+     * @param float|null $seconds The timeout in seconds
+     * @return ShellProcess
+     */
     public static function timeout(?float $seconds): ShellProcess {
         return (new ShellProcess())->timeout($seconds);
     }
