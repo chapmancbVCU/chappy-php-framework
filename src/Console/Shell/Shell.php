@@ -10,9 +10,9 @@ use Core\Lib\Logging\Logger;
  */
 class Shell {
     /**
-     * Undocumented function
+     * Set an environmental variable for the command.
      *
-     * @param array $env
+     * @param array $env A single element array containing the environmental variable.
      * @return ShellProcess
      */
     public static function env(array $env): ShellProcess {
@@ -33,10 +33,24 @@ class Shell {
         }
     }
 
+    /**
+     * Set current working directory for command
+     *
+     * @param string $cwd The path to the current working directory
+     * @return ShellProcess
+     */
     public static function path(string $cwd): ShellProcess {
         return (new ShellProcess())->path($cwd);
     }
     
+    /**
+     * Accepts either an array (safe, escaped) or a string (runs via shell).
+     * 
+     * @param array|string $command The command as a string or as an array
+     * @param callable|null $outputCallback Callback function
+     * @param bool $shouldLog Flag that determines if command information is logged
+     * @return ShellResult The results of the command.
+     */
     public static function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
         return (new ShellProcess())->run($command, $outputCallback, $shouldLog);
     }

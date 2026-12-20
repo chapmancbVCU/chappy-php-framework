@@ -10,34 +10,26 @@ class ShellProcess {
     protected ?string $cwd = null;
     protected array $env = [];
     protected ?float $timeout = 60.0;
-    protected mixed $input = null;
+    protected mixed $input = null; 
 
-    public static function make(): self {
-        return new self();
-    }
-
-    public function path(string $cwd): self
-    {
-        $this->cwd = $cwd;
-        return $this;
-    }
-
-    public function timeout(?float $seconds): self
-    {
-        $this->timeout = $seconds;
-        return $this;
-    }
-
-    public function env(array $env): self
-    {
+    /**
+     * Set an environmental variable for the command.
+     *
+     * @param array $env A single element array containing the environmental variable.
+     * @return self
+     */
+    public function env(array $env): self {
         $this->env = array_merge($this->env, $env);
         return $this;
     }
 
-    public function input(mixed $input): self
-    {
+    public function input(mixed $input): self {
         $this->input = $input;
         return $this;
+    }
+
+    public static function make(): self {
+        return new self();
     }
 
     /**
@@ -78,10 +70,25 @@ class ShellProcess {
     }
 
     /**
-     * Accepts either an array (safe, escaped) or a string (runs via shell).
+     * Set current working directory for command
+     *
+     * @param string $cwd The path to the current working directory
+     * @return self
      */
-    public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult
-    {
+    public function path(string $cwd): self {
+        $this->cwd = $cwd;
+        return $this;
+    }
+
+    /**
+     * Accepts either an array (safe, escaped) or a string (runs via shell).
+     * 
+     * @param array|string $command The command as a string or as an array
+     * @param callable|null $outputCallback Callback function
+     * @param bool $shouldLog Flag that determines if command information is logged
+     * @return ShellResult The results of the command.
+     */
+    public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
         if($shouldLog) $this->logArgs($command);
 
         $process = is_array($command)
@@ -90,5 +97,11 @@ class ShellProcess {
 
         $process->run($outputCallback);
         return new ShellResult($process);
+    }
+
+    public function timeout(?float $seconds): self
+    {
+        $this->timeout = $seconds;
+        return $this;
     }
 }
