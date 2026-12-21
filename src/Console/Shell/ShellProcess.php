@@ -24,6 +24,15 @@ class ShellProcess {
         return $this;
     }
 
+    /**
+     * Set the standard input (STDIN) to be passed to the process when it runs.
+     *
+     * Accepts a raw string, a stream resource, a Traversable yielding strings,
+     * or null for no input.
+     *
+     * @param  resource|string|int|float|bool|\Traversable<mixed,string>|null  $input
+     * @return self
+     */
     public function input(mixed $input): self {
         $this->input = $input;
         return $this;
@@ -38,6 +47,16 @@ class ShellProcess {
         return new self();
     }
 
+    /**
+     * Specify a custom shell executable and its execution flags for running the command.
+     *
+     * When set, the command is passed directly to the specified shell binary instead of
+     * the operating system's default shell (/bin/sh on Unix or cmd.exe on Windows).
+     *
+     * @param  array<int,string>  $shellWrapper  The shell binary and arguments 
+     * (e.g., ['bash', '-c'] or ['powershell', '-NoProfile', '-Command']).
+     * @return self
+     */
     public function shell(array $shellWrapper): self {
         $this->shellWrapper = $shellWrapper;
         return $this;
