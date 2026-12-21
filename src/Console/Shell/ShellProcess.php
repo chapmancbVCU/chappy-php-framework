@@ -140,8 +140,7 @@ class ShellProcess {
      * @param float|null $seconds The timeout in seconds
      * @return self
      */
-    public function timeout(?float $seconds): self
-    {
+    public function timeout(?float $seconds): self {
         $this->timeout = $seconds;
         return $this;
     }
