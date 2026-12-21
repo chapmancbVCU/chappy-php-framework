@@ -20,6 +20,16 @@ class Shell {
     }
 
     /**
+     * Begin building a process with standard input (STDIN) pre-configured.
+     *
+     * @param  resource|string|int|float|bool|\Traversable<mixed, string>|null  $input
+     * @return ShellProcess
+     */
+    public static function input(mixed $input): ShellProcess {
+        return (new ShellProcess())->input($input);
+    }
+
+    /**
      * Generates console output using the Console Logger.
      *
      * @param ShellResult $result The result of execution of the command.
@@ -55,6 +65,16 @@ class Shell {
         return (new ShellProcess())->run($command, $outputCallback, $shouldLog);
     }
 
+    /**
+     * Wrapper for specifying a custom shell executable and its execution flags for running the command.
+     *
+     * When set, the command is passed directly to the specified shell binary instead of
+     * the operating system's default shell (/bin/sh on Unix or cmd.exe on Windows).
+     *
+     * @param  array<int,string>  $shellWrapper  The shell binary and arguments 
+     * (e.g., ['bash', '-c'] or ['powershell', '-NoProfile', '-Command']).
+     * @return ShellProcess
+     */
     public static function shell(array $shellWrapper): ShellProcess {
         return (new ShellProcess())->shell($shellWrapper);
     }
