@@ -4,7 +4,6 @@ namespace Console\Commands;
 
 use Console\ConsoleCommand;
 use Console\Helpers\Migrate;
-use Console\Shell\Shell;
 
 /**
  * Reports status of migrations.
@@ -31,8 +30,6 @@ class MigrateStatusCommand extends ConsoleCommand
      */
     protected function handle(): int
     {
-        $result = Shell::env(['APP_DOMAIN' => 'local'])->shell(['/bin/bash', '-c'])->run(['ls', '-lah', '/home/chadchapman/framework']);
-        Shell::output($result);
         return Migrate::status();
     }
 }
