@@ -1,10 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace Core;
-use Core\Lib\Utilities\Env;
-
 use Core\ErrorHandler;
-use Core\Lib\Logging\Logger;
 use Core\Router;
 use Core\SessionManager;
 /**
@@ -34,12 +31,8 @@ class Application {
         SessionManager::initialize();
 
         // // Perform routing.
-        try {
-            Router::route();
-        } catch (\Exception $e) {
-            Logger::log("Unhandled Exception: " . $e->getMessage(), Logger::ERROR);
-            throw $e; // Let Whoops handle it
-        }
+        // Exceptions that are not caught are logged by ErrorHandler.
+        Router::route();
     }
 
     /**
@@ -49,8 +42,7 @@ class Application {
      * @return void
      */
     private function _set_reporting(): void {
-        $debug = Env::get('DEBUG', false);
-        if($debug) {
+        if(ErrorHandler::debugEnabled()) {
             error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE & ~E_DEPRECATED);
             ini_set('display_errors', 1);
         } else {

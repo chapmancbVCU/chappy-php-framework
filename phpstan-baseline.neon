@@ -367,12 +367,6 @@ parameters:
 			path: src/core/DB.php
 
 		-
-			message: '#^Parameter \#1 \$callback of function set_error_handler expects \(callable\(int, string, string, int\)\: bool\)\|null, Closure\(mixed, mixed, mixed, mixed\)\: void given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/core/ErrorHandler.php
-
-		-
 			message: '#^Loose comparison using \!\= between '''' and '''' will always evaluate to false\.$#'
 			identifier: notEqual.alwaysFalse
 			count: 1
