@@ -4,6 +4,7 @@ namespace Core\Lib\Testing;
 use Core\DB;
 use Core\Lib\Utilities\Env;
 use Console\Helpers\Migrate;
+use Console\Shell\Shell;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\TestCase;
 use Database\Seeders\DatabaseSeeder;
@@ -581,5 +582,17 @@ abstract class ApplicationTestCase extends TestCase {
         if(Env::get('DB_SEED', true)) {
             (new DatabaseSeeder())->run();
         }
+    }
+
+    /**
+     * Implements tearDown function from TestCase class.
+     *
+     * @return void
+     */
+    protected function tearDown(): void
+    {
+        // Prevent faked commands from affecting the next test.
+        Shell::restore();
+        parent::tearDown();
     }
 }

@@ -273,9 +273,15 @@ class ShellProcess {
         if($shouldLog && !$this->quiet) $this->logArgs($command);
 
         $display = $this->displayCommand($command);
+        $rawCommand = $command;
         if ($this->shellWrapper !== null) {
             $commandString = is_array($command) ? $this->escapeForShell($command) : $command;
             $command = [...$this->shellWrapper, $commandString];
+        }
+
+        $fake = ShellFake::active();
+        if($fake !== null) {
+            return $fake->handle($this->toCall($rawCommand, $display), $this->redacted, $outputCallback);
         }
 
         $process = is_array($command)
@@ -306,5 +312,27 @@ class ShellProcess {
     public function timeout(?float $seconds): self {
         $this->timeout = $seconds;
         return $this;
+    }
+
+    /**
+     * Describes the command for Shell::fake.
+     *
+     * @param array|string $command The command as a string or as an array
+     * @param string $display The command with redacted values masked.
+     * @return ShellCall The description of the command.
+     */
+    private function toCall(array|string $command, string $display): ShellCall {
+        return new ShellCall(
+            is_array($command) ? implode(' ', $command) : $command,
+            $command,
+            $display,
+            $this->cwd,
+            $this->env,
+            $this->input,
+            $this->timeout,
+            $this->idleTimeout,
+            $this->interactive,
+            $this->shellWrapper
+        );
     }
 }

@@ -3,12 +3,68 @@ declare(strict_types=1);
 namespace Console\Shell;
 
 use Console\ConsoleLogger;
+use Closure;
 use Core\Lib\Logging\Logger;
+use LogicException;
 
 /**
  * A facade class that creates a fresh Process instance.
  */
 class Shell {
+    /**
+     * Retrieves the active fake for use by assertions.
+     *
+     * @return ShellFake The active fake.
+     * @throws LogicException If commands are not being faked.
+     */
+    private static function activeFake(): ShellFake {
+        return ShellFake::active() 
+            ?? throw new LogicException('Call Shell::fake before using Shell assertions.');
+    }
+
+    /**
+     * Asserts that no commands were run.  Requires Shell::fake.
+     *
+     * @return void
+     */
+    public static function assertNothingRan(): void {
+        self::activeFake()->assertNothingRan();
+    }
+
+    /**
+     * Asserts that a command was not run.  Requires Shell::fake.
+     *
+     * @param string|Closure $expected The command, where * matches any text, or a 
+     * closure that receives a ShellCall and returns true for a match.
+     * @return void
+     */
+    public static function assertNotRan(string|Closure $expected): void {
+        self::activeFake()->assertNotRan($expected);
+    }
+
+    /**
+     * Asserts that a command was run at least once.  Requires Shell::fake.
+     *
+     * @param string|Closure $expected The command, where * matches any text, or a 
+     * closure that receives a ShellCall and returns true for a match.
+     * @return void
+     */
+    public static function assertRan(string|Closure $expected): void {
+        self::activeFake()->assertRan($expected);
+    }
+
+    /**
+     * Asserts how many times a command was run.  Requires Shell::fake.
+     *
+     * @param string|Closure $expected The command, where * matches any text, or a 
+     * closure that receives a ShellCall and returns true for a match.
+     * @param int $times The expected number of times.
+     * @return void
+     */
+    public static function assertRanTimes(string|Closure $expected, int $times): void {
+        self::activeFake()->assertRanTimes($expected, $times);
+    }
+
     /**
      * Set environmental variables for the command.  Only the names are logged.  
      * Values from the .env file are not available to the command unless they are 
@@ -19,6 +75,21 @@ class Shell {
      */
     public static function env(array $env): ShellProcess {
         return (new ShellProcess())->env($env);
+    }
+
+    /**
+     * Replaces real commands with canned responses for tests.  A command that 
+     * does not match any pattern throws an exception and is not run.  Use 
+     * Shell::restore when finished.
+     *
+     * @param array<string,ShellResponse|string|int|Closure> $responses Responses 
+     * keyed by command, where * matches any text.  The first match is used.  A 
+     * string is the output, an integer is the exit code, and a closure receives 
+     * a ShellCall and returns any of the other types.
+     * @return void
+     */
+    public static function fake(array $responses = []): void {
+        ShellFake::activate($responses);
     }
 
     /**
@@ -124,6 +195,33 @@ class Shell {
      */
     public static function redact(#[\SensitiveParameter] string ...$values): ShellProcess {
         return (new ShellProcess())->redact(...$values);
+    }
+
+    /**
+     * Creates a response for Shell::fake.
+     *
+     * @param string $output Text for STDOUT.
+     * @param string $errorOutput Text for STDERR.
+     * @param int $exitCode The exit code.
+     * @param bool $timedOut True if command should be reported as timed out.
+     * @return ShellResponse The response.
+     */
+    public static function response(
+        string $output = '', 
+        string $errorOutput = '', 
+        int $exitCode = 0, 
+        bool $timedOut = false
+    ): ShellResponse {
+        return new ShellResponse($output, $errorOutput, $exitCode, $timedOut);
+    }
+
+    /**
+     * Stops faking commands so real commands are run again.
+     *
+     * @return void
+     */
+    public static function restore(): void {
+        ShellFake::deactivate();
     }
 
     /**
