@@ -10,9 +10,9 @@ use Core\Lib\Logging\Logger;
  */
 class Shell {
     /**
-     * Set an environmental variable for the command.
+     * Set environmental variables for the command.  Only the names are logged.
      *
-     * @param array $env A single element array containing the environmental variable.
+     * @param array $env Associative array of environmental variables.
      * @return ShellProcess
      */
     public static function env(array $env): ShellProcess {
@@ -30,16 +30,37 @@ class Shell {
     }
 
     /**
-     * Generates console output using the Console Logger.
+     * Shows the output of a command in the console.  Failures include the reason 
+     * along with anything written to STDOUT and STDERR.
+     *
+     * Without a level, output is always shown, even when the LOGGING setting 
+     * would filter it out.  When a level is provided successful output is 
+     * filtered based on the LOGGING setting.
      *
      * @param ShellResult $result The result of execution of the command.
+     * @param string|null $level The severity level for successful output.
      * @return void
      */
-    public static function output(ShellResult $result, string $level = Logger::INFO): void {
-        if($result->successful()) {
-            ConsoleLogger::log($result->output(), $level);
-        } else {
-            console_error($result->errorOutput());
+    public static function output(ShellResult $result, ?string $level = null): void {
+        if($result->failed()) {
+            $message = $result->failureMessage();
+            if(Logger::shouldLog(Logger::ERROR)) {
+                console_error($message);
+            } else {
+                fwrite(STDERR, $message . PHP_EOL);
+            }
+            return;
+        }
+
+        foreach([$result->output(), $result->errorOutput()] as $text) {
+            $text = $result->mask(rtrim($text));
+            if($text === '') continue;
+
+            if($level !== null || Logger::shouldLog(Logger::INFO)) {
+                ConsoleLogger::log($text, $level ?? Logger::INFO);
+            } else {
+                fwrite(STDOUT, $text . PHP_EOL);
+            }
         }
     }
 
@@ -53,6 +74,17 @@ class Shell {
         return (new ShellProcess())->path($cwd);
     }
     
+    /**
+     * Mask values, such as passwords and tokens, wherever they appear in 
+     * logged commands, Shell::output, and exception messages.
+     *
+     * @param string ...$values The values to mask.
+     * @return ShellProcess
+     */
+    public static function redact(#[\SensitiveParameter] string ...$values): ShellProcess {
+        return (new ShellProcess())->redact(...$values);
+    }
+
     /**
      * Accepts either an array (safe, escaped) or a string (runs via shell).
      * 
@@ -70,6 +102,8 @@ class Shell {
      *
      * When set, the command is passed directly to the specified shell binary instead of
      * the operating system's default shell (/bin/sh on Unix or cmd.exe on Windows).
+     * Array commands are escaped for sh, bash, dash, ksh, and zsh.  Other shells 
+     * only accept string commands.
      *
      * @param  array<int,string>  $shellWrapper  The shell binary and arguments 
      * (e.g., ['bash', '-c'] or ['powershell', '-NoProfile', '-Command']).

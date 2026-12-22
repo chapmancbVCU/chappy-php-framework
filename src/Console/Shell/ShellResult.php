@@ -2,31 +2,152 @@
 declare(strict_types=1);
 namespace Console\Shell;
 
+use Closure;
+use Symfony\Component\Process\Exception\ProcessSignaledException;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process as SymfonyProcess;
 
+/**
+ * The outcome of a command.  Commands that time out or are stopped by a 
+ * signal are reported as failed results.
+ */
 readonly class ShellResult
 {
+    /**
+     * Constructor
+     *
+     * @param SymfonyProcess $process The process that was run.
+     * @param string|null $command Command as it should be displayed.
+     * @param array<int,string> $redacted Values to mask in messages.
+     * @param ProcessTimedOutException|ProcessSignaledException|null $interruption 
+     * Reason the process was cut short, or null if it ran to completion.
+     */
     public function __construct(
-        protected SymfonyProcess $process
+        protected SymfonyProcess $process,
+        protected ?string $command = null,
+        protected array $redacted = [],
+        protected ProcessTimedOutException|ProcessSignaledException|null $interruption = null
     ) {}
 
-    public function successful(): bool {
-        return $this->process->isSuccessful();
+    /**
+     * The command that was run, with redacted values masked.
+     *
+     * @return string The command.
+     */
+    public function command(): string {
+        return $this->mask($this->command ?? $this->process->getCommandLine());
     }
 
-    public function failed(): bool {
-        return !$this->successful();
-    }
-
-    public function output(): string {
-        return $this->process->getOutput();
-    }
-
+    /**
+     * Output written to STDERR.  This is the raw output and is not masked.
+     *
+     * @return string The error output.
+     */
     public function errorOutput(): string {
         return $this->process->getErrorOutput();
     }
 
+    /**
+     * The exit code of the command.  Use timedOut to detect a timeout since 
+     * the exit code is not meaningful in that case.
+     *
+     * @return int|null The exit code, or null if it is not available.
+     */
     public function exitCode(): ?int {
         return $this->process->getExitCode();
+    }
+
+    /**
+     * Determines if the command failed, timed out, or was stopped by a signal.
+     *
+     * @return bool True if not successful, otherwise false.
+     */
+    public function failed(): bool {
+        return !$this->successful();
+    }
+
+    /**
+     * Describes why the command failed followed by anything it wrote to STDOUT 
+     * and STDERR.  Redacted values are masked.
+     *
+     * @return string The message, or an empty string if command was successful.
+     */
+    public function failureMessage(): string {
+        if($this->successful()) return '';
+
+        $reason = match(true) {
+            $this->interruption instanceof ProcessTimedOutException 
+                => "Command timed out after {$this->interruption->getExceededTimeout()} seconds",
+            $this->interruption instanceof ProcessSignaledException 
+                => "Command was stopped by signal {$this->interruption->getSignal()}",
+            default => "Command failed with exit code " . ($this->exitCode() ?? 'unknown')
+        };
+
+        $parts = [$reason, trim($this->output()), trim($this->errorOutput())];
+        return $this->mask(implode("\n", array_filter($parts, fn(string $part) => $part !== '')));
+    }
+
+    /**
+     * Masks redacted values found in a string.
+     *
+     * @param string $text The text to mask.
+     * @return string The text with redacted values replaced.
+     */
+    public function mask(string $text): string {
+        return str_replace($this->redacted, ShellProcess::MASK, $text);
+    }
+
+    /**
+     * Output written to STDOUT.  This is the raw output and is not masked.
+     *
+     * @return string The output.
+     */
+    public function output(): string {
+        return $this->process->getOutput();
+    }
+
+    /**
+     * Determines if the command ran to completion with an exit code of 0.
+     *
+     * @return bool True if successful, otherwise false.
+     */
+    public function successful(): bool {
+        // Check interruption too since exit code isn't reliable after a timeout.
+        return $this->interruption === null && $this->process->isSuccessful();
+    }
+
+    /**
+     * Throws an exception if the command was not successful.
+     *
+     * @return self This result, so calls can be chained.
+     * @throws ShellException
+     */
+    public function throw(): self {
+        if($this->failed()) throw new ShellException($this);
+        return $this;
+    }
+
+    /**
+     * Throws an exception if the command was not successful and the condition 
+     * is true.  A successful command never throws.
+     *
+     * @param bool|Closure(ShellResult): bool $condition The condition, or a 
+     * closure that receives this result and returns the condition.
+     * @return self This result, so calls can be chained.
+     * @throws ShellException
+     */
+    public function throwIf(bool|Closure $condition): self {
+        if($this->successful()) return $this;
+        if($condition instanceof Closure) $condition = $condition($this);
+        return $condition ? $this->throw() : $this;
+    }
+
+    /**
+     * Determines if the command was stopped because it exceeded its timeout.
+     *
+     * @return bool True if command timed out, otherwise false.
+     */
+    public function timedOut(): bool {
+        return $this->interruption instanceof ProcessTimedOutException;
     }
 }
