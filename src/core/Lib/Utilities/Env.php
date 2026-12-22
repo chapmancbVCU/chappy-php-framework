@@ -77,9 +77,11 @@ class Env {
     /**
      * Retrieves an environment variable.
      *
-     * Looks up the requested key in the loaded environment variables.
+     * Looks up the requested key in the loaded environment variables, then
+     * variables set by the system (e.g. Docker, CI, or the web server).
      * Returns the corresponding value or the specified default value
-     * if the key does not exist.
+     * if the key does not exist.  The strings "true" and "false" are returned
+     * as booleans.
      *
      * @param string $key The environment variable key.
      * @param mixed $default The default value to return if the key is not found.
@@ -87,8 +89,30 @@ class Env {
      */
     public static function get(string $key, mixed $default = null): mixed
     {
-        // Priority: actual $_ENV > loaded config > default
-        return $_ENV[$key] ?? static::$variables[$key] ?? $default;
+        // Priority: actual $_ENV > loaded config > system environment > default
+        $value = $_ENV[$key] ?? static::$variables[$key] ?? self::system($key);
+        if ($value === null) return $default;
+
+        // Dotenv and the system only provide strings, and "false" is truthy.
+        return match (is_string($value) ? Str::lower($value) : null) {
+            'true' => true,
+            'false' => false,
+            default => $value
+        };
+    }
+
+    /**
+     * Retrieves a variable from the system environment.  PHP does not add these
+     * to $_ENV when variables_order in php.ini is missing the letter E.
+     *
+     * @param string $key The environment variable key.
+     * @return string|null The value, or null if it is not set.
+     */
+    private static function system(string $key): ?string {
+        // Web servers expose request headers as HTTP_*, so skip those.
+        $localOnly = str_starts_with(strtoupper($key), 'HTTP_');
+        $value = getenv($key, $localOnly);
+        return $value === false ? null : $value;
     }
 
 }
