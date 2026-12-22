@@ -51,6 +51,20 @@ class Logger {
     private static string $logFile;
 
     /**
+     * Retrieves the LOGGING setting.  Defaults to info when it is missing or 
+     * empty.  Invalid values are returned as a string so they can be reported.
+     *
+     * @return string The configured logging level.
+     */
+    public static function configLevel(): string {
+        $level = Env::get("LOGGING");
+        if($level === null || $level === '') return self::INFO;
+
+        // Env converts true, false, and numeric values from strings.
+        return is_string($level) ? $level : var_export($level, true);
+    }
+
+    /**
      * Performs system logging if we cannot write to log file.  We also dump 
      * the message to the console/view.
      *
@@ -132,7 +146,7 @@ class Logger {
      * @return void
      */
     public static function log(string $message, string $level = self::INFO): void {
-        $loggingConfigLevel = Env::get("LOGGING");
+        $loggingConfigLevel = self::configLevel();
         if(!self::verifyLoggingLevel($loggingConfigLevel)) {
             $criticalMessage = "Invalid log level set in config: You entered $loggingConfigLevel";
             self::writeToLog($criticalMessage, self::CRITICAL);
@@ -181,7 +195,7 @@ class Logger {
      * false.
      */
     public static function shouldLog(string $level): bool {
-        $configLevel = Env::get("LOGGING");
+        $configLevel = self::configLevel();
 
         if (!isset(self::LEVELS[$configLevel]) || !isset(self::LEVELS[$level])) {
             return true; // fail-soft: don’t block logs due to config typos

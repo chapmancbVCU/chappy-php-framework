@@ -2,7 +2,6 @@
 declare(strict_types=1);
 namespace Console;
 
-use Core\Lib\Utilities\Env;
 use Core\Lib\Logging\Logger;
 use ReflectionClass;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -192,7 +191,7 @@ final class ConsoleLogger {
         $output = "\e[".$text.";".$background."m\n\n   ".$message."\n\e[0m\n";
         self::consoleLog($output);
 
-        $loggingConfigLevel = Env::get("LOGGING");
+        $loggingConfigLevel = Logger::configLevel();
         if(!Logger::verifyLoggingLevel($loggingConfigLevel)) {
             $criticalMessage = "Invalid log level set in config: You entered $loggingConfigLevel";
             $output = "\e[".$text.";".self::BG_MAGENTA."m\n\n   ".$criticalMessage."\n\e[0m\n";
