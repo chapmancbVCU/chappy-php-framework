@@ -2,12 +2,12 @@
 declare(strict_types=1);
 namespace Console\Shell;
 use InvalidArgumentException;
+use LogicException;
 use Symfony\Component\Process\Exception\ProcessSignaledException;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process as SymfonyProcess;
 use Core\Lib\Logging\Logger;
 use Console\ConsoleLogger;
-use Symfony\Component\Console\Command\Command;
 
 class ShellProcess {
     /** Replaces redacted values in anything we log. */
@@ -18,13 +18,31 @@ class ShellProcess {
 
     protected ?string $cwd = null;
     protected array $env = [];
+    protected ?float $idleTimeout = null;
     protected mixed $input = null; 
+    protected bool $interactive = false;
+    protected bool $quiet = false;
     protected array $redacted = [];
     protected ?array $shellWrapper = null;
     protected ?float $timeout = 60.0;
 
     /**
-     * Set environmental variables for the command.  Only the names are logged.
+     * Builds the environment for the command.  Symfony passes everything in 
+     * $_ENV to the command, which includes values Dotenv loaded from .env.  We 
+     * leave those out so secrets aren't shared and so a child, such as PHPUnit, 
+     * can load its own settings from .env.testing.
+     *
+     * @return array Variables for the command.  A value of false removes it.
+     */
+    private function childEnv(): array {
+        $fromDotenv = array_keys(array_diff_key($_ENV, getenv()));
+        return $this->env + array_fill_keys($fromDotenv, false);
+    }
+
+    /**
+     * Set environmental variables for the command.  Only the names are logged.  
+     * Values from the .env file are not available to the command unless they are 
+     * set here.
      *
      * @param array $env Associative array of environmental variables.
      * @return self
@@ -60,6 +78,39 @@ class ShellProcess {
             fn(mixed $arg) => "'" . str_replace("'", "'\\''", (string)$arg) . "'",
             $command
         ));
+    }
+
+    /**
+     * Allows command to run without a time limit.
+     *
+     * @return self
+     */
+    public function forever(): self {
+        return $this->timeout(null);
+    }
+
+    /**
+     * Sets how long the command can go without producing output before it is 
+     * stopped.  Can't be used with interactive.
+     *
+     * @param float|null $seconds The idle timeout in seconds
+     * @return self
+     */
+    public function idleTimeout(?float $seconds): self {
+        $this->idleTimeout = $seconds;
+        return $this;
+    }
+
+    /**
+     * Connects command directly to the current terminal.  Output appears live 
+     * with colors, the user can respond to prompts, and Ctrl+C reaches the 
+     * command.  Output is not captured, so ShellResult::output is empty.
+     *
+     * @return self
+     */
+    public function interactive(): self {
+        $this->interactive = true;
+        return $this;
     }
 
     /**
@@ -104,13 +155,13 @@ class ShellProcess {
 
     /**
      * Represents $result->successful() result as Command class constants 
-     * Command::SUCCESS and Command::FAILURE.
+     * Command::SUCCESS and Command::FAILURE.  Same as $result->status().
      *
      * @param ShellResult $result The result of execution of the command.
      * @return int Command::SUCCESS if true, otherwise Command::FAILURE.
      */
     public static function status(ShellResult $result): int {
-        return $result->successful() ? Command::SUCCESS : Command::FAILURE;
+        return $result->status();
     }
 
     /**
@@ -145,6 +196,10 @@ class ShellProcess {
         }
 
         $output .= "\n   Timeout: " . ($this->timeout ?? 'none');
+        if($this->idleTimeout !== null) {
+            $output .= "\n   Idle timeout: " . $this->idleTimeout;
+        }
+
         ConsoleLogger::log($this->mask($output), $level);
     }
 
@@ -166,6 +221,16 @@ class ShellProcess {
      */
     public function path(string $cwd): self {
         $this->cwd = $cwd;
+        return $this;
+    }
+
+    /**
+     * Turns off logging of command information.
+     *
+     * @return self
+     */
+    public function quiet(): self {
+        $this->quiet = true;
         return $this;
     }
 
@@ -197,9 +262,15 @@ class ShellProcess {
      * @param callable|null $outputCallback Callback function
      * @param bool $shouldLog Flag that determines if command information is logged
      * @return ShellResult The results of the command.
+     * @throws LogicException If interactive is used with an output callback or 
+     * idle timeout, since both need to read the output.
      */
     public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
-        if($shouldLog) $this->logArgs($command);
+        if($this->interactive && ($outputCallback !== null || $this->idleTimeout !== null)) {
+            throw new LogicException("An interactive command can't have an output callback or idle timeout.");
+        }
+
+        if($shouldLog && !$this->quiet) $this->logArgs($command);
 
         $display = $this->displayCommand($command);
         if ($this->shellWrapper !== null) {
@@ -208,17 +279,22 @@ class ShellProcess {
         }
 
         $process = is_array($command)
-            ? new SymfonyProcess($command, $this->cwd, $this->env, $this->input, $this->timeout)
-            : SymfonyProcess::fromShellCommandline($command, $this->cwd, $this->env, $this->input, $this->timeout);
+            ? new SymfonyProcess($command, $this->cwd, $this->childEnv(), $this->input, $this->timeout)
+            : SymfonyProcess::fromShellCommandline($command, $this->cwd, $this->childEnv(), $this->input, $this->timeout);
+
+        $process->setIdleTimeout($this->idleTimeout);
+        if($this->interactive) $process->inheritStdio();
 
         $interruption = null;
+        $start = hrtime(true);
         try {
             $process->run($outputCallback);
         } catch(ProcessTimedOutException | ProcessSignaledException $e) {
             $interruption = $e;
         }
 
-        return new ShellResult($process, $display, $this->redacted, $interruption);
+        $duration = (hrtime(true) - $start) / 1e9;
+        return new ShellResult($process, $display, $this->redacted, $interruption, $duration);
     }
 
     /**

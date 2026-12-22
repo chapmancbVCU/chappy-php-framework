@@ -4,6 +4,7 @@ namespace Console\Commands;
 
 use Console\Console;
 use Console\ConsoleCommand;
+use Console\Shell\Shell;
 use Symfony\Component\Console\Input\InputOption;
 
 /**
@@ -52,9 +53,10 @@ class ServeDocsCommand extends ConsoleCommand {
         $this->output->writeln("<info>Press Ctrl+C to stop the server.</info>");
 
         // Run PHP built-in server
-        $command = sprintf('php -S %s:%s -t %s', escapeshellarg($host), escapeshellarg((string)$port), escapeshellarg($docsDir));
-        passthru($command);
-
-        return self::SUCCESS;
+        return Shell::interactive()
+            ->forever()
+            ->quiet()
+            ->run(['php', '-S', "{$host}:{$port}", '-t', $docsDir])
+            ->status();
     }
 }

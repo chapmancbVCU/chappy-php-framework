@@ -4,6 +4,7 @@ namespace Console\Commands;
 
 use Console\Console;
 use Console\ConsoleCommand;
+use Console\Shell\Shell;
 use Symfony\Component\Console\Input\InputOption;
 
 /**
@@ -41,30 +42,20 @@ class ServeUserGuideCommand extends ConsoleCommand {
             Console::argOptionValidate($port, $message, $this->question(), ['integer', 'required',  "isPortUsed:$host"], true);
         }
 
-        // Change to the `docs` directory and serve the Jekyll site with specified host and port
-        $command = sprintf('cd docs && bundle exec jekyll serve --host=%s --port=%d', escapeshellarg($host), $port);
+        if (!is_dir('docs')) {
+            $this->output->writeln('<error>User guide directory not found: docs</error>');
+            return self::FAILURE;
+        }
 
         $this->output->writeln("<info>Starting Jekyll server at http://{$host}:{$port}</info>");
         $this->output->writeln("<info>Press Ctrl+C to stop the server.</info>");
 
-        // Execute command and capture output
-        $process = popen($command, 'r');
-
-        if (!$process) {
-            $this->output->writeln('<error>Failed to start Jekyll server</error>');
-            return self::FAILURE;
-        }
-
-        // Stream output to console
-        while (!feof($process)) {
-            $line = fgets($process);
-            if ($line !== false) {
-                $this->output->writeln(trim($line));
-            }
-        }
-        
-        pclose($process);
-
-        return self::SUCCESS;
+        // Serve the Jekyll site from the `docs` directory
+        return Shell::interactive()
+            ->path('docs')
+            ->forever()
+            ->quiet()
+            ->run(['bundle', 'exec', 'jekyll', 'serve', "--host={$host}", "--port={$port}"])
+            ->status();
     }
 }

@@ -4,6 +4,7 @@ namespace Console\Helpers\Testing;
 
 use Console\Console;
 use Console\FrameworkQuestion;
+use Console\Shell\Shell;
 use Core\Lib\Utilities\Arr;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -88,6 +89,7 @@ class TestRunner extends Console {
             return Command::SUCCESS;
         }
 
+        console_error("One or more tests failed.");
         return Command::FAILURE;
     }
 
@@ -164,12 +166,12 @@ class TestRunner extends Console {
      * Runs the unit test for your testing suite.
      *
      * @param string $test The test to be performed.
-     * @return void
+     * @return int Command::SUCCESS if tests passed, otherwise Command::FAILURE.
      */
-    public function runTest(string $test): void {
+    public function runTest(string $test): int {
         $command = self::testCommand() . ' ' . $test . $this->parseOptions();
         console_info('File: '.$test);
-        $this->output->writeln(shell_exec($command));
+        return Shell::interactive()->forever()->quiet()->run($command)->status();
     }
 
     /**
@@ -192,6 +194,11 @@ class TestRunner extends Console {
             return Command::SUCCESS;
         }
 
+        if(in_array(Command::FAILURE, $statuses, true)) {
+            console_error("One or more tests failed.");
+            return Command::FAILURE;
+        }
+
         // No such test class exists.
         if(!$this->testExists($testArg)) {
             console_warning(
@@ -211,15 +218,15 @@ class TestRunner extends Console {
      * to use const provided by child class.
      * @param string $extension The file extension.  Best practice is to use 
      * const provided by child class.
-     * @return int A value that indicates success, invalid, or failure.
+     * @return int Command::SUCCESS if tests passed, Command::FAILURE if any 
+     * failed, or Command::INVALID if the file is not in this test suite.
      */
     public function singleFileWithinSuite(string $testArg, string $testSuite, string $extension): int {
         if(file_exists($testSuite.$testArg.$extension)) {
             $test = ' '.$testSuite.$testArg.$extension;
-            $this->runTest($test);
-            return Command::SUCCESS;
+            return $this->runTest($test);
         }
-        return Command::FAILURE;
+        return Command::INVALID;
     }
     
     /**
@@ -253,8 +260,7 @@ class TestRunner extends Console {
         }
             
         if($exists) {
-            $this->runTest($filter);
-            return Command::SUCCESS;
+            return $this->runTest($filter);
         }
         return Command::FAILURE;
     }
@@ -317,21 +323,24 @@ class TestRunner extends Console {
     }
 
     /**
-     * Run all test files in an individual test suite.
+     * Run all test files in an individual test suite.  Remaining files still 
+     * run after a failure.
      *
      * @param array $collection All classes in a particular test suite.
-     * @return int A value that indicates success, invalid, or failure.
+     * @return int Command::SUCCESS if all files passed, otherwise 
+     * Command::FAILURE.
      */
     public function testSuite(array $collection): int {
         if(Arr::isEmpty($collection)) {
             return Command::SUCCESS;
         }
 
+        $status = Command::SUCCESS;
         foreach($collection as $fileName) {
-            $this->runTest($fileName);
+            if($this->runTest($fileName) !== Command::SUCCESS) $status = Command::FAILURE;
         }
 
-        return Command::SUCCESS;
+        return $status;
     }
 
     /**
@@ -344,9 +353,10 @@ class TestRunner extends Console {
     }
 
     /**
-     * Determines if execution of a test suite(s) is successful.  The
-     * result is determined by testing if the status value is set and 
-     * its integer value is equal to Command::SUCCESS.
+     * Determines if execution of a test suite(s) is successful.  At least one 
+     * status must be Command::SUCCESS and none can be Command::FAILURE.  Other 
+     * values, such as Command::INVALID for a file that is not in a suite, are 
+     * ignored.
      *
      * @param array<int> $suiteStatuses Array of integers that indicates a 
      * test is successful.  
@@ -354,9 +364,7 @@ class TestRunner extends Console {
      * false.
      */
     public static function testSuiteStatus(array $suiteStatuses): bool {
-        foreach($suiteStatuses as $status) {
-            if(isset($status) && $status == Command::SUCCESS) return true;
-        }
-        return false;
+        return in_array(Command::SUCCESS, $suiteStatuses, true)
+            && !in_array(Command::FAILURE, $suiteStatuses, true);
     }
 }

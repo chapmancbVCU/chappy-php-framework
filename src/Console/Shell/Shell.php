@@ -10,13 +10,35 @@ use Core\Lib\Logging\Logger;
  */
 class Shell {
     /**
-     * Set environmental variables for the command.  Only the names are logged.
+     * Set environmental variables for the command.  Only the names are logged.  
+     * Values from the .env file are not available to the command unless they are 
+     * set here.
      *
      * @param array $env Associative array of environmental variables.
      * @return ShellProcess
      */
     public static function env(array $env): ShellProcess {
         return (new ShellProcess())->env($env);
+    }
+
+    /**
+     * Allows command to run without a time limit.
+     *
+     * @return ShellProcess
+     */
+    public static function forever(): ShellProcess {
+        return (new ShellProcess())->forever();
+    }
+
+    /**
+     * Sets how long the command can go without producing output before it is 
+     * stopped.  Can't be used with interactive.
+     *
+     * @param float|null $seconds The idle timeout in seconds
+     * @return ShellProcess
+     */
+    public static function idleTimeout(?float $seconds): ShellProcess {
+        return (new ShellProcess())->idleTimeout($seconds);
     }
 
     /**
@@ -27,6 +49,16 @@ class Shell {
      */
     public static function input(mixed $input): ShellProcess {
         return (new ShellProcess())->input($input);
+    }
+
+    /**
+     * Connects command directly to the current terminal.  Output appears live 
+     * and is not captured.
+     *
+     * @return ShellProcess
+     */
+    public static function interactive(): ShellProcess {
+        return (new ShellProcess())->interactive();
     }
 
     /**
@@ -74,6 +106,15 @@ class Shell {
         return (new ShellProcess())->path($cwd);
     }
     
+    /**
+     * Turns off logging of command information.
+     *
+     * @return ShellProcess
+     */
+    public static function quiet(): ShellProcess {
+        return (new ShellProcess())->quiet();
+    }
+
     /**
      * Mask values, such as passwords and tokens, wherever they appear in 
      * logged commands, Shell::output, and exception messages.

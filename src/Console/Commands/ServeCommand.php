@@ -3,6 +3,7 @@ namespace Console\Commands;
 
 use Console\Console;
 use Console\ConsoleCommand;
+use Console\Shell\Shell;
 use Symfony\Component\Console\Input\InputOption;
 
 /**
@@ -47,9 +48,10 @@ class ServeCommand extends ConsoleCommand {
         $this->output->writeln("<info>Press Ctrl+C to stop the server.</info>");
 
         // Run PHP built-in server
-        $command = sprintf('php -S %s:%s -t . server.php', escapeshellarg($host), escapeshellarg($port));
-        passthru($command);
-
-        return self::SUCCESS;
+        return Shell::interactive()
+            ->forever()
+            ->quiet()
+            ->run(['php', '-S', "{$host}:{$port}", '-t', '.', 'server.php'])
+            ->status();
     }
 }

@@ -117,6 +117,11 @@ class RunVitestCommand extends ConsoleCommand
             return self::SUCCESS;
         }
 
+        if(in_array(self::FAILURE, [...$runBySuiteStatus, ...$testNameByFlagStatus], true)) {
+            console_error("One or more tests failed.");
+            return self::FAILURE;
+        }
+
         console_error("There was an issue running unit tests.  Check your command line input.");
         return self::FAILURE;
     }

@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Console\Shell;
 
 use Closure;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Process\Exception\ProcessSignaledException;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process as SymfonyProcess;
@@ -21,12 +22,14 @@ readonly class ShellResult
      * @param array<int,string> $redacted Values to mask in messages.
      * @param ProcessTimedOutException|ProcessSignaledException|null $interruption 
      * Reason the process was cut short, or null if it ran to completion.
+     * @param float|null $duration How long the command ran in seconds.
      */
     public function __construct(
         protected SymfonyProcess $process,
         protected ?string $command = null,
         protected array $redacted = [],
-        protected ProcessTimedOutException|ProcessSignaledException|null $interruption = null
+        protected ProcessTimedOutException|ProcessSignaledException|null $interruption = null,
+        protected ?float $duration = null
     ) {}
 
     /**
@@ -36,6 +39,15 @@ readonly class ShellResult
      */
     public function command(): string {
         return $this->mask($this->command ?? $this->process->getCommandLine());
+    }
+
+    /**
+     * How long the command ran.
+     *
+     * @return float|null The time in seconds, or null if it was not measured.
+     */
+    public function duration(): ?float {
+        return $this->duration;
     }
 
     /**
@@ -76,6 +88,8 @@ readonly class ShellResult
         if($this->successful()) return '';
 
         $reason = match(true) {
+            $this->interruption instanceof ProcessTimedOutException && $this->interruption->isIdleTimeout()
+                => "Command was stopped after {$this->interruption->getExceededTimeout()} seconds without output",
             $this->interruption instanceof ProcessTimedOutException 
                 => "Command timed out after {$this->interruption->getExceededTimeout()} seconds",
             $this->interruption instanceof ProcessSignaledException 
@@ -104,6 +118,15 @@ readonly class ShellResult
      */
     public function output(): string {
         return $this->process->getOutput();
+    }
+
+    /**
+     * Represents the result as a console command status.
+     *
+     * @return int Command::SUCCESS if successful, otherwise Command::FAILURE.
+     */
+    public function status(): int {
+        return $this->successful() ? Command::SUCCESS : Command::FAILURE;
     }
 
     /**
@@ -143,7 +166,8 @@ readonly class ShellResult
     }
 
     /**
-     * Determines if the command was stopped because it exceeded its timeout.
+     * Determines if the command was stopped because it exceeded its timeout or 
+     * idle timeout.
      *
      * @return bool True if command timed out, otherwise false.
      */
