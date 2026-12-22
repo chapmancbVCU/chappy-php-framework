@@ -16,8 +16,7 @@
             "Console\\": "src/Console/",
             "Console\\Commands\\": "src/Console/Commands/",
             "Console\\Helpers\\": "src/Console/Helpers/"
-        },
-        "classmap": ["src"]
+        }
     },
     "require": {
       "php": ">=8.4",
