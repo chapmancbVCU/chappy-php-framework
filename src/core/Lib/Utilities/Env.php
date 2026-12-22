@@ -20,7 +20,7 @@ class Env {
      *
      * This method reads the given file, parses the key-value pairs,
      * and stores them in the `$variables` array. It also ensures
-     * that boolean and numeric values are converted appropriately.
+     * that boolean values are converted appropriately.
      *
      * @param string $file Path to the `.env` file.
      * @return void
@@ -59,13 +59,12 @@ class Env {
             // Remove surrounding quotes from value if present
             $value = preg_replace('/^["\'](.*)["\']$/', '$1', $value) ?? $value;
 
-            // Convert boolean and numeric values correctly
+            // Convert boolean values.  Numbers are left as strings so values such
+            // as passwords don't change.
             if (Str::lower($value) === 'true') {
                 $value = true;
             } elseif (Str::lower($value) === 'false') {
                 $value = false;
-            } elseif (is_numeric($value)) {
-                $value = $value + 0; // Converts "12" to 12, "30.5" to 30.5, etc.
             }
 
             static::$variables[$key] = $value;

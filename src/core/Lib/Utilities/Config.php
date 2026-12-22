@@ -25,16 +25,12 @@ class Config
                 throw new \Exception("Configuration file {$file} must return an array. Error in: {$file}");
             }
 
-            // Process env() replacements and type conversion
-            Arr::walkRecursive($configData, function (&$value) {
+            // Process env() replacements and boolean conversion.  Numbers are left
+            // as strings so values such as passwords and versions don't change.
+            static::$configs[$key] = Arr::walkRecursive($configData, function (mixed $value): mixed {
                 if (is_string($value) && preg_match('/^env\((.*)\)$/', $value, $matches)) {
                     $envKey = trim($matches[1], "'\"");
                     $value = Env::get($envKey) ?? $value;
-                }
-
-                // Convert numeric strings to actual numbers
-                if (is_string($value) && is_numeric($value)) {
-                    $value = $value + 0; // Converts "12" to 12, "30.5" to 30.5, etc.
                 }
 
                 // Convert "true"/"false" strings to actual boolean values
@@ -43,9 +39,9 @@ class Config
                 } elseif ($value === 'false') {
                     $value = false;
                 }
-            });
 
-            static::$configs[$key] = $configData;
+                return $value;
+            });
         }
     }
 
