@@ -13,9 +13,9 @@
         "psr-4": {
             "Chappy\\": "src/",
             "Core\\": "src/core/",
-            "Console\\": "src/console/",
-            "Console\\Commands\\": "src/console/commands/",
-            "Console\\Helpers\\": "src/console/helpers/"
+            "Console\\": "src/Console/",
+            "Console\\Commands\\": "src/Console/commands/",
+            "Console\\Helpers\\": "src/Console/helpers/"
         },
         "classmap": ["src"]
     },
