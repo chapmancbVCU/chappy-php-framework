@@ -14,8 +14,8 @@
             "Chappy\\": "src/",
             "Core\\": "src/core/",
             "Console\\": "src/Console/",
-            "Console\\Commands\\": "src/Console/commands/",
-            "Console\\Helpers\\": "src/Console/helpers/"
+            "Console\\Commands\\": "src/Console/Commands/",
+            "Console\\Helpers\\": "src/Console/Helpers/"
         },
         "classmap": ["src"]
     },
