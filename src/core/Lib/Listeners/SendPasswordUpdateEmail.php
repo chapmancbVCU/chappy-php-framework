@@ -8,7 +8,7 @@ use Core\Lib\Mail\UpdatePasswordMailer;
 /**
  * Class for sending password updated E-mail.
  */
-class SendPasswordUpdatedEmail {
+class SendPasswordUpdateEmail {
     /**
      * Handles event for sending password updated E-mail.
      *
