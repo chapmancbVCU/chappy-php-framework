@@ -21,7 +21,7 @@ class MakeScriptCommand extends ConsoleCommand {
         $this->setName('make:script')
             ->setDescription('Generates a new script')
             ->setHelp('php console make:script <script_name>')
-            ->addArgument('script-name', InputArgument::OPTIONAL, 'Pass the name of the new script')
+            ->addArgument('script-name', InputArgument::REQUIRED, 'Pass the name of the new script')
             ->addOption('category', null, InputOption::VALUE_REQUIRED, 'The script\'s category');
     }
 

@@ -21,7 +21,7 @@ class RunScriptCommand extends ConsoleCommand {
         $this->setName('script:run')
             ->setDescription('Runs a script')
             ->setHelp('php console script:run <script_name>')
-            ->addArgument('script-name', InputArgument::OPTIONAL, 'Pass the name of the script to run')
+            ->addArgument('script-name', InputArgument::REQUIRED, 'Pass the name of the script to run')
             ->addOption('category', null, InputOption::VALUE_REQUIRED, 'The script\'s category')
             ->addOption('param', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Add additional parameters to Shell::run $args array');
     }
