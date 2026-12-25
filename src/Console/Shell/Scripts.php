@@ -63,7 +63,7 @@ class Scripts extends Console {
 
         $args = [$scriptPath];
         if(!empty($params)) $args = array_merge($args, $params);
-        // dd($args);
+
         $results = Shell::run($args);
         if($results->successful()) {
             echo $results->output();
