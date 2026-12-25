@@ -17,7 +17,7 @@ class Scripts extends Console {
      *
      * @param string $scriptPath The script path passed by reference,
      * @param string|null $category The category option that points to sub-directory 
-     * under `app/Scripts`.
+     * under `app/Scripts`.  The default value is null.
      * @return void
      */
     private static function appendCategory(string &$scriptPath, ?string $category = null): void {
@@ -31,7 +31,7 @@ class Scripts extends Console {
      *
      * @param string $scriptName The name of the new script file.
      * @param string|null $category The category option that points to sub-directory 
-     * under `app/Scripts`.
+     * under `app/Scripts`.  The default value is null.
      * @return int A value that indicates success, invalid, or failure.
      */
     public static function makeScript(string $scriptName, ?string $category = null): int {
@@ -47,7 +47,7 @@ class Scripts extends Console {
      *
      * @param string $scriptName The name of the script file to run.
      * @param string|null $category The category option that points to sub-directory 
-     * under `app/Scripts`.
+     * under `app/Scripts`. The default value is null.
      * @param array $params An array of additional parameters for the script.
      * @return int A value that indicates success, invalid, or failure.
      */
