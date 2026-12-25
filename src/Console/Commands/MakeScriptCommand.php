@@ -22,7 +22,7 @@ class MakeScriptCommand extends ConsoleCommand {
             ->setDescription('Generates a new script')
             ->setHelp('php console make:script <script_name>')
             ->addArgument('script-name', InputArgument::OPTIONAL, 'Pass the name of the new script')
-            ->addOption('category', null, InputOption::VALUE_REQUIRED, 'null');
+            ->addOption('category', null, InputOption::VALUE_REQUIRED);
     }
 
     /**
