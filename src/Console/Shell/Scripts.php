@@ -27,7 +27,8 @@ class Scripts extends Console {
     }
 
     /**
-     * Generates a new script.
+     * Generates a new script.  Use the optional `$category` parameter to specify 
+     * a sub-directory.
      *
      * @param string $scriptName The name of the new script file.
      * @param string|null $category The category option that points to sub-directory 
