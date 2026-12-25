@@ -44,7 +44,8 @@ class Scripts extends Console {
     }
 
     /**
-     * Runs a script.
+     * Runs a script.  Use the optional `$category` parameter to specify 
+     * a sub-directory.
      *
      * @param string $scriptName The name of the script file to run.
      * @param string|null $category The category option that points to sub-directory 
