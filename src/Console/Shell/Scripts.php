@@ -67,7 +67,10 @@ class Scripts extends Console {
         $results = Shell::run($args);
         if($results->successful()) {
             echo $results->output();
+            return Command::SUCCESS;
         }
-        return Command::SUCCESS;
+
+        console_info("There was a failure running the script {scriptName}.");
+        return Command::FAILURE;
     }
 }
