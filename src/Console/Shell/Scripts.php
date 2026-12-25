@@ -7,13 +7,13 @@ use Console\Helpers\Tools;
 use Symfony\Component\Console\Command\Command;
 
 /**
- * Supports command related to running scripts.
+ * Supports the command related to running scripts.
  */
 class Scripts extends Console {
     public const SCRIPTS_PATH = ROOT.DS.'app'.DS.'Scripts'.DS;
 
     /**
-     * Appends category to script path.
+     * Appends category sub-directory to the script path.
      *
      * @param string $scriptPath The script path passed by reference,
      * @param string|null $category The category option that points to sub-directory 
