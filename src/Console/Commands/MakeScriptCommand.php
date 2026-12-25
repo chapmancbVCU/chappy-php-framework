@@ -33,7 +33,7 @@ class MakeScriptCommand extends ConsoleCommand {
     protected function handle(): int
     {
         $scriptName = $this->getArgument('script-name');
-        $message = "Enter name for new script.";
+        $message = "Enter name for the new script.";
         $attributes = ['required', 'max:100'];
         if($scriptName) {
             Scripts::argOptionValidate($scriptName, $message, $this->question(), $attributes, true);
