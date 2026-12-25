@@ -48,9 +48,10 @@ class Scripts extends Console {
      * @param string $scriptName The name of the script file to run.
      * @param string|null $category The category option that points to sub-directory 
      * under `app/Scripts`.
+     * @param array $params An array of additional parameters for the script.
      * @return int A value that indicates success, invalid, or failure.
      */
-    public static function runScript(string $scriptName, ?string $category = null): int {
+    public static function runScript(string $scriptName, ?string $category = null, array $params = []): int {
         $scriptPath = self::SCRIPTS_PATH;
         self::appendCategory($scriptPath, $category);
         $scriptPath .= $scriptName;
@@ -60,7 +61,10 @@ class Scripts extends Console {
             return Command::FAILURE;
         }
 
-        $results = Shell::run($scriptPath);
+        $args = [$scriptPath];
+        if(!empty($params)) $args = array_merge($args, $params);
+        // dd($args);
+        $results = Shell::run($args);
         if($results->successful()) {
             echo $results->output();
         }

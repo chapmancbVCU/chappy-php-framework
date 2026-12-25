@@ -22,7 +22,8 @@ class RunScriptCommand extends ConsoleCommand {
             ->setDescription('Runs a script')
             ->setHelp('php console script:run <script_name>')
             ->addArgument('script-name', InputArgument::OPTIONAL, 'Pass the name of the script')
-            ->addOption('category', null, InputOption::VALUE_REQUIRED);
+            ->addOption('category', null, InputOption::VALUE_REQUIRED, 'The script\'s category')
+            ->addOption('param', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Add additional parameters to Shell::run $args array');
     }
 
     /**
@@ -40,8 +41,8 @@ class RunScriptCommand extends ConsoleCommand {
         } else {
             $scriptName = Scripts::prompt($message, $this->question(), ['max:50']);
         }
-
+        $params = $this->getOption('param');
         $category = $this->getOption('category');
-        return Scripts::runScript($scriptName, $category);
+        return Scripts::runScript($scriptName, $category, $params);
     }
 }
