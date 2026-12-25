@@ -10,7 +10,7 @@ use Symfony\Component\Console\Command\Command;
  * Supports the command related to running scripts.
  */
 class Scripts extends Console {
-    public const SCRIPTS_PATH = ROOT.DS.'app'.DS.'Scripts'.DS;
+    public const SCRIPTS_PATH = CHAPPY_BASE_PATH.DS.'app'.DS.'Scripts'.DS;
 
     /** Starting content for new scripts based on file extension. */
     private const array TEMPLATES = [
