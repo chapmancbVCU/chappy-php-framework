@@ -5,6 +5,7 @@ namespace Console\Commands;
 use Console\ConsoleCommand;
 use Console\Shell\Scripts;
 use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputOption;
 
 /**
  * Generates a new script.
@@ -20,7 +21,8 @@ class MakeScriptCommand extends ConsoleCommand {
         $this->setName('make:script')
             ->setDescription('Generates a new script')
             ->setHelp('php console make:script <script_name>')
-            ->addArgument('script-name', InputArgument::OPTIONAL, 'Pass the name of the new script');
+            ->addArgument('script-name', InputArgument::OPTIONAL, 'Pass the name of the new script')
+            ->addOption('category', null, InputOption::VALUE_REQUIRED, 'null');
     }
 
     /**
@@ -38,6 +40,8 @@ class MakeScriptCommand extends ConsoleCommand {
         } else {
             $scriptName = Scripts::prompt($message, $this->question(), ['max:50']);
         }
-        return Scripts::makeScript($scriptName);
+
+        $category = $this->getOption('category');
+        return Scripts::makeScript($scriptName, $category);
     }
 }
