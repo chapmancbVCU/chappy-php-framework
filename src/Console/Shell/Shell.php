@@ -237,18 +237,21 @@ class Shell {
     }
 
     /**
-     * Sets flags for cli options for MacOs/Linux and adds them to args array that 
-     * gets provided to the run function.
+     * Adds a flag to the array of arguments for the run function.  One character 
+     * becomes a short flag (l becomes -l) and anything longer becomes a long flag 
+     * (all becomes --all).  A value that already starts with a dash is not 
+     * changed, so use that for combined flags such as -la.
      *
      * @param array $args The array of arguments for the run function.
-     * @param string $value
-     * @return void
+     * @param string $value The flag to add.  An empty value is ignored.
+     * @return array The arguments with the flag added to the end.
      */
-    public static function setFlags(array $args, string $value) {
-        if(strlen($value) < 2) {
-            return array_merge($args, ['-'.$value]);
+    public static function setFlags(array $args, string $value): array {
+        if($value === '') return $args;
+        if(!str_starts_with($value, '-')) {
+            $value = (strlen($value) === 1 ? '-' : '--') . $value;
         }
-        return array_merge($args, ['--'.$value]);
+        return [...$args, $value];
     }
 
     /**
