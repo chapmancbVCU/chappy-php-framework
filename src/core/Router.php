@@ -198,7 +198,7 @@ class Router {
      * @return string|bool The controller in namespaced form if it exists.  
      * Otherwise we redirect.
      */
-    private static function resolveControllerClass(string $controllerShort): string|bool {
+    public static function resolveControllerClass(string $controllerShort): string|bool {
         $appClass = 'App\\Controllers\\' . $controllerShort;
         $coreClass = 'Core\\Controllers\\' . $controllerShort;
 

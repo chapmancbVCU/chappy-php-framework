@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Core\Lib\Testing;
 use Core\DB;
+use Core\Router;
 use Core\Lib\Utilities\Env;
 use Console\Helpers\Migrate;
 use Console\Shell\Shell;
@@ -145,11 +146,12 @@ abstract class ApplicationTestCase extends TestCase {
      */
     protected function controllerOutput(string $controllerSlug, string $actionSlug, array $urlSegments = []): string
     {
-        $controllerClass = 'App\\Controllers\\' . ucfirst($controllerSlug) . 'Controller';
+        $controllerName = ucfirst($controllerSlug) . 'Controller';
+        $controllerClass = Router::resolveControllerClass($controllerName);
         $actionMethod = $actionSlug . 'Action';
 
-        if (!class_exists($controllerClass)) {
-            throw new FrameworkException("Controller class {$controllerClass} not found.");
+        if (!$controllerClass) {
+            throw new FrameworkException("Controller class {$controllerName} not found.");
         }
 
         $controller = new $controllerClass($controllerSlug, $actionSlug);
