@@ -39,7 +39,7 @@ class RunScriptCommand extends ConsoleCommand {
         if($scriptName) {
             Scripts::argOptionValidate($scriptName, $message, $this->question(), $attributes, true);
         } else {
-            $scriptName = Scripts::prompt($message, $this->question(), ['max:50']);
+            $scriptName = Scripts::prompt($message, $this->question(), $attributes, [], null, true);
         }
         $params = $this->getOption('param');
         $category = $this->getOption('category');

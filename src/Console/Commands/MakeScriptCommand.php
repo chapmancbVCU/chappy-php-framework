@@ -38,7 +38,7 @@ class MakeScriptCommand extends ConsoleCommand {
         if($scriptName) {
             Scripts::argOptionValidate($scriptName, $message, $this->question(), $attributes, true);
         } else {
-            $scriptName = Scripts::prompt($message, $this->question(), ['max:50']);
+            $scriptName = Scripts::prompt($message, $this->question(), $attributes, [], null, true);
         }
 
         $category = $this->getOption('category');
