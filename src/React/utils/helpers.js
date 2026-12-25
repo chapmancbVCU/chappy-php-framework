@@ -29,6 +29,7 @@ const vars = {
 }
 
 /**
+ * Retrieves available env variables.
  * 
  * @param {string} key Environment variable key.
  * @param {string} fallback The default value to return if the key is not found.
