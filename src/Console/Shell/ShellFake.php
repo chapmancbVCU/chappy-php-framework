@@ -144,16 +144,9 @@ final class ShellFake {
      * @throws LogicException If no response matches the command.
      */
     public function handle(ShellCall $call, array $redacted, ?callable $outputCallback): ShellResult {
-        $this->calls[] = $call;
-        $response = $this->responseFor($call);
-        $process = new FakeProcess($response, $call);
+        $process = $this->record($call, $outputCallback);
 
-        if($outputCallback !== null) {
-            if($response->output !== '') $outputCallback(SymfonyProcess::OUT, $response->output);
-            if($response->errorOutput !== '') $outputCallback(SymfonyProcess::ERR, $response->errorOutput);
-        }
-
-        $interruption = $response->timedOut 
+        $interruption = $process->response->timedOut 
             ? new ProcessTimedOutException($process, ProcessTimedOutException::TYPE_GENERAL) 
             : null;
         return new ShellResult($process, $call->display, $redacted, $interruption, 0.0);
@@ -170,6 +163,25 @@ final class ShellFake {
             $this->calls,
             fn(ShellCall $call) => is_string($expected) ? $call->matches($expected) : (bool)$expected($call)
         ));
+    }
+
+    /**
+     * Records a command and creates the process that stands in for it.
+     *
+     * @param ShellCall $call The command.
+     * @param callable|null $outputCallback Callback function
+     * @return FakeProcess The process.
+     * @throws LogicException If no response matches the command.
+     */
+    private function record(ShellCall $call, ?callable $outputCallback): FakeProcess {
+        $this->calls[] = $call;
+        $response = $this->responseFor($call);
+
+        if($outputCallback !== null) {
+            if($response->output !== '') $outputCallback(SymfonyProcess::OUT, $response->output);
+            if($response->errorOutput !== '') $outputCallback(SymfonyProcess::ERR, $response->errorOutput);
+        }
+        return new FakeProcess($response, $call);
     }
 
     /**
@@ -198,5 +210,18 @@ final class ShellFake {
             "No fake response matches this command, so it was not run: {$call->display}\n"
             . "Add a pattern for it to Shell::fake."
         );
+    }
+
+    /**
+     * Records a command that was started and returns a stand-in for it.
+     *
+     * @param ShellCall $call The command.
+     * @param array<int,string> $redacted Values to mask in messages.
+     * @param callable|null $outputCallback Callback function
+     * @return RunningShell The faked command.
+     * @throws LogicException If no response matches the command.
+     */
+    public function start(ShellCall $call, array $redacted, ?callable $outputCallback): RunningShell {
+        return new RunningShell($this->record($call, $outputCallback), $call->display, $redacted, hrtime(true));
     }
 }

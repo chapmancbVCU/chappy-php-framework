@@ -154,6 +154,33 @@ class ShellProcess {
     }
 
     /**
+     * Starts a command without waiting for it to finish.  The command is stopped 
+     * if the returned object is discarded or PHP exits.
+     * 
+     * @param array|string $command The command as a string or as an array.  Use 
+     * an array for commands you plan to stop, since only the shell that runs a 
+     * string command is stopped.
+     * @param callable|null $outputCallback Callback function.  It is called while 
+     * functions of the returned object are used.
+     * @return RunningShell The command that is running.
+     * @throws LogicException If interactive is used with an output callback or 
+     * idle timeout, since both need to read the output.
+     */
+    public function start(array|string $command, ?callable $outputCallback = null): RunningShell {
+        [$commandLine, $display] = $this->prepare($command, $outputCallback, true);
+
+        $fake = ShellFake::active();
+        if($fake !== null) {
+            return $fake->start($this->toCall($command, $display, true), $this->redacted, $outputCallback);
+        }
+
+        $process = $this->createProcess($commandLine);
+        $startedAt = hrtime(true);
+        $process->start($outputCallback);
+        return new RunningShell($process, $display, $this->redacted, $startedAt);
+    }
+
+    /**
      * Represents $result->successful() result as Command class constants 
      * Command::SUCCESS and Command::FAILURE.  Same as $result->status().
      *
@@ -162,6 +189,22 @@ class ShellProcess {
      */
     public static function status(ShellResult $result): int {
         return $result->status();
+    }
+
+    /**
+     * Creates the process with the options that were set.
+     *
+     * @param array|string $commandLine The command from the prepare function.
+     * @return SymfonyProcess The process, which has not been started.
+     */
+    private function createProcess(array|string $commandLine): SymfonyProcess {
+        $process = is_array($commandLine)
+            ? new SymfonyProcess($commandLine, $this->cwd, $this->childEnv(), $this->input, $this->timeout)
+            : SymfonyProcess::fromShellCommandline($commandLine, $this->cwd, $this->childEnv(), $this->input, $this->timeout);
+
+        $process->setIdleTimeout($this->idleTimeout);
+        if($this->interactive) $process->inheritStdio();
+        return $process;
     }
 
     /**
@@ -225,6 +268,31 @@ class ShellProcess {
     }
 
     /**
+     * Performs tasks that are the same for run and start.
+     *
+     * @param array|string $command The command as a string or as an array
+     * @param callable|null $outputCallback Callback function
+     * @param bool $shouldLog Flag that determines if command information is logged
+     * @return array{array|string,string} The command to execute, and the command 
+     * to display.
+     * @throws LogicException If options can't be used together.
+     */
+    private function prepare(array|string $command, ?callable $outputCallback, bool $shouldLog): array {
+        if($this->interactive && ($outputCallback !== null || $this->idleTimeout !== null)) {
+            throw new LogicException("An interactive command can't have an output callback or idle timeout.");
+        }
+
+        if($shouldLog && !$this->quiet) $this->logArgs($command);
+
+        $display = $this->displayCommand($command);
+        if($this->shellWrapper !== null) {
+            $commandString = is_array($command) ? $this->escapeForShell($command) : $command;
+            $command = [...$this->shellWrapper, $commandString];
+        }
+        return [$command, $display];
+    }
+
+    /**
      * Turns off logging of command information.
      *
      * @return self
@@ -266,31 +334,14 @@ class ShellProcess {
      * idle timeout, since both need to read the output.
      */
     public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
-        if($this->interactive && ($outputCallback !== null || $this->idleTimeout !== null)) {
-            throw new LogicException("An interactive command can't have an output callback or idle timeout.");
-        }
-
-        if($shouldLog && !$this->quiet) $this->logArgs($command);
-
-        $display = $this->displayCommand($command);
-        $rawCommand = $command;
-        if ($this->shellWrapper !== null) {
-            $commandString = is_array($command) ? $this->escapeForShell($command) : $command;
-            $command = [...$this->shellWrapper, $commandString];
-        }
+        [$commandLine, $display] = $this->prepare($command, $outputCallback, $shouldLog);
 
         $fake = ShellFake::active();
         if($fake !== null) {
-            return $fake->handle($this->toCall($rawCommand, $display), $this->redacted, $outputCallback);
+            return $fake->handle($this->toCall($command, $display), $this->redacted, $outputCallback);
         }
 
-        $process = is_array($command)
-            ? new SymfonyProcess($command, $this->cwd, $this->childEnv(), $this->input, $this->timeout)
-            : SymfonyProcess::fromShellCommandline($command, $this->cwd, $this->childEnv(), $this->input, $this->timeout);
-
-        $process->setIdleTimeout($this->idleTimeout);
-        if($this->interactive) $process->inheritStdio();
-
+        $process = $this->createProcess($commandLine);
         $interruption = null;
         $start = hrtime(true);
         try {
@@ -319,9 +370,10 @@ class ShellProcess {
      *
      * @param array|string $command The command as a string or as an array
      * @param string $display The command with redacted values masked.
+     * @param bool $started True if the start function was used.
      * @return ShellCall The description of the command.
      */
-    private function toCall(array|string $command, string $display): ShellCall {
+    private function toCall(array|string $command, string $display, bool $started = false): ShellCall {
         return new ShellCall(
             is_array($command) ? implode(' ', $command) : $command,
             $command,
@@ -332,7 +384,8 @@ class ShellProcess {
             $this->timeout,
             $this->idleTimeout,
             $this->interactive,
-            $this->shellWrapper
+            $this->shellWrapper,
+            $started
         );
     }
 }

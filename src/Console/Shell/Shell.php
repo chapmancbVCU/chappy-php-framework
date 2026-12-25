@@ -204,15 +204,18 @@ class Shell {
      * @param string $errorOutput Text for STDERR.
      * @param int $exitCode The exit code.
      * @param bool $timedOut True if command should be reported as timed out.
+     * @param int $runningChecks How many times RunningShell::running returns true 
+     * before the command is finished.  Only used by the start function.
      * @return ShellResponse The response.
      */
     public static function response(
         string $output = '', 
         string $errorOutput = '', 
         int $exitCode = 0, 
-        bool $timedOut = false
+        bool $timedOut = false,
+        int $runningChecks = 0
     ): ShellResponse {
-        return new ShellResponse($output, $errorOutput, $exitCode, $timedOut);
+        return new ShellResponse($output, $errorOutput, $exitCode, $timedOut, $runningChecks);
     }
 
     /**
@@ -268,6 +271,19 @@ class Shell {
      */
     public static function shell(array $shellWrapper): ShellProcess {
         return (new ShellProcess())->shell($shellWrapper);
+    }
+
+    /**
+     * Starts a command without waiting for it to finish.  The command is stopped 
+     * if the returned object is discarded or PHP exits.
+     * 
+     * @param array|string $command The command as a string or as an array.  Use 
+     * an array for commands you plan to stop.
+     * @param callable|null $outputCallback Callback function
+     * @return RunningShell The command that is running.
+     */
+    public static function start(array|string $command, ?callable $outputCallback = null): RunningShell {
+        return (new ShellProcess())->start($command, $outputCallback);
     }
 
     /**

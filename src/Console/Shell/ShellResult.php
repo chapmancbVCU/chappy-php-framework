@@ -26,13 +26,15 @@ readonly class ShellResult
      * @param ProcessTimedOutException|ProcessSignaledException|null $interruption 
      * Reason the process was cut short, or null if it ran to completion.
      * @param float|null $duration How long the command ran in seconds.
+     * @param bool $stopped True if command was stopped with RunningShell::stop.
      */
     public function __construct(
         protected SymfonyProcess $process,
         protected ?string $command = null,
         protected array $redacted = [],
         protected ProcessTimedOutException|ProcessSignaledException|null $interruption = null,
-        protected ?float $duration = null
+        protected ?float $duration = null,
+        protected bool $stopped = false
     ) {}
 
     /**
@@ -117,6 +119,7 @@ readonly class ShellResult
         if($this->successful()) return '';
 
         $reason = match(true) {
+            $this->stopped => "Command was stopped",
             $this->interruption instanceof ProcessTimedOutException && $this->interruption->isIdleTimeout()
                 => "Command was stopped after {$this->interruption->getExceededTimeout()} seconds without output",
             $this->interruption instanceof ProcessTimedOutException 
@@ -163,13 +166,23 @@ readonly class ShellResult
     }
 
     /**
+     * Determines if the command was stopped with RunningShell::stop before it 
+     * was finished.
+     *
+     * @return bool True if command was stopped, otherwise false.
+     */
+    public function stopped(): bool {
+        return $this->stopped;
+    }
+
+    /**
      * Determines if the command ran to completion with an exit code of 0.
      *
      * @return bool True if successful, otherwise false.
      */
     public function successful(): bool {
         // Check interruption too since exit code isn't reliable after a timeout.
-        return $this->interruption === null && $this->process->isSuccessful();
+        return !$this->stopped && $this->interruption === null && $this->process->isSuccessful();
     }
 
     /**

@@ -19,6 +19,7 @@ readonly class ShellCall {
      * @param float|null $idleTimeout The idle timeout in seconds.
      * @param bool $interactive True if command uses the current terminal.
      * @param array|null $shell The custom shell and its arguments.
+     * @param bool $started True if the start function was used instead of run.
      */
     public function __construct(
         public string $command,
@@ -30,7 +31,8 @@ readonly class ShellCall {
         public ?float $timeout = null,
         public ?float $idleTimeout = null,
         public bool $interactive = false,
-        public ?array $shell = null
+        public ?array $shell = null,
+        public bool $started = false
     ) {}
 
     /**
