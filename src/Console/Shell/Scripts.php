@@ -4,6 +4,7 @@ namespace Console\Shell;
 
 use Console\Console;
 use Console\Helpers\Tools;
+use Symfony\Component\Console\Command\Command;
 
 /**
  * Supports command related to running scripts.
@@ -39,5 +40,30 @@ class Scripts extends Console {
         Tools::pathExists($scriptPath);
         $scriptPath .= $scriptName;
         return Tools::writeFile($scriptPath, '', 'Script');
+    }
+
+    /**
+     * Runs a script.
+     *
+     * @param string $scriptName The name of the script file to run.
+     * @param string|null $category The category option that points to sub-directory 
+     * under `app/Scripts`.
+     * @return int A value that indicates success, invalid, or failure.
+     */
+    public static function runScript(string $scriptName, ?string $category = null): int {
+        $scriptPath = self::SCRIPTS_PATH;
+        self::appendCategory($scriptPath, $category);
+        $scriptPath .= $scriptName;
+
+        if(!file_exists($scriptPath)) {
+            console_error("The script {$scriptName} does not exist");
+            return Command::FAILURE;
+        }
+
+        $results = Shell::run($scriptPath);
+        if($results->successful()) {
+            echo $results->output();
+        }
+        return Command::SUCCESS;
     }
 }
