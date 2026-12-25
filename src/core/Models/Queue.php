@@ -3,11 +3,11 @@ namespace Core\Models;
 use Core\DB;
 use Core\Model;
 use Core\Exceptions\FrameworkException;
-use Core\Lib\Utilities\Arr;
 use Core\Lib\Utilities\Config;
 use Core\Lib\Utilities\DateTime;
 use Core\Lib\Queue\QueueableJobInterface;
 use Core\Traits\HasTimestamps;
+use Throwable;
 
 /**
  * Implements features of the Queue class.
@@ -114,26 +114,29 @@ class Queue extends Model {
     /**
      * Handles tasks related to exceptions and retry of jobs.
      *
-     * @param FrameworkException $e The exception.
+     * @param Throwable $e The exception.
      * @param array $queueJob The array of jobs
      * @return void
      */
-    public static function exceptionMessaging(FrameworkException $e, array $queueJob): void {
+    public static function exceptionMessaging(Throwable $e, array $queueJob): void {
         console_warning("Job failed: " . $e->getMessage());
         $payload = $queueJob['payload'] ?? [];
         $job = self::findJob($queueJob);
 
         if($job) {
             $job->exception = $e->getMessage() . "\n" . $e->getTraceAsString();
-            if($job->attempts >= self::maxAttempts($payload)) {
+            self::updateAttempts($job);
+            $retry = $job->attempts < self::maxAttempts($payload);
+
+            if(!$retry) {
                 $job->failed_at = self::failedAt();
             } else {
-                self::updateAttempts($job);
                 $delay = self::calcRetryDelay($job, $payload);
                 $job->available_at = self::setAvailableAt($delay, $job);
             }
 
             $job->save();
+            if($retry) self::releaseReservation($job->id);
         }
     }
 
@@ -156,7 +159,7 @@ class Queue extends Model {
     private static function findFirstWithLock(string $queueName): ?self {
         $job =  self::findFirst([
             'conditions' => 'queue = ? AND reserved_at IS NULL AND failed_at IS NULL AND available_at <= ?',
-            'bind'       => [$queueName, date('Y-m-d H:i:s')],
+            'bind'       => [$queueName, DateTime::timeStamps()],
             'order'      => 'id',
             'limit'      => 1,
             'lock'       => true
@@ -171,7 +174,8 @@ class Queue extends Model {
      * @return self|null The record if it exists or null.
      */
     private static function findJob(array $queueJob): ?self {
-        return Arr::exists($queueJob, 'id') 
+        // Jobs from Redis do not have an id.
+        return isset($queueJob['id']) 
             ? self::findById($queueJob['id']) 
             : null;
     }
@@ -230,6 +234,20 @@ class Queue extends Model {
         return $payload['max_attempts'] ?? Config::get('queue.max_attempts', 3);
     }
     
+    /**
+     * Clears reserved_at field so the job can be picked up again.  Model::save 
+     * skips null values, so the field is updated directly.
+     *
+     * @param int $jobId The id of the job.
+     * @return void
+     */
+    public static function releaseReservation(int $jobId): void {
+        static::updateWhere(
+            ['reserved_at' => null],
+            ['conditions' => 'id = ?', 'bind' => [$jobId]]
+        );
+    }
+
     /**
      * Updates reserved_at field.
      *

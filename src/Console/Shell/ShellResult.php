@@ -14,6 +14,9 @@ use Symfony\Component\Process\Process as SymfonyProcess;
  */
 readonly class ShellResult
 {
+    /** Lines of STDOUT and STDERR to include in a failure message. */
+    private const int MESSAGE_LINES = 20;
+
     /**
      * Constructor
      *
@@ -79,12 +82,38 @@ readonly class ShellResult
     }
 
     /**
-     * Describes why the command failed followed by anything it wrote to STDOUT 
-     * and STDERR.  Redacted values are masked.
+     * Prepares output for display.  Progress that a command redraws on the same 
+     * line is reduced to its last update, as it would appear in a terminal.
      *
+     * @param string $text The output.
+     * @param int|null $maxLines Number of lines to keep from the end, or null 
+     * to keep everything.
+     * @return string The formatted output.
+     */
+    private function excerpt(string $text, ?int $maxLines): string {
+        $lines = [];
+        foreach(explode("\n", trim($text)) as $line) {
+            $lines[] = array_slice(explode("\r", rtrim($line, "\r")), -1)[0];
+        }
+
+        $omitted = $maxLines === null ? 0 : count($lines) - $maxLines;
+        if($omitted > 0) {
+            $lines = array_slice($lines, $omitted);
+            array_unshift($lines, "... {$omitted} earlier line(s) not shown");
+        }
+        return implode("\n", $lines);
+    }
+
+    /**
+     * Describes why the command failed followed by the end of anything it wrote 
+     * to STDOUT and STDERR.  Redacted values are masked.  Use output and 
+     * errorOutput for the complete text.
+     *
+     * @param int|null $maxLines Number of lines to include from both STDOUT and 
+     * STDERR, or null to include everything.
      * @return string The message, or an empty string if command was successful.
      */
-    public function failureMessage(): string {
+    public function failureMessage(?int $maxLines = self::MESSAGE_LINES): string {
         if($this->successful()) return '';
 
         $reason = match(true) {
@@ -97,7 +126,11 @@ readonly class ShellResult
             default => "Command failed with exit code " . ($this->exitCode() ?? 'unknown')
         };
 
-        $parts = [$reason, trim($this->output()), trim($this->errorOutput())];
+        $parts = [
+            $reason,
+            $this->excerpt($this->output(), $maxLines),
+            $this->excerpt($this->errorOutput(), $maxLines)
+        ];
         return $this->mask(implode("\n", array_filter($parts, fn(string $part) => $part !== '')));
     }
 

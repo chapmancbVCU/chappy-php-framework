@@ -9,6 +9,7 @@ use Core\Lib\Utilities\Arr;
 use Core\Lib\Queue\QueueManager;
 use Core\Models\Queue as QueueModel;
 use Symfony\Component\Console\Command\Command;
+use Throwable;
 
 /**
  * Supports commands related to queues.
@@ -18,6 +19,11 @@ class Queue extends Console {
      * Path to jobs classes.
      */
     private const JOBS_PATH = CHAPPY_BASE_PATH.DS.'app'.DS.'Jobs'.DS;
+
+    /**
+     * Id of the job being processed, or null when the worker is idle.
+     */
+    private static ?int $currentJobId = null;
 
     /**
      * Deletes a job
@@ -92,6 +98,18 @@ class Queue extends Console {
     }
 
     /**
+     * Makes the current job available again when the worker is stopped before 
+     * the job is finished.
+     *
+     * @return void
+     */
+    private static function releaseCurrentJob(): void {
+        if(self::$currentJobId === null) return;
+        QueueModel::releaseReservation(self::$currentJobId);
+        console_notice("Unfinished job was returned to the queue.");
+    }
+
+    /**
      * Manages shutdown signals.
      *
      * @return void
@@ -100,10 +118,12 @@ class Queue extends Console {
         pcntl_async_signals(true);
         pcntl_signal(SIGTERM, function() {
             console_info("Worker shutting down..."); 
+            self::releaseCurrentJob();
             exit; 
         });
         pcntl_signal(SIGINT, function() {
             console_notice("Worker interrupted..."); 
+            self::releaseCurrentJob();
             exit; 
         });
     }
@@ -122,6 +142,7 @@ class Queue extends Console {
         for($i = 0; $i < $maxIterations; $i++) {
             $job = $queue->pop($queueName);
             if ($job) {
+                self::$currentJobId = isset($job['id']) ? (int)$job['id'] : null;
                 try {
                     console_info("Processing job: " . json_encode($job['payload']));
                     $payload = $job['payload'];
@@ -132,9 +153,11 @@ class Queue extends Console {
                     $instance->handle();
                     self::deleteJob($job, $queue);
 
-                } catch (FrameworkException $e) {
+                } catch (Throwable $e) {
+                    // One bad job should not stop the worker.
                     QueueModel::exceptionMessaging($e, $job);
                 }
+                self::$currentJobId = null;
             }
 
             // wait 0.5s before polling again

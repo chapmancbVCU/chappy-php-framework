@@ -126,7 +126,7 @@ final class QueuedListenerJob implements QueueableJobInterface {
             'event'         => $event::class,
             'payload'         => $payload,
             'delay'         => (int)($opts['delay'] ?? 0),
-            'backoff '      => $opts['backoff'] ?? 0,
+            'backoff'       => $opts['backoff'] ?? 0,
             'max_attempts'    => (int)($opts['max_attempts'] ?? 0),
         ]);
     }
@@ -157,7 +157,7 @@ final class QueuedListenerJob implements QueueableJobInterface {
      * @return int|array<int,int> Either a single delay in seconds or an array of delays per attempt.
      */
     public function backoff(): int|array {
-        return $this->backoff() ?: 0;
+        return $this->backoff ?: 0;
     }
 
     /**

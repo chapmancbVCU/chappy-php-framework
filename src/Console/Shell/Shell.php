@@ -146,7 +146,7 @@ class Shell {
      */
     public static function output(ShellResult $result, ?string $level = null): void {
         if($result->failed()) {
-            $message = $result->failureMessage();
+            $message = $result->failureMessage(null);
             if(Logger::shouldLog(Logger::ERROR)) {
                 console_error($message);
             } else {
