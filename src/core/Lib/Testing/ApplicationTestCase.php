@@ -560,6 +560,9 @@ abstract class ApplicationTestCase extends TestCase {
         parent::setUp();
         JsonResponse::$testing = true;
 
+        // Must be before anything that connects to the database
+        TestDatabase::assertSafe(CHAPPY_BASE_PATH);
+
         DB::connect([
             'driver'   => Env::get('DB_CONNECTION', 'sqlite'),
             'database' => Env::get('DB_DATABASE', ':memory:'),

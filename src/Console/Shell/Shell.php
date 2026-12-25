@@ -237,6 +237,21 @@ class Shell {
     }
 
     /**
+     * Sets flags for cli options for MacOs/Linux and adds them to args array that 
+     * gets provided to the run function.
+     *
+     * @param array $args The array of arguments for the run function.
+     * @param string $value
+     * @return void
+     */
+    public static function setFlags(array $args, string $value) {
+        if(strlen($value) < 2) {
+            return array_merge($args, ['-'.$value]);
+        }
+        return array_merge($args, ['--'.$value]);
+    }
+
+    /**
      * Wrapper for specifying a custom shell executable and its execution flags for running the command.
      *
      * When set, the command is passed directly to the specified shell binary instead of

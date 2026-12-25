@@ -1,5 +1,5 @@
 <?php
-use Core\Lib\Utilities\Env;
+use Core\Lib\Testing\TestDatabase;
 
 define('DS', DIRECTORY_SEPARATOR);
 
@@ -21,13 +21,8 @@ if (!file_exists($autoloadPath)) {
 
 require_once $autoloadPath;
 
-// Load .env.testing BEFORE anything else
-$envFile = $starterBase . '/.env.testing';
-if (file_exists($envFile)) {
-    Env::load($envFile);
-} else {
-    echo "⚠️ .env.testing not found at $envFile — using fallback config.\n";
-}
+// Load .env.testing BEFORE anything else so tests never use the database in .env
+TestDatabase::configure($starterBase);
 
 define('CHAPPY_BASE_PATH', $starterBase);
 define('PHPUNIT_RUNNING', true);
