@@ -12,6 +12,14 @@ use Symfony\Component\Console\Command\Command;
 class Scripts extends Console {
     public const SCRIPTS_PATH = ROOT.DS.'app'.DS.'Scripts'.DS;
 
+    /** Starting content for new scripts based on file extension. */
+    private const array TEMPLATES = [
+        '' => "#!/usr/bin/env bash\nset -euo pipefail\n\n",
+        'sh' => "#!/usr/bin/env bash\nset -euo pipefail\n\n",
+        'php' => "#!/usr/bin/env php\n<?php\ndeclare(strict_types=1);\n\n",
+        'py' => "#!/usr/bin/env python3\n\n"
+    ];
+
     /**
      * Appends category sub-directory to the script path.
      *
@@ -27,7 +35,22 @@ class Scripts extends Console {
     }
 
     /**
-     * Generates a new script.  Use the optional `$category` parameter to specify 
+     * Determines if a script name or category would leave the scripts directory.
+     *
+     * @param string $scriptName The name of the script file.
+     * @param string|null $category The name of the category.
+     * @return bool True if the path contains `..`, otherwise false.
+     */
+    private static function leavesScriptsPath(string $scriptName, ?string $category): bool {
+        $parts = preg_split('#[/\\\\]#', $category . DS . $scriptName) ?: [];
+        if(!in_array('..', $parts, true)) return false;
+
+        console_error("Scripts must be in the app/Scripts directory.");
+        return true;
+    }
+
+    /**
+     * Generates a new script that is ready to run.  Use the optional `$category` parameter to specify 
      * a sub-directory.
      *
      * @param string $scriptName The name of the new script file.
@@ -36,43 +59,51 @@ class Scripts extends Console {
      * @return int A value that indicates success, invalid, or failure.
      */
     public static function makeScript(string $scriptName, ?string $category = null): int {
+        if(self::leavesScriptsPath($scriptName, $category)) return Command::FAILURE;
+
         $scriptPath = self::SCRIPTS_PATH;
         self::appendCategory($scriptPath, $category);
         Tools::pathExists($scriptPath);
         $scriptPath .= $scriptName;
-        return Tools::writeFile($scriptPath, '', 'Script');
+
+        $template = self::TEMPLATES[strtolower(pathinfo($scriptName, PATHINFO_EXTENSION))] ?? '';
+        $status = Tools::writeFile($scriptPath, $template, 'Script');
+        if($status === Command::SUCCESS) chmod($scriptPath, 0755);
+        return $status;
     }
 
     /**
-     * Runs a script.  Use the optional `$category` parameter to specify 
+     * Runs a script without a time limit.  Use the optional `$category` parameter to specify 
      * a sub-directory.
      *
      * @param string $scriptName The name of the script file to run.
      * @param string|null $category The category option that points to sub-directory 
      * under `app/Scripts`. The default value is null.
      * @param array $params An array of additional parameters for the script.
-     * @return int A value that indicates success, invalid, or failure.
+     * @return int The exit code of the script, or Command::FAILURE if it could 
+     * not be run.
      */
     public static function runScript(string $scriptName, ?string $category = null, array $params = []): int {
+        if(self::leavesScriptsPath($scriptName, $category)) return Command::FAILURE;
+
         $scriptPath = self::SCRIPTS_PATH;
         self::appendCategory($scriptPath, $category);
         $scriptPath .= $scriptName;
 
-        if(!file_exists($scriptPath)) {
+        if(!is_file($scriptPath)) {
             console_error("The script {$scriptName} does not exist");
             return Command::FAILURE;
         }
 
-        $args = [$scriptPath];
-        if(!empty($params)) $args = array_merge($args, $params);
-
-        $results = Shell::interactive()->run($args);
-        if($results->successful()) {
-            echo $results->output();
-            return Command::SUCCESS;
+        if(!is_executable($scriptPath)) {
+            console_error("The script {$scriptName} is not executable.  Run: chmod +x {$scriptPath}");
+            return Command::FAILURE;
         }
 
-        console_info("There was a failure running the script {scriptName}.");
-        return Command::FAILURE;
+        $result = Shell::interactive()->forever()->run([$scriptPath, ...$params]);
+        if($result->successful()) return Command::SUCCESS;
+
+        console_error("The script {$scriptName} failed with exit code {$result->exitCode()}.");
+        return $result->exitCode() > 0 ? $result->exitCode() : Command::FAILURE;
     }
 }
