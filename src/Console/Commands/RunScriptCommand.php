@@ -8,7 +8,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
 /**
- * Generates a new script.
+ * GenRuns a script.
  */
 class RunScriptCommand extends ConsoleCommand {
     /**
