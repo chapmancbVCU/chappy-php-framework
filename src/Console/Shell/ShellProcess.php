@@ -273,7 +273,7 @@ class ShellProcess {
      * @param array|string $command The command as a string or as an array
      * @param callable|null $outputCallback Callback function
      * @param bool $shouldLog Flag that determines if command information is logged
-     * @return array{array|string,string} The command to execute, and the command 
+     * @return array {array|string,string} The command to execute, and the command 
      * to display.
      * @throws LogicException If options can't be used together.
      */

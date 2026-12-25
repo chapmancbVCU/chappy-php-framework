@@ -217,6 +217,17 @@
             <div class="container-fluid underlined">
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_configLevel">configLevel</a>()
+        
+                                            <p><p>Retrieves the LOGGING setting.  Defaults to info when it is missing or
+empty.  Invalid values are returned as a string so they can be reported.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;void
                 </div>
                 <div class="col-md-8">
@@ -336,8 +347,41 @@ severity level greater or equal to is logged.</p></p>                </div>
 
             <div id="method-details">
                     <div class="method-item">
+                    <h3 id="method_configLevel">
+        <div class="location">at line 59</div>
+        <code>        static            string
+    <strong>configLevel</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Retrieves the LOGGING setting.  Defaults to info when it is missing or
+empty.  Invalid values are returned as a string so they can be reported.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td><p>The configured logging level.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_emergencyFallback">
-        <div class="location">at line 60</div>
+        <div class="location">at line 74</div>
         <code>        static        private    void
     <strong>emergencyFallback</strong>(string $message)
         </code>
@@ -380,7 +424,7 @@ the message to the console/view.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_generateLogMessage">
-        <div class="location">at line 73</div>
+        <div class="location">at line 87</div>
         <code>        static        private    string
     <strong>generateLogMessage</strong>(string $level, string $message, string $file, int $line)
         </code>
@@ -437,7 +481,7 @@ the message to the console/view.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_init">
-        <div class="location">at line 87</div>
+        <div class="location">at line 101</div>
         <code>        static        private    void
     <strong>init</strong>()
         </code>
@@ -469,7 +513,7 @@ the message to the console/view.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isLogDirWritable">
-        <div class="location">at line 106</div>
+        <div class="location">at line 120</div>
         <code>        static        private    void
     <strong>isLogDirWritable</strong>(string $logDir)
         </code>
@@ -512,7 +556,7 @@ to PHP log file and dump message to console or view.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isLogFileWritable">
-        <div class="location">at line 120</div>
+        <div class="location">at line 134</div>
         <code>        static        private    void
     <strong>isLogFileWritable</strong>()
         </code>
@@ -545,7 +589,7 @@ to PHP log file and dump message to console or view.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_log">
-        <div class="location">at line 134</div>
+        <div class="location">at line 148</div>
         <code>        static            void
     <strong>log</strong>(string $message, string $level = self::INFO)
         </code>
@@ -593,7 +637,7 @@ written to a log file.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_logDirExists">
-        <div class="location">at line 156</div>
+        <div class="location">at line 170</div>
         <code>        static        private    void
     <strong>logDirExists</strong>(string $logDir)
         </code>
@@ -635,7 +679,7 @@ written to a log file.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_logFileExists">
-        <div class="location">at line 167</div>
+        <div class="location">at line 181</div>
         <code>        static        private    void
     <strong>logFileExists</strong>()
         </code>
@@ -667,7 +711,7 @@ written to a log file.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_shouldLog">
-        <div class="location">at line 183</div>
+        <div class="location">at line 197</div>
         <code>        static            bool
     <strong>shouldLog</strong>(string $level)
         </code>
@@ -712,7 +756,7 @@ false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_verifyLoggingLevel">
-        <div class="location">at line 200</div>
+        <div class="location">at line 214</div>
         <code>        static            bool
     <strong>verifyLoggingLevel</strong>(string $level)
         </code>
@@ -754,7 +798,7 @@ false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_writeToLog">
-        <div class="location">at line 218</div>
+        <div class="location">at line 232</div>
         <code>        static        private    void
     <strong>writeToLog</strong>(string $message, string $level)
         </code>

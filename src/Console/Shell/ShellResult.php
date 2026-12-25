@@ -200,7 +200,7 @@ readonly class ShellResult
      * Throws an exception if the command was not successful and the condition 
      * is true.  A successful command never throws.
      *
-     * @param bool|Closure(ShellResult): bool $condition The condition, or a 
+     * @param bool $condition Closure (ShellResult):  The condition, or a 
      * closure that receives this result and returns the condition.
      * @return self This result, so calls can be chained.
      * @throws ShellException

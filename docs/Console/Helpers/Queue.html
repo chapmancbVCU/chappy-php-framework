@@ -178,6 +178,15 @@
                 <td><small>from&nbsp;<a href="../../Core/Traits/HasValidators.html#property_validators">
 <abbr title="Core\Traits\HasValidators">HasValidators</abbr></a></small></td>
             </tr>
+                    <tr>
+                <td class="type" id="property_currentJobId">
+                    static                                        private                    int|null
+                                                                                
+                                    </td>
+                <td>$currentJobId</td>
+                <td class="last"><p>Id of the job being processed, or null when the worker is idle.</p></td>
+                <td></td>
+            </tr>
             </table>
 
     
@@ -748,6 +757,17 @@ user is asked to enter a new value.</p></p>                </div>
                     <a href="#method_queueMigration">queueMigration</a>()
         
                                             <p><p>Creates new queue migration.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_releaseCurrentJob">releaseCurrentJob</a>()
+        
+                                            <p><p>Makes the current job available again when the worker is stopped before
+the job is finished.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -2664,7 +2684,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteJob">
-        <div class="location">at line 29</div>
+        <div class="location">at line 35</div>
         <code>        static        private    void
     <strong>deleteJob</strong>(array $job, <a href="../../Core/Lib/Queue/QueueManager.html"><abbr title="Core\Lib\Queue\QueueManager">QueueManager</abbr></a> $queue)
         </code>
@@ -2711,7 +2731,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_isValidJob">
-        <div class="location">at line 42</div>
+        <div class="location">at line 48</div>
         <code>        static        private    void
     <strong>isValidJob</strong>(string $jobClass)
         </code>
@@ -2762,7 +2782,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_iterations">
-        <div class="location">at line 55</div>
+        <div class="location">at line 61</div>
         <code>        static            int
     <strong>iterations</strong>(int|null $max = 0, bool $once = false)
         </code>
@@ -2809,7 +2829,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_makeJob">
-        <div class="location">at line 70</div>
+        <div class="location">at line 76</div>
         <code>        static            int
     <strong>makeJob</strong>(string $jobName)
         </code>
@@ -2851,7 +2871,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_queueMigration">
-        <div class="location">at line 85</div>
+        <div class="location">at line 91</div>
         <code>        static            int
     <strong>queueMigration</strong>()
         </code>
@@ -2882,8 +2902,41 @@ supply are appended to list of default validators.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_releaseCurrentJob">
+        <div class="location">at line 106</div>
+        <code>        static        private    void
+    <strong>releaseCurrentJob</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Makes the current job available again when the worker is stopped before
+the job is finished.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_shutdownSignals">
-        <div class="location">at line 99</div>
+        <div class="location">at line 117</div>
         <code>        static        private    void
     <strong>shutdownSignals</strong>()
         </code>
@@ -2915,7 +2968,7 @@ supply are appended to list of default validators.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_worker">
-        <div class="location">at line 117</div>
+        <div class="location">at line 137</div>
         <code>        static            int
     <strong>worker</strong>(int $maxIterations, string $queueName = &#039;default&#039;)
         </code>

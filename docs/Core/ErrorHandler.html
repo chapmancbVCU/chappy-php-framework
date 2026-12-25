@@ -98,14 +98,70 @@
         
 
             <div class="description">
-            <p><p>Performs error handling for application.</p></p>                    </div>
+            <p><p>Performs error handling for application.  Details about errors are only
+displayed when DEBUG is enabled.  Otherwise, they are logged and the user is
+presented with a generic page.</p></p>                    </div>
             
         
+            <h2>Constants</h2>    <table class="table table-condensed">
+                    <tr>
+                <td>
+                                                            private
+                                                                                FATAL_ERRORS
+                                    </td>
+                <td class="last">
+                    <p><em><p>Errors that end the request without throwing an exception.</p></em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>
+                                                            private
+                                                                                SENSITIVE_NAMES
+                                    </td>
+                <td class="last">
+                    <p><em><p>Names of request and system values that should never be displayed.</p></em></p>
+                    <p></p>
+                </td>
+            </tr>
+            </table>
+
     
     
             <h2>Methods</h2>
 
             <div class="container-fluid underlined">
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_debugEnabled">debugEnabled</a>()
+        
+                                            <p><p>Determines if details about errors can be displayed.  Anything other than
+an explicit value such as true, 1, on, or yes is treated as disabled.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_errorPage">errorPage</a>(bool $json = false)
+        
+                                            <p><p>Creates the generic response shown when DEBUG is not enabled.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_handleException">handleException</a>(<a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a> $exception)
+        
+                                            <p><p>Logs an exception and sends the generic response.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
                     <div class="row">
                 <div class="col-md-2 type">
                     static&nbsp;void
@@ -114,7 +170,47 @@
                     <a href="#method_initialize">initialize</a>()
         
                                             <p><p>Performs global exception handling, global error handling, and
-initialized whoops.</p></p>                </div>
+initializes whoops when DEBUG is enabled.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_logException">logException</a>(<a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a> $exception)
+        
+                                            <p><p>Writes details about an exception that was not caught to the log.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;<abbr title="Whoops\Handler\PrettyPageHandler">PrettyPageHandler</abbr>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_prettyPageHandler">prettyPageHandler</a>()
+        
+                                            <p><p>Creates the handler for the whoops page with sensitive values masked.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_registerWhoops">registerWhoops</a>()
+        
+                                            <p><p>Registers whoops to display details about errors.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_sendErrorPage">sendErrorPage</a>()
+        
+                                            <p><p>Discards any partial output and sends the generic response.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
             </div>
@@ -124,8 +220,125 @@ initialized whoops.</p></p>                </div>
 
             <div id="method-details">
                     <div class="method-item">
+                    <h3 id="method_debugEnabled">
+        <div class="location">at line 30</div>
+        <code>        static            bool
+    <strong>debugEnabled</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Determines if details about errors can be displayed.  Anything other than
+an explicit value such as true, 1, on, or yes is treated as disabled.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td><p>True if DEBUG is enabled, otherwise false.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_errorPage">
+        <div class="location">at line 40</div>
+        <code>        static            string
+    <strong>errorPage</strong>(bool $json = false)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Creates the generic response shown when DEBUG is not enabled.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>bool</td>
+                <td>$json</td>
+                <td><p>True for a JSON response, otherwise HTML is used.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td><p>The contents of the response.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_handleException">
+        <div class="location">at line 70</div>
+        <code>        static        private    void
+    <strong>handleException</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a> $exception)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Logs an exception and sends the generic response.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a></td>
+                <td>$exception</td>
+                <td><p>The exception that was not caught.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_initialize">
-        <div class="location">at line 19</div>
+        <div class="location">at line 86</div>
         <code>        static            void
     <strong>initialize</strong>()
         </code>
@@ -136,7 +349,145 @@ initialized whoops.</p></p>                </div>
 
         <div class="method-description">
                             <p><p>Performs global exception handling, global error handling, and
-initialized whoops.</p></p>                        
+initializes whoops when DEBUG is enabled.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_logException">
+        <div class="location">at line 124</div>
+        <code>        static        private    void
+    <strong>logException</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a> $exception)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Writes details about an exception that was not caught to the log.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a></td>
+                <td>$exception</td>
+                <td><p>The exception.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_prettyPageHandler">
+        <div class="location">at line 133</div>
+        <code>        static            <abbr title="Whoops\Handler\PrettyPageHandler">PrettyPageHandler</abbr>
+    <strong>prettyPageHandler</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Creates the handler for the whoops page with sensitive values masked.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><abbr title="Whoops\Handler\PrettyPageHandler">PrettyPageHandler</abbr></td>
+            <td><p>The handler.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_registerWhoops">
+        <div class="location">at line 158</div>
+        <code>        static        private    void
+    <strong>registerWhoops</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Registers whoops to display details about errors.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_sendErrorPage">
+        <div class="location">at line 175</div>
+        <code>        static        private    void
+    <strong>sendErrorPage</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Discards any partial output and sends the generic response.</p></p>                        
         </div>
         <div class="tags">
             

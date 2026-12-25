@@ -868,12 +868,12 @@ within a test file</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_parseOptions">parseOptions</a>()
         
-                                            <p><p>Parses Vitest related arguments and ignore Symfony arguments.</p></p>                </div>
+                                            <p><p>Parses related arguments and ignore Symfony arguments.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
-                    void
+                    int
                 </div>
                 <div class="col-md-8">
                     <a href="#method_runTest">runTest</a>(string $test)
@@ -970,7 +970,8 @@ successfully execute.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_testSuite">testSuite</a>(array $collection)
         
-                                            <p><p>Run all test files in an individual test suite.</p></p>                </div>
+                                            <p><p>Run all test files in an individual test suite.  Remaining files still
+run after a failure.</p></p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../../Console/Helpers/Testing/TestRunner.html#method_testSuite">
 <abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a></small></div>
             </div>
@@ -992,9 +993,10 @@ successfully execute.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_testSuiteStatus">testSuiteStatus</a>(array $suiteStatuses)
         
-                                            <p><p>Determines if execution of a test suite(s) is successful.  The
-result is determined by testing if the status value is set and
-its integer value is equal to Command::SUCCESS.</p></p>                </div>
+                                            <p><p>Determines if execution of a test suite(s) is successful.  At least one
+status must be Command::SUCCESS and none can be Command::FAILURE.  Other
+values, such as Command::INVALID for a file that is not in a suite, are
+ignored.</p></p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../../Console/Helpers/Testing/TestRunner.html#method_testSuiteStatus">
 <abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a></small></div>
             </div>
@@ -2897,7 +2899,7 @@ supply are appended to list of default validators.</p></td>
                     <div class="method-item">
                     <h3 id="method_allTests">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_allTests">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 67</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 68</div>
         <code>                    int
     <strong>allTests</strong>()
         </code>
@@ -2930,7 +2932,7 @@ supply are appended to list of default validators.</p></td>
                     <div class="method-item">
                     <h3 id="method_areAllSuitesEmpty">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_areAllSuitesEmpty">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 102</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 104</div>
         <code>                    bool
     <strong>areAllSuitesEmpty</strong>(array $testSuites)
         </code>
@@ -2975,7 +2977,7 @@ false.</p></td>
                     <div class="method-item">
                     <h3 id="method_duplicateTestNameMessage">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_duplicateTestNameMessage">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 117</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 119</div>
         <code>        static        private    void
     <strong>duplicateTestNameMessage</strong>()
         </code>
@@ -3067,7 +3069,7 @@ within a file.</p></td>
                     <div class="method-item">
                     <h3 id="method_getAllTestsInSuite">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_getAllTestsInSuite">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 142</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 144</div>
         <code>        static            array
     <strong>getAllTestsInSuite</strong>(string $path, string $extension)
         </code>
@@ -3116,7 +3118,7 @@ tests.  Best practice is to use const provided by child class.</p></td>
                     <div class="method-item">
                     <h3 id="method_noAvailableTestsMessage">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_noAvailableTestsMessage">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 151</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 153</div>
         <code>        static        private    void
     <strong>noAvailableTestsMessage</strong>()
         </code>
@@ -3158,7 +3160,7 @@ tests.  Best practice is to use const provided by child class.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Parses Vitest related arguments and ignore Symfony arguments.</p></p>                        
+                            <p><p>Parses related arguments and ignore Symfony arguments.</p></p>                        
         </div>
         <div class="tags">
             
@@ -3182,8 +3184,8 @@ test command.</p></td>
                     <div class="method-item">
                     <h3 id="method_runTest">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_runTest">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 169</div>
-        <code>                    void
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 171</div>
+        <code>                    int
     <strong>runTest</strong>(string $test)
         </code>
     </h3>
@@ -3210,8 +3212,8 @@ test command.</p></td>
 
                     <table class="table table-condensed">
         <tr>
-            <td>void</td>
-            <td></td>
+            <td>int</td>
+            <td><p>Command::SUCCESS if tests passed, otherwise Command::FAILURE.</p></td>
         </tr>
     </table>
 
@@ -3225,7 +3227,7 @@ test command.</p></td>
                     <div class="method-item">
                     <h3 id="method_selectByTestName">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_selectByTestName">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 181</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 183</div>
         <code>                    int
     <strong>selectByTestName</strong>(string $testArg)
         </code>
@@ -3268,7 +3270,7 @@ test command.</p></td>
                     <div class="method-item">
                     <h3 id="method_singleFileWithinSuite">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_singleFileWithinSuite">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 216</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 224</div>
         <code>                    int
     <strong>singleFileWithinSuite</strong>(string $testArg, string $testSuite, string $extension)
         </code>
@@ -3309,7 +3311,8 @@ const provided by child class.</p></td>
                     <table class="table table-condensed">
         <tr>
             <td>int</td>
-            <td><p>A value that indicates success, invalid, or failure.</p></td>
+            <td><p>Command::SUCCESS if tests passed, Command::FAILURE if any
+failed, or Command::INVALID if the file is not in this test suite.</p></td>
         </tr>
     </table>
 
@@ -3323,7 +3326,7 @@ const provided by child class.</p></td>
                     <div class="method-item">
                     <h3 id="method_testByFilter">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testByFilter">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 236</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 243</div>
         <code>                    int
     <strong>testByFilter</strong>(string $testArg, <a href="../../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question)
         </code>
@@ -3375,7 +3378,7 @@ successfully execute.</p></p>
                     <div class="method-item">
                     <h3 id="method_testCommand">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testCommand">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 267</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 273</div>
         <code>        static            string
     <strong>testCommand</strong>()
         </code>
@@ -3408,7 +3411,7 @@ successfully execute.</p></p>
                     <div class="method-item">
                     <h3 id="method_testExists">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testExists">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 277</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 283</div>
         <code>        static            bool
     <strong>testExists</strong>(string $name)
         </code>
@@ -3451,7 +3454,7 @@ successfully execute.</p></p>
                     <div class="method-item">
                     <h3 id="method_testFileExtensions">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testFileExtensions">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 293</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 299</div>
         <code>        static            array
     <strong>testFileExtensions</strong>()
         </code>
@@ -3484,7 +3487,7 @@ successfully execute.</p></p>
                     <div class="method-item">
                     <h3 id="method_testIfSame">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testIfSame">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 304</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 310</div>
         <code>        static            bool
     <strong>testIfSame</strong>(string $name)
         </code>
@@ -3528,7 +3531,7 @@ we return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_testSuite">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testSuite">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 325</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 333</div>
         <code>                    int
     <strong>testSuite</strong>(array $collection)
         </code>
@@ -3538,7 +3541,8 @@ we return false.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Run all test files in an individual test suite.</p></p>                        
+                            <p><p>Run all test files in an individual test suite.  Remaining files still
+run after a failure.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -3557,7 +3561,8 @@ we return false.</p></td>
                     <table class="table table-condensed">
         <tr>
             <td>int</td>
-            <td><p>A value that indicates success, invalid, or failure.</p></td>
+            <td><p>Command::SUCCESS if all files passed, otherwise
+Command::FAILURE.</p></td>
         </tr>
     </table>
 
@@ -3571,7 +3576,7 @@ we return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_testSuites">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testSuites">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 342</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 351</div>
         <code>        static            array
     <strong>testSuites</strong>()
         </code>
@@ -3604,7 +3609,7 @@ we return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_testSuiteStatus">
         <div class="location">in <a href="../../../Console/Helpers/Testing/TestRunner.html#method_testSuiteStatus">
-<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 356</div>
+<abbr title="Console\Helpers\Testing\TestRunner">TestRunner</abbr></a> at line 366</div>
         <code>        static            bool
     <strong>testSuiteStatus</strong>(array $suiteStatuses)
         </code>
@@ -3614,9 +3619,10 @@ we return false.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Determines if execution of a test suite(s) is successful.  The
-result is determined by testing if the status value is set and
-its integer value is equal to Command::SUCCESS.</p></p>                        
+                            <p><p>Determines if execution of a test suite(s) is successful.  At least one
+status must be Command::SUCCESS and none can be Command::FAILURE.  Other
+values, such as Command::INVALID for a file that is not in a suite, are
+ignored.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>

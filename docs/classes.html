@@ -255,6 +255,11 @@ for your custom commands.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                    <a href="Console/Commands/MakeScriptCommand.html"><abbr title="Console\Commands\MakeScriptCommand">MakeScriptCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Generates a new script.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                     <a href="Console/Commands/MakeSeederCommand.html"><abbr title="Console\Commands\MakeSeederCommand">MakeSeederCommand</abbr></a>    </div>
                 <div class="col-md-6"><p>Supports operations for the make:seeder command.  Use this command to make a database seeder.</p></div>
             </div>
@@ -410,6 +415,11 @@ existing profile images.  May need sudo privileges.</p></div>
                 <div class="col-md-6">
                     <a href="Console/Commands/RunMigrationCommand.html"><abbr title="Console\Commands\RunMigrationCommand">RunMigrationCommand</abbr></a>    </div>
                 <div class="col-md-6"><p>Supports ability to run a migration file.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Commands/RunScriptCommand.html"><abbr title="Console\Commands\RunScriptCommand">RunScriptCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Runs a script.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
@@ -768,6 +778,60 @@ json files.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                    <a href="Console/Shell/FakeProcess.html"><abbr title="Console\Shell\FakeProcess">FakeProcess</abbr></a>    </div>
+                <div class="col-md-6"><p>Stands in for a real process so ShellResult and RunningShell work the same for
+faked commands.  It is never started.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/RunningShell.html"><abbr title="Console\Shell\RunningShell">RunningShell</abbr></a>    </div>
+                <div class="col-md-6"><p>A command that was started with ShellProcess::start and may still be running.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/Scripts.html"><abbr title="Console\Shell\Scripts">Scripts</abbr></a>    </div>
+                <div class="col-md-6"><p>Supports the command related to running scripts.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/Shell.html"><abbr title="Console\Shell\Shell">Shell</abbr></a>    </div>
+                <div class="col-md-6"><p>A facade class that creates a fresh Process instance.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/ShellCall.html"><abbr title="Console\Shell\ShellCall">ShellCall</abbr></a>    </div>
+                <div class="col-md-6"><p>Describes a command that was run while Shell::fake was active.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/ShellException.html"><abbr title="Console\Shell\ShellException">ShellException</abbr></a>    </div>
+                <div class="col-md-6"><p>Thrown by ShellResult::throw() and ShellResult::throwIf() when a command
+was not successful.  The message has any redacted values masked.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/ShellFake.html"><abbr title="Console\Shell\ShellFake">ShellFake</abbr></a>    </div>
+                <div class="col-md-6"><p>Replaces real commands with canned responses during tests.  Use it through
+Shell::fake and the assert functions of the Shell class.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>    </div>
+                <div class="col-md-6"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/ShellResponse.html"><abbr title="Console\Shell\ShellResponse">ShellResponse</abbr></a>    </div>
+                <div class="col-md-6"><p>The outcome a faked command should have.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>    </div>
+                <div class="col-md-6"><p>The outcome of a command.  Commands that time out or are stopped by a
+signal are reported as failed results.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                     <a href="Core/Application.html"><abbr title="Core\Application">Application</abbr></a>    </div>
                 <div class="col-md-6"><p>The Application class supports basic functional needs of the application.</p></div>
             </div>
@@ -826,7 +890,9 @@ variable is an associative array.</p></div>
                     <div class="row">
                 <div class="col-md-6">
                     <a href="Core/ErrorHandler.html"><abbr title="Core\ErrorHandler">ErrorHandler</abbr></a>    </div>
-                <div class="col-md-6"><p>Performs error handling for application.</p></div>
+                <div class="col-md-6"><p>Performs error handling for application.  Details about errors are only
+displayed when DEBUG is enabled.  Otherwise, they are logged and the user is
+presented with a generic page.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
@@ -1380,6 +1446,11 @@ that support Redis queue operations.</p></div>
                 <div class="col-md-6">
                     <a href="Core/Lib/Testing/InteractsWithTime.html"><abbr title="Core\Lib\Testing\InteractsWithTime">InteractsWithTime</abbr></a>    </div>
                 <div class="col-md-6"><p>Time travel helpers for tests.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Testing/TestDatabase.html"><abbr title="Core\Lib\Testing\TestDatabase">TestDatabase</abbr></a>    </div>
+                <div class="col-md-6"><p>Prevents tests from using the application's real database.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
