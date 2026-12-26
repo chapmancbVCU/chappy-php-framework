@@ -25,6 +25,8 @@ class ShellProcess {
     protected bool $interactive = false;
     protected bool $quiet = false;
     protected array $redacted = [];
+    protected int $savePermissions = 0600;
+    protected ?string $savePath = null;
     protected ?array $shellWrapper = null;
     protected ?float $timeout = 60.0;
 
@@ -75,11 +77,7 @@ class ShellProcess {
             );
         }
 
-        // Not escapeshellarg() because on Windows it doesn't use POSIX quoting.
-        return implode(' ', array_map(
-            fn(mixed $arg) => "'" . str_replace("'", "'\\''", (string)$arg) . "'",
-            $command
-        ));
+        return self::quote($command);
     }
 
     /**
@@ -198,6 +196,9 @@ class ShellProcess {
     public function start(array|string $command, ?callable $outputCallback = null): RunningShell {
         if($this->expects !== []) {
             throw new LogicException("The expect function can only be used with run.");
+        }
+        if($this->savePath !== null) {
+            throw new LogicException("The saveTo function can only be used with run and pipe.");
         }
 
         [$commandLine, $display] = $this->prepare($command, $outputCallback, true);
@@ -330,6 +331,32 @@ class ShellProcess {
     }
 
     /**
+     * Sends the output of each command to the next one.  The result is only 
+     * successful if every command is successful.  Its output is from the last 
+     * command, its error output is from all of them, and its exit code is from the 
+     * last command that failed.
+     * 
+     * @param array<int,array<int,mixed>> $commands The commands, each as an array.
+     * @param callable|null $outputCallback Callback function
+     * @param bool $shouldLog Flag that determines if command information is logged
+     * @return ShellResult The results of the commands.
+     * @throws InvalidArgumentException If there are no commands or one is not an 
+     * array.
+     * @throws LogicException If shell, expect, or interactive is used.
+     */
+    public function pipe(array $commands, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
+        foreach($commands as $command) {
+            if(!is_array($command) || $command === []) {
+                throw new InvalidArgumentException("Each command for the pipe function must be an array.");
+            }
+        }
+        if($commands === []) {
+            throw new InvalidArgumentException("The pipe function requires at least one command.");
+        }
+        return $this->runPipeline(array_values($commands), $outputCallback, $shouldLog);
+    }
+
+    /**
      * Turns off logging of command information.
      *
      * @return self
@@ -337,6 +364,21 @@ class ShellProcess {
     public function quiet(): self {
         $this->quiet = true;
         return $this;
+    }
+
+    /**
+     * Quotes a command for POSIX shells.
+     *
+     * @internal
+     * @param array $command The command as an array.
+     * @return string The quoted command.
+     */
+    public static function quote(array $command): string {
+        // Not escapeshellarg() because on Windows it doesn't use POSIX quoting.
+        return implode(' ', array_map(
+            fn(mixed $arg) => "'" . str_replace("'", "'\\''", (string)$arg) . "'",
+            $command
+        ));
     }
 
     /**
@@ -372,6 +414,8 @@ class ShellProcess {
      * with input or interactive.
      */
     public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
+        if($this->savePath !== null) return $this->runPipeline([$command], $outputCallback, $shouldLog);
+
         [$commandLine, $display] = $this->prepare($command, $outputCallback, $shouldLog);
 
         $fake = ShellFake::active();
@@ -408,6 +452,83 @@ class ShellProcess {
     }
 
     /**
+     * Runs commands that are connected or have their output saved.
+     *
+     * @param array<int,array|string> $commands The commands.
+     * @param callable|null $outputCallback Callback function
+     * @param bool $shouldLog Flag that determines if command information is logged
+     * @return ShellResult The results of the commands.
+     * @throws LogicException If shell, expect, or interactive is used.
+     */
+    private function runPipeline(array $commands, ?callable $outputCallback, bool $shouldLog): ShellResult {
+        if($this->shellWrapper !== null || $this->expects !== [] || $this->interactive) {
+            throw new LogicException("The pipe and saveTo functions can't be used with shell, expect, or interactive.");
+        }
+
+        $display = implode(' | ', array_map($this->displayCommand(...), $commands));
+        if($shouldLog && !$this->quiet) $this->logArgs($display);
+
+        $path = $this->savePath;
+        if($path !== null && !preg_match('/^(\/|[a-z]:)/i', $path)) {
+            $path = ($this->cwd ?? getcwd()) . DIRECTORY_SEPARATOR . $path;
+        }
+
+        $fake = ShellFake::active();
+        if($fake !== null) {
+            $command = implode(' | ', array_map(
+                fn(array|string $command) => is_array($command) ? implode(' ', $command) : $command, 
+                $commands
+            ));
+            $call = $this->toCall($command, $display, false, count($commands) === 1 ? $commands[0] : $commands, $path);
+            return $fake->handle($call, $this->redacted, $outputCallback);
+        }
+
+        $pipeline = new ShellPipeline($commands, $path, $this->savePermissions);
+        try {
+            $process = $this->createProcess($pipeline->commandLine());
+            $interruption = null;
+            $start = hrtime(true);
+            try {
+                $process->run($outputCallback);
+            } catch(ProcessTimedOutException | ProcessSignaledException $e) {
+                $interruption = $e;
+            }
+
+            $duration = (hrtime(true) - $start) / 1e9;
+            $result = new ShellResult(
+                $process, 
+                $display, 
+                $this->redacted, 
+                $interruption, 
+                $duration, 
+                failures: count($commands) > 1 ? $pipeline->failures() : []
+            );
+            if($result->successful()) $pipeline->save();
+            return $result;
+        } finally {
+            $pipeline->cleanUp();
+        }
+    }
+
+    /**
+     * Saves output to a file instead of capturing it.  This works for output of 
+     * any size since it is never loaded into PHP.  The file is only created or 
+     * replaced if the command is successful.  Can't be used with start, shell, 
+     * expect, or interactive.
+     *
+     * @param string $path The file.  Its directory must exist.  A relative path is 
+     * based on the working directory of the command.
+     * @param int $permissions The permissions for the file.  By default, only the 
+     * user that ran the command can read it.
+     * @return self
+     */
+    public function saveTo(string $path, int $permissions = 0600): self {
+        $this->savePath = $path;
+        $this->savePermissions = $permissions;
+        return $this;
+    }
+
+    /**
      * Sets timeout in seconds.
      *
      * @param float|null $seconds The timeout in seconds
@@ -424,12 +545,21 @@ class ShellProcess {
      * @param array|string $command The command as a string or as an array
      * @param string $display The command with redacted values masked.
      * @param bool $started True if the start function was used.
+     * @param array|string|null $rawCommand The command as it was provided, if it 
+     * is different.
+     * @param string|null $savePath The file for the output.
      * @return ShellCall The description of the command.
      */
-    private function toCall(array|string $command, string $display, bool $started = false): ShellCall {
+    private function toCall(
+        array|string $command, 
+        string $display, 
+        bool $started = false, 
+        array|string|null $rawCommand = null, 
+        ?string $savePath = null
+    ): ShellCall {
         return new ShellCall(
             is_array($command) ? implode(' ', $command) : $command,
-            $command,
+            $rawCommand ?? $command,
             $display,
             $this->cwd,
             $this->env,
@@ -439,7 +569,8 @@ class ShellProcess {
             $this->interactive,
             $this->shellWrapper,
             $started,
-            $this->expects
+            $this->expects,
+            $savePath
         );
     }
 }

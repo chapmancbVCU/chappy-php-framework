@@ -70,7 +70,8 @@ final class FakeProcess extends SymfonyProcess {
 
     /** @inheritDoc */
     public function getOutput(): string {
-        return $this->call->interactive ? '' : $this->response->output;
+        $isCaptured = !$this->call->interactive && $this->call->savePath === null;
+        return $isCaptured ? $this->response->output : '';
     }
 
     /** @inheritDoc */

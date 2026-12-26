@@ -196,6 +196,19 @@ class Shell {
     }
     
     /**
+     * Sends the output of each command to the next one.  The result is only 
+     * successful if every command is successful.
+     * 
+     * @param array<int,array<int,mixed>> $commands The commands, each as an array.
+     * @param callable|null $outputCallback Callback function
+     * @param bool $shouldLog Flag that determines if command information is logged
+     * @return ShellResult The results of the commands.
+     */
+    public static function pipe(array $commands, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
+        return (new ShellProcess())->pipe($commands, $outputCallback, $shouldLog);
+    }
+
+    /**
      * Turns off logging of command information.
      *
      * @return ShellProcess
@@ -255,6 +268,18 @@ class Shell {
      */
     public static function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
         return (new ShellProcess())->run($command, $outputCallback, $shouldLog);
+    }
+
+    /**
+     * Saves output to a file instead of capturing it.  The file is only created 
+     * or replaced if the command is successful.
+     *
+     * @param string $path The file.  Its directory must exist.
+     * @param int $permissions The permissions for the file.
+     * @return ShellProcess
+     */
+    public static function saveTo(string $path, int $permissions = 0600): ShellProcess {
+        return (new ShellProcess())->saveTo($path, $permissions);
     }
 
     /**

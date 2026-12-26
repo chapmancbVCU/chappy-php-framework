@@ -9,7 +9,8 @@ readonly class ShellCall {
     /**
      * Constructor
      *
-     * @param string $command The command as text.  Arrays are joined with spaces.
+     * @param string $command The command as text.  Arrays are joined with spaces, 
+     * and commands for the pipe function are joined with ' | '.
      * @param array|string $rawCommand The command exactly as it was provided.
      * @param string $display The command with redacted values masked.
      * @param string|null $path The working directory.
@@ -22,6 +23,7 @@ readonly class ShellCall {
      * @param bool $started True if the start function was used instead of run.
      * @param array<int,array{pattern: string, answer: string|\Closure, secret: bool}> $expects 
      * Prompts and answers set with the expect function.
+     * @param string|null $savePath The file set with the saveTo function.
      */
     public function __construct(
         public string $command,
@@ -35,7 +37,8 @@ readonly class ShellCall {
         public bool $interactive = false,
         public ?array $shell = null,
         public bool $started = false,
-        public array $expects = []
+        public array $expects = [],
+        public ?string $savePath = null
     ) {}
 
     /**

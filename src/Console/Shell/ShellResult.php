@@ -29,6 +29,8 @@ readonly class ShellResult
      * @param bool $stopped True if command was stopped with RunningShell::stop.
      * @param string|null $unansweredPrompt Text the command stopped on if it timed 
      * out while the expect function was used.
+     * @param array<int,string> $failures Commands that failed when the pipe 
+     * function was used.
      */
     public function __construct(
         protected SymfonyProcess $process,
@@ -37,7 +39,8 @@ readonly class ShellResult
         protected ProcessTimedOutException|ProcessSignaledException|null $interruption = null,
         protected ?float $duration = null,
         protected bool $stopped = false,
-        protected ?string $unansweredPrompt = null
+        protected ?string $unansweredPrompt = null,
+        protected array $failures = []
     ) {}
 
     /**
@@ -134,6 +137,10 @@ readonly class ShellResult
 
         if($this->unansweredPrompt !== null) {
             $reason .= "\nIt may be waiting for an answer to: {$this->unansweredPrompt}";
+        }
+
+        if($this->failures !== [] && $this->interruption === null) {
+            $reason .= "\nFailed in pipe: " . implode(', ', $this->failures);
         }
 
         $parts = [

@@ -149,7 +149,11 @@ final class ShellFake {
         $interruption = $process->response->timedOut 
             ? new ProcessTimedOutException($process, ProcessTimedOutException::TYPE_GENERAL) 
             : null;
-        return new ShellResult($process, $call->display, $redacted, $interruption, 0.0);
+        $result = new ShellResult($process, $call->display, $redacted, $interruption, 0.0);
+        if($call->savePath !== null && $result->successful()) {
+            file_put_contents($call->savePath, $process->response->output);
+        }
+        return $result;
     }
 
     /**
