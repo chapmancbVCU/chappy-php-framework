@@ -78,6 +78,24 @@ class Shell {
     }
 
     /**
+     * Answers a prompt when it appears in the output.  Call it once for each 
+     * prompt.  Requires Linux, and can't be used with input, interactive, or start.
+     *
+     * @param string $pattern Regular expression for the prompt.
+     * @param string|Closure $answer The answer, or a closure that receives the text 
+     * that matched and returns the answer.
+     * @param bool $secret True to mask the answer the same way as redact.
+     * @return ShellProcess
+     */
+    public static function expect(
+        string $pattern, 
+        #[\SensitiveParameter] string|Closure $answer, 
+        bool $secret = false
+    ): ShellProcess {
+        return (new ShellProcess())->expect($pattern, $answer, $secret);
+    }
+
+    /**
      * Replaces real commands with canned responses for tests.  A command that 
      * does not match any pattern throws an exception and is not run.  Use 
      * Shell::restore when finished.

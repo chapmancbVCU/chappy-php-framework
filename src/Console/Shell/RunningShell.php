@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace Console\Shell;
 
+use Closure;
+use InvalidArgumentException;
 use Symfony\Component\Process\Exception\ProcessSignaledException;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process as SymfonyProcess;
@@ -158,5 +160,35 @@ final class RunningShell {
             return $this->finish($e);
         }
         return $this->finish();
+    }
+
+    /**
+     * Waits until the command is ready, such as when a server reports that it 
+     * is listening.  The command keeps running.
+     *
+     * @param string|Closure $condition Regular expression to find in STDOUT or 
+     * STDERR, or a closure that receives this object and returns true when ready.
+     * @param float|null $seconds How long to wait, or null to wait until the 
+     * command is finished.
+     * @return bool True if the condition was met.  False if time ran out or the 
+     * command finished first.
+     * @throws InvalidArgumentException If the pattern is not valid.
+     */
+    public function waitUntil(string|Closure $condition, ?float $seconds = null): bool {
+        if(is_string($condition)) {
+            ShellPrompts::validatePattern($condition);
+            $condition = fn() => preg_match($condition, $this->output()) === 1
+                || preg_match($condition, $this->errorOutput()) === 1;
+        }
+
+        $start = hrtime(true);
+        while(true) {
+            // Check running first so output from a finished command is included.
+            $running = $this->running();
+            if($condition($this)) return true;
+            if(!$running) return false;
+            if($seconds !== null && (hrtime(true) - $start) / 1e9 >= $seconds) return false;
+            usleep(20000);
+        }
     }
 }

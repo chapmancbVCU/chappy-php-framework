@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace Console\Shell;
+use Closure;
 use InvalidArgumentException;
 use LogicException;
 use Symfony\Component\Process\Exception\ProcessSignaledException;
@@ -18,6 +19,7 @@ class ShellProcess {
 
     protected ?string $cwd = null;
     protected array $env = [];
+    protected array $expects = [];
     protected ?float $idleTimeout = null;
     protected mixed $input = null; 
     protected bool $interactive = false;
@@ -78,6 +80,33 @@ class ShellProcess {
             fn(mixed $arg) => "'" . str_replace("'", "'\\''", (string)$arg) . "'",
             $command
         ));
+    }
+
+    /**
+     * Answers a prompt when it appears in the output.  Call it once for each 
+     * prompt, including prompts that are repeated.  Each answer is only used 
+     * once, and answers for prompts that never appear are ignored.  Requires 
+     * Linux, and can't be used with input, interactive, or start.
+     *
+     * @param string $pattern Regular expression for the prompt.  Color codes are 
+     * removed from output before it is checked.
+     * @param string|Closure $answer The answer, or a closure that receives the text 
+     * that matched and returns the answer.  Time spent in the closure does not 
+     * count towards timeouts.
+     * @param bool $secret True to mask the answer the same way as redact.
+     * @return self
+     * @throws InvalidArgumentException If the pattern is not valid.
+     */
+    public function expect(
+        string $pattern, 
+        #[\SensitiveParameter] string|Closure $answer, 
+        bool $secret = false
+    ): self {
+        ShellPrompts::validatePattern($pattern);
+        if($secret && is_string($answer)) $this->redact($answer);
+
+        $this->expects[] = ['pattern' => $pattern, 'answer' => $answer, 'secret' => $secret];
+        return $this;
     }
 
     /**
@@ -164,9 +193,13 @@ class ShellProcess {
      * functions of the returned object are used.
      * @return RunningShell The command that is running.
      * @throws LogicException If interactive is used with an output callback or 
-     * idle timeout, since both need to read the output.
+     * idle timeout, since both need to read the output.  Also if expect is used.
      */
     public function start(array|string $command, ?callable $outputCallback = null): RunningShell {
+        if($this->expects !== []) {
+            throw new LogicException("The expect function can only be used with run.");
+        }
+
         [$commandLine, $display] = $this->prepare($command, $outputCallback, true);
 
         $fake = ShellFake::active();
@@ -282,6 +315,10 @@ class ShellProcess {
             throw new LogicException("An interactive command can't have an output callback or idle timeout.");
         }
 
+        if($this->expects !== [] && ($this->interactive || $this->input !== null)) {
+            throw new LogicException("The expect function can't be used with input or interactive.");
+        }
+
         if($shouldLog && !$this->quiet) $this->logArgs($command);
 
         $display = $this->displayCommand($command);
@@ -331,7 +368,8 @@ class ShellProcess {
      * @param bool $shouldLog Flag that determines if command information is logged
      * @return ShellResult The results of the command.
      * @throws LogicException If interactive is used with an output callback or 
-     * idle timeout, since both need to read the output.
+     * idle timeout, since both need to read the output.  Also if expect is used 
+     * with input or interactive.
      */
     public function run(array|string $command, ?callable $outputCallback = null, bool $shouldLog = true): ShellResult {
         [$commandLine, $display] = $this->prepare($command, $outputCallback, $shouldLog);
@@ -341,17 +379,32 @@ class ShellProcess {
             return $fake->handle($this->toCall($command, $display), $this->redacted, $outputCallback);
         }
 
+        $prompts = $this->expects === [] ? null : new ShellPrompts($this->expects);
+        if($prompts !== null) $commandLine = ShellPrompts::commandLine($commandLine);
+
         $process = $this->createProcess($commandLine);
         $interruption = null;
         $start = hrtime(true);
         try {
-            $process->run($outputCallback);
+            if($prompts === null) {
+                $process->run($outputCallback);
+            } else {
+                $prompts->run($process, $this->idleTimeout, $outputCallback, $this->redact(...));
+            }
         } catch(ProcessTimedOutException | ProcessSignaledException $e) {
             $interruption = $e;
         }
 
         $duration = (hrtime(true) - $start) / 1e9;
-        return new ShellResult($process, $display, $this->redacted, $interruption, $duration);
+        $unanswered = $interruption instanceof ProcessTimedOutException ? $prompts?->unanswered() : null;
+        return new ShellResult(
+            $process, 
+            $display, 
+            $this->redacted, 
+            $interruption, 
+            $duration, 
+            unansweredPrompt: $unanswered
+        );
     }
 
     /**
@@ -385,7 +438,8 @@ class ShellProcess {
             $this->idleTimeout,
             $this->interactive,
             $this->shellWrapper,
-            $started
+            $started,
+            $this->expects
         );
     }
 }

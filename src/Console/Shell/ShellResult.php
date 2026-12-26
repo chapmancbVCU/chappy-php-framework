@@ -27,6 +27,8 @@ readonly class ShellResult
      * Reason the process was cut short, or null if it ran to completion.
      * @param float|null $duration How long the command ran in seconds.
      * @param bool $stopped True if command was stopped with RunningShell::stop.
+     * @param string|null $unansweredPrompt Text the command stopped on if it timed 
+     * out while the expect function was used.
      */
     public function __construct(
         protected SymfonyProcess $process,
@@ -34,7 +36,8 @@ readonly class ShellResult
         protected array $redacted = [],
         protected ProcessTimedOutException|ProcessSignaledException|null $interruption = null,
         protected ?float $duration = null,
-        protected bool $stopped = false
+        protected bool $stopped = false,
+        protected ?string $unansweredPrompt = null
     ) {}
 
     /**
@@ -129,6 +132,10 @@ readonly class ShellResult
             default => "Command failed with exit code " . ($this->exitCode() ?? 'unknown')
         };
 
+        if($this->unansweredPrompt !== null) {
+            $reason .= "\nIt may be waiting for an answer to: {$this->unansweredPrompt}";
+        }
+
         $parts = [
             $reason,
             $this->excerpt($this->output(), $maxLines),
@@ -219,5 +226,17 @@ readonly class ShellResult
      */
     public function timedOut(): bool {
         return $this->interruption instanceof ProcessTimedOutException;
+    }
+
+    /**
+     * The text a command stopped on when it timed out while the expect function 
+     * was used.  This is likely a prompt that was not expected, or one that was 
+     * asked again because the answer was rejected.
+     *
+     * @return string|null The text with redacted values masked, or null if there 
+     * is none.
+     */
+    public function unansweredPrompt(): ?string {
+        return $this->unansweredPrompt === null ? null : $this->mask($this->unansweredPrompt);
     }
 }

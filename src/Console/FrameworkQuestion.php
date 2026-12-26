@@ -4,6 +4,7 @@ namespace Console;
 
 use Core\Exceptions\FrameworkException;
 use Core\Exceptions\FrameworkRuntimeException;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Exception\MissingInputException;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
@@ -146,7 +147,8 @@ class FrameworkQuestion {
                 return $this->promptUser($question, $message);
             } catch (MissingInputException $e) {
                 console_error($e->getMessage());
-                die;
+                // A plain die reports success to whatever ran this command.
+                exit(Command::FAILURE);
             }
         }
         return $this->promptUser($question);
@@ -264,7 +266,9 @@ class FrameworkQuestion {
     }
 
     /**
-     * Sets timeout for input.
+     * Sets timeout for input.  The command exits with a status of 
+     * Command::FAILURE when there is no answer in time.  This only works in a 
+     * terminal and not when input is piped to the command.
      *
      * @param int|array $timeout The time in seconds before prompt timeout.  
      * Default value is null.

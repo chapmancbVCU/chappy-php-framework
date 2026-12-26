@@ -20,6 +20,8 @@ readonly class ShellCall {
      * @param bool $interactive True if command uses the current terminal.
      * @param array|null $shell The custom shell and its arguments.
      * @param bool $started True if the start function was used instead of run.
+     * @param array<int,array{pattern: string, answer: string|\Closure, secret: bool}> $expects 
+     * Prompts and answers set with the expect function.
      */
     public function __construct(
         public string $command,
@@ -32,7 +34,8 @@ readonly class ShellCall {
         public ?float $idleTimeout = null,
         public bool $interactive = false,
         public ?array $shell = null,
-        public bool $started = false
+        public bool $started = false,
+        public array $expects = []
     ) {}
 
     /**
