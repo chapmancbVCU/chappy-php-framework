@@ -108,7 +108,7 @@ final class Controller extends Console {
 
         $message = "Do you want to set a name for your layout? (y/n)";
         if(self::confirm($message, $question)) {
-            $response = self::prompt(self::PROMPT_MESSAGE, $question, ['max:50', 'fieldName:layout']);
+            $response = self::prompt(self::LAYOUT_PROMPT, $question, ['max:50', 'fieldName:layout']);
             return Str::lower($response);
         } else {
             return 'default';
