@@ -21,7 +21,7 @@ readonly class ShellCall {
      * @param bool $interactive True if command uses the current terminal.
      * @param array|null $shell The custom shell and its arguments.
      * @param bool $started True if the start function was used instead of run.
-     * @param array<int,array{pattern: string, answer: string|\Closure, secret: bool}> $expects 
+     * @param array<int,array> $expects {pattern: string, answer: string|\Closure, secret: bool}> 
      * Prompts and answers set with the expect function.
      * @param string|null $savePath The file set with the saveTo function.
      */

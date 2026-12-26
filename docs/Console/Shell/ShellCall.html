@@ -111,7 +111,7 @@
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(string $command, <abbr title="Console\Shell\array|string">array|string</abbr> $rawCommand, string $display, string|null $path = null, array $env = [], mixed $input = null, float|null $timeout = null, float|null $idleTimeout = null, bool $interactive = false, array|null $shell = null, bool $started = false)
+                    <a href="#method___construct">__construct</a>(string $command, <abbr title="Console\Shell\array|string">array|string</abbr> $rawCommand, string $display, string|null $path = null, array $env = [], mixed $input = null, float|null $timeout = null, float|null $idleTimeout = null, bool $interactive = false, array|null $shell = null, bool $started = false, array $expects = [], string|null $savePath = null)
         
                                             <p>Constructor</p>                </div>
                 <div class="col-md-2"></div>
@@ -134,9 +134,9 @@
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location">at line 24</div>
+        <div class="location">at line 28</div>
         <code>                    
-    <strong>__construct</strong>(string $command, <abbr title="Console\Shell\array|string">array|string</abbr> $rawCommand, string $display, string|null $path = null, array $env = [], mixed $input = null, float|null $timeout = null, float|null $idleTimeout = null, bool $interactive = false, array|null $shell = null, bool $started = false)
+    <strong>__construct</strong>(string $command, <abbr title="Console\Shell\array|string">array|string</abbr> $rawCommand, string $display, string|null $path = null, array $env = [], mixed $input = null, float|null $timeout = null, float|null $idleTimeout = null, bool $interactive = false, array|null $shell = null, bool $started = false, array $expects = [], string|null $savePath = null)
         </code>
     </h3>
     <div class="details">    
@@ -153,7 +153,8 @@
                     <tr>
                 <td>string</td>
                 <td>$command</td>
-                <td><p>The command as text.  Arrays are joined with spaces.</p></td>
+                <td><p>The command as text.  Arrays are joined with spaces,
+and commands for the pipe function are joined with ' | '.</p></td>
             </tr>
                     <tr>
                 <td><abbr title="Console\Shell\array|string">array|string</abbr></td>
@@ -205,6 +206,17 @@
                 <td>$started</td>
                 <td><p>True if the start function was used instead of run.</p></td>
             </tr>
+                    <tr>
+                <td>array</td>
+                <td>$expects</td>
+                <td><p>{pattern: string, answer: string|\Closure, secret: bool}&gt;
+Prompts and answers set with the expect function.</p></td>
+            </tr>
+                    <tr>
+                <td>string|null</td>
+                <td>$savePath</td>
+                <td><p>The file set with the saveTo function.</p></td>
+            </tr>
             </table>
 
             
@@ -217,7 +229,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_matches">
-        <div class="location">at line 44</div>
+        <div class="location">at line 50</div>
         <code>                    bool
     <strong>matches</strong>(string $pattern)
         </code>

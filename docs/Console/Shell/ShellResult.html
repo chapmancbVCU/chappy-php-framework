@@ -125,7 +125,7 @@ signal are reported as failed results.</p></p>                    </div>
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(<abbr title="Symfony\Component\Process\Process">Process</abbr> $process, string|null $command = null, array $redacted = [], <abbr title="Console\Shell\Symfony\Component\Process\Exception\ProcessTimedOutException|Symfony\Component\Process\Exception\ProcessSignaledException|null">ProcessSignaledException|null</abbr> $interruption = null, float|null $duration = null, bool $stopped = false)
+                    <a href="#method___construct">__construct</a>(<abbr title="Symfony\Component\Process\Process">Process</abbr> $process, string|null $command = null, array $redacted = [], <abbr title="Console\Shell\Symfony\Component\Process\Exception\ProcessTimedOutException|Symfony\Component\Process\Exception\ProcessSignaledException|null">ProcessSignaledException|null</abbr> $interruption = null, float|null $duration = null, bool $stopped = false, string|null $unansweredPrompt = null, array $failures = [])
         
                                             <p>Constructor</p>                </div>
                 <div class="col-md-2"></div>
@@ -287,6 +287,18 @@ is true.  A successful command never throws.</p></p>                </div>
 idle timeout.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_unansweredPrompt">unansweredPrompt</a>()
+        
+                                            <p><p>The text a command stopped on when it timed out while the expect function
+was used.  This is likely a prompt that was not expected, or one that was
+asked again because the answer was rejected.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
             </div>
 
 
@@ -295,9 +307,9 @@ idle timeout.</p></p>                </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location">at line 31</div>
+        <div class="location">at line 35</div>
         <code>                    
-    <strong>__construct</strong>(<abbr title="Symfony\Component\Process\Process">Process</abbr> $process, string|null $command = null, array $redacted = [], <abbr title="Console\Shell\Symfony\Component\Process\Exception\ProcessTimedOutException|Symfony\Component\Process\Exception\ProcessSignaledException|null">ProcessSignaledException|null</abbr> $interruption = null, float|null $duration = null, bool $stopped = false)
+    <strong>__construct</strong>(<abbr title="Symfony\Component\Process\Process">Process</abbr> $process, string|null $command = null, array $redacted = [], <abbr title="Console\Shell\Symfony\Component\Process\Exception\ProcessTimedOutException|Symfony\Component\Process\Exception\ProcessSignaledException|null">ProcessSignaledException|null</abbr> $interruption = null, float|null $duration = null, bool $stopped = false, string|null $unansweredPrompt = null, array $failures = [])
         </code>
     </h3>
     <div class="details">    
@@ -341,6 +353,18 @@ idle timeout.</p></p>                </div>
                 <td>$stopped</td>
                 <td><p>True if command was stopped with RunningShell::stop.</p></td>
             </tr>
+                    <tr>
+                <td>string|null</td>
+                <td>$unansweredPrompt</td>
+                <td><p>Text the command stopped on if it timed
+out while the expect function was used.</p></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$failures</td>
+                <td><p>Commands that failed when the pipe
+function was used.</p></td>
+            </tr>
             </table>
 
             
@@ -353,7 +377,7 @@ idle timeout.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_command">
-        <div class="location">at line 45</div>
+        <div class="location">at line 51</div>
         <code>                    string
     <strong>command</strong>()
         </code>
@@ -385,7 +409,7 @@ idle timeout.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_duration">
-        <div class="location">at line 54</div>
+        <div class="location">at line 60</div>
         <code>                    float|null
     <strong>duration</strong>()
         </code>
@@ -417,7 +441,7 @@ idle timeout.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_errorOutput">
-        <div class="location">at line 63</div>
+        <div class="location">at line 69</div>
         <code>                    string
     <strong>errorOutput</strong>()
         </code>
@@ -449,7 +473,7 @@ idle timeout.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_exitCode">
-        <div class="location">at line 73</div>
+        <div class="location">at line 79</div>
         <code>                    int|null
     <strong>exitCode</strong>()
         </code>
@@ -482,7 +506,7 @@ the exit code is not meaningful in that case.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_failed">
-        <div class="location">at line 82</div>
+        <div class="location">at line 88</div>
         <code>                    bool
     <strong>failed</strong>()
         </code>
@@ -514,7 +538,7 @@ the exit code is not meaningful in that case.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_excerpt">
-        <div class="location">at line 95</div>
+        <div class="location">at line 101</div>
         <code>                private    string
     <strong>excerpt</strong>(string $text, int|null $maxLines)
         </code>
@@ -563,7 +587,7 @@ to keep everything.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_failureMessage">
-        <div class="location">at line 118</div>
+        <div class="location">at line 124</div>
         <code>                    string
     <strong>failureMessage</strong>(int|null $maxLines = self::MESSAGE_LINES)
         </code>
@@ -608,7 +632,7 @@ STDERR, or null to include everything.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_mask">
-        <div class="location">at line 146</div>
+        <div class="location">at line 160</div>
         <code>                    string
     <strong>mask</strong>(string $text)
         </code>
@@ -650,7 +674,7 @@ STDERR, or null to include everything.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_output">
-        <div class="location">at line 155</div>
+        <div class="location">at line 169</div>
         <code>                    string
     <strong>output</strong>()
         </code>
@@ -682,7 +706,7 @@ STDERR, or null to include everything.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_status">
-        <div class="location">at line 164</div>
+        <div class="location">at line 178</div>
         <code>                    int
     <strong>status</strong>()
         </code>
@@ -714,7 +738,7 @@ STDERR, or null to include everything.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_stopped">
-        <div class="location">at line 174</div>
+        <div class="location">at line 188</div>
         <code>                    bool
     <strong>stopped</strong>()
         </code>
@@ -747,7 +771,7 @@ was finished.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_successful">
-        <div class="location">at line 183</div>
+        <div class="location">at line 197</div>
         <code>                    bool
     <strong>successful</strong>()
         </code>
@@ -779,7 +803,7 @@ was finished.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_throw">
-        <div class="location">at line 194</div>
+        <div class="location">at line 208</div>
         <code>                    <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
     <strong>throw</strong>()
         </code>
@@ -820,7 +844,7 @@ was finished.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_throwIf">
-        <div class="location">at line 208</div>
+        <div class="location">at line 222</div>
         <code>                    <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
     <strong>throwIf</strong>(bool|Closure $condition)
         </code>
@@ -873,7 +897,7 @@ closure that receives this result and returns the condition.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_timedOut">
-        <div class="location">at line 220</div>
+        <div class="location">at line 234</div>
         <code>                    bool
     <strong>timedOut</strong>()
         </code>
@@ -894,6 +918,41 @@ idle timeout.</p></p>
         <tr>
             <td>bool</td>
             <td><p>True if command timed out, otherwise false.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_unansweredPrompt">
+        <div class="location">at line 246</div>
+        <code>                    string|null
+    <strong>unansweredPrompt</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>The text a command stopped on when it timed out while the expect function
+was used.  This is likely a prompt that was not expected, or one that was
+asked again because the answer was rejected.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string|null</td>
+            <td><p>The text with redacted values masked, or null if there
+is none.</p></td>
         </tr>
     </table>
 

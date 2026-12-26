@@ -784,7 +784,9 @@ the chance to answer those questions.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_timeout">timeout</a>(mixed $timeout = null)
         
-                                            <p><p>Sets timeout for input.</p></p>                </div>
+                                            <p><p>Sets timeout for input.  The command exits with a status of
+Command::FAILURE when there is no answer in time.  This only works in a
+terminal and not when input is piped to the command.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
             </div>
@@ -2346,7 +2348,7 @@ don't bleed into next question if instance is reused.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location">at line 77</div>
+        <div class="location">at line 78</div>
         <code>                    
     <strong>__construct</strong>(<abbr title="Symfony\Component\Console\Input\InputInterface">InputInterface</abbr> $input, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -2384,7 +2386,7 @@ don't bleed into next question if instance is reused.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_anticipate">
-        <div class="location">at line 90</div>
+        <div class="location">at line 91</div>
         <code>                    <a href="../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a>
     <strong>anticipate</strong>(<abbr title="Console\bool|array">bool|array</abbr> $anticipate = true)
         </code>
@@ -2427,7 +2429,7 @@ passed.  Otherwise, it is disabled.  Default value is true.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_ask">
-        <div class="location">at line 115</div>
+        <div class="location">at line 116</div>
         <code>                    mixed
     <strong>ask</strong>(string $message, array $suggestions = [], <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null)
         </code>
@@ -2493,7 +2495,7 @@ user does not provide an answer.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_checkModes">
-        <div class="location">at line 164</div>
+        <div class="location">at line 166</div>
         <code>            protected        void
     <strong>checkModes</strong>()
         </code>
@@ -2536,7 +2538,7 @@ the chance to answer those questions.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_choice">
-        <div class="location">at line 187</div>
+        <div class="location">at line 189</div>
         <code>                    mixed
     <strong>choice</strong>(string $message, array $choices, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null)
         </code>
@@ -2589,7 +2591,7 @@ user does not provide an answer.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_confirm">
-        <div class="location">at line 209</div>
+        <div class="location">at line 211</div>
         <code>                    mixed
     <strong>confirm</strong>(string $message, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = true)
         </code>
@@ -2638,7 +2640,7 @@ user does not provide an answer.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_disableTrimmable">
-        <div class="location">at line 227</div>
+        <div class="location">at line 229</div>
         <code>                    <a href="../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a>
     <strong>disableTrimmable</strong>(<abbr title="Console\bool|array">bool|array</abbr> $trimmable = false)
         </code>
@@ -2681,7 +2683,7 @@ trimmable is set to true.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_promptUser">
-        <div class="location">at line 239</div>
+        <div class="location">at line 241</div>
         <code>            protected        mixed
     <strong>promptUser</strong>(<abbr title="Symfony\Component\Console\Question\Question">Question</abbr> $question)
         </code>
@@ -2723,7 +2725,7 @@ trimmable is set to true.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_secret">
-        <div class="location">at line 260</div>
+        <div class="location">at line 262</div>
         <code>                    <a href="../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a>
     <strong>secret</strong>(<abbr title="Console\bool|array">bool|array</abbr> $secret = true)
         </code>
@@ -2766,7 +2768,7 @@ input is hidden.  Otherwise, output is not hidden.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_timeout">
-        <div class="location">at line 273</div>
+        <div class="location">at line 277</div>
         <code>                    <a href="../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a>
     <strong>timeout</strong>(mixed $timeout = null)
         </code>
@@ -2776,7 +2778,9 @@ input is hidden.  Otherwise, output is not hidden.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Sets timeout for input.</p></p>                        
+                            <p><p>Sets timeout for input.  The command exits with a status of
+Command::FAILURE when there is no answer in time.  This only works in a
+terminal and not when input is piped to the command.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>

@@ -2352,7 +2352,7 @@ don't bleed into next question if instance is reused.</p></p>
                     <div class="method-item">
                     <h3 id="method___construct">
         <div class="location">in <a href="../../Console/Console.html#method___construct">
-<abbr title="Console\Console">Console</abbr></a> at line 19</div>
+<abbr title="Console\Console">Console</abbr></a> at line 20</div>
         <code>                    
     <strong>__construct</strong>(string $fieldName = &quot;&quot;)
         </code>
@@ -2386,7 +2386,7 @@ don't bleed into next question if instance is reused.</p></p>
                     <div class="method-item">
                     <h3 id="method_argOptionValidate">
         <div class="location">in <a href="../../Console/Console.html#method_argOptionValidate">
-<abbr title="Console\Console">Console</abbr></a> at line 41</div>
+<abbr title="Console\Console">Console</abbr></a> at line 42</div>
         <code>        static            void
     <strong>argOptionValidate</strong>(string $field, string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, array $validators = [], bool $defaultNone = false)
         </code>
@@ -2455,7 +2455,7 @@ supply are appended to list of default validators.</p></td>
                     <div class="method-item">
                     <h3 id="method_choice">
         <div class="location">in <a href="../../Console/Console.html#method_choice">
-<abbr title="Console\Console">Console</abbr></a> at line 73</div>
+<abbr title="Console\Console">Console</abbr></a> at line 74</div>
         <code>        static            mixed
     <strong>choice</strong>(string $message, array $choices, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null)
         </code>
@@ -2514,7 +2514,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_confirm">
         <div class="location">in <a href="../../Console/Console.html#method_confirm">
-<abbr title="Console\Console">Console</abbr></a> at line 91</div>
+<abbr title="Console\Console">Console</abbr></a> at line 92</div>
         <code>        static            mixed
     <strong>confirm</strong>(string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = true)
         </code>
@@ -2568,7 +2568,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_getInstance">
         <div class="location">in <a href="../../Console/Console.html#method_getInstance">
-<abbr title="Console\Console">Console</abbr></a> at line 105</div>
+<abbr title="Console\Console">Console</abbr></a> at line 106</div>
         <code>        static            <a href="../../Console/Console.html"><abbr title="Console\Console">Console</abbr></a>
     <strong>getInstance</strong>(string $fieldName = &quot;&quot;)
         </code>
@@ -2611,7 +2611,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_prompt">
         <div class="location">in <a href="../../Console/Console.html#method_prompt">
-<abbr title="Console\Console">Console</abbr></a> at line 130</div>
+<abbr title="Console\Console">Console</abbr></a> at line 132</div>
         <code>        static            string
     <strong>prompt</strong>(string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, array $attributes = [], array $suggestions = [], <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null, bool $defaultNone = false)
         </code>
@@ -2673,7 +2673,8 @@ supply are appended to list of default validators.</p></td>
                     <table class="table table-condensed">
         <tr>
             <td>string</td>
-            <td><p>The user response.</p></td>
+            <td><p>The user response.  The command exits with a status of
+Command::FAILURE if the response is blank.</p></td>
         </tr>
     </table>
 

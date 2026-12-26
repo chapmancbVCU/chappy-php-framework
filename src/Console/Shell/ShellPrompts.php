@@ -34,7 +34,7 @@ final class ShellPrompts {
     /**
      * Constructor
      *
-     * @param array<int,array{pattern: string, answer: string|Closure, secret: bool}> $rules 
+     * @param array<int,array> $rules {pattern: string, answer: string|Closure, secret: bool}>
      * Prompts to answer.  Each one is used once.
      */
     public function __construct(private array $rules) {

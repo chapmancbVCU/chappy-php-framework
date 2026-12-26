@@ -144,6 +144,15 @@
                 <td></td>
             </tr>
                     <tr>
+                <td class="type" id="property_expects">
+                                        protected                                        array
+                                                                                
+                                    </td>
+                <td>$expects</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
+                    <tr>
                 <td class="type" id="property_idleTimeout">
                                         protected                                        float|null
                                                                                 
@@ -185,6 +194,24 @@
                                                                                 
                                     </td>
                 <td>$redacted</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_savePermissions">
+                                        protected                                        int
+                                                                                
+                                    </td>
+                <td>$savePermissions</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_savePath">
+                                        protected                                        string|null
+                                                                                
+                                    </td>
+                <td>$savePath</td>
                 <td class="last"></td>
                 <td></td>
             </tr>
@@ -244,6 +271,19 @@ can load its own settings from .env.testing.</p></p>                </div>
         
                                             <p><p>Escapes an array command so it can be passed as a single string to the
 shell set with the shell function.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_expect">expect</a>(string $pattern, string|Closure $answer, bool $secret = false)
+        
+                                            <p><p>Answers a prompt when it appears in the output.  Call it once for each
+prompt, including prompts that are repeated.  Each answer is only used
+once, and answers for prompts that never appear are ignored.  Requires
+Linux, and can't be used with input, interactive, or start.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -393,12 +433,35 @@ Command::SUCCESS and Command::FAILURE.  Same as $result-&gt;status().</p></p>   
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_pipe">pipe</a>(array $commands, callable|null $outputCallback = null, bool $shouldLog = true)
+        
+                                            <p><p>Sends the output of each command to the next one.  The result is only
+successful if every command is successful.  Its output is from the last
+command, its error output is from all of them, and its exit code is from the
+last command that failed.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
                 </div>
                 <div class="col-md-8">
                     <a href="#method_quiet">quiet</a>()
         
                                             <p><p>Turns off logging of command information.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_quote">quote</a>(array $command)
+        
+                                            <p><p>Quotes a command for POSIX shells.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -425,6 +488,29 @@ itself and the raw output from ShellResult are not changed.</p></p>             
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_runPipeline">runPipeline</a>(array $commands, callable|null $outputCallback, bool $shouldLog)
+        
+                                            <p><p>Runs commands that are connected or have their output saved.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_saveTo">saveTo</a>(string $path, int $permissions = 0600)
+        
+                                            <p><p>Saves output to a file instead of capturing it.  This works for output of
+any size since it is never loaded into PHP.  The file is only created or
+replaced if the command is successful.  Can't be used with start, shell,
+expect, or interactive.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
                 </div>
                 <div class="col-md-8">
@@ -438,7 +524,7 @@ itself and the raw output from ShellResult are not changed.</p></p>             
                     <a href="../../Console/Shell/ShellCall.html"><abbr title="Console\Shell\ShellCall">ShellCall</abbr></a>
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_toCall">toCall</a>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, string $display, bool $started = false)
+                    <a href="#method_toCall">toCall</a>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, string $display, bool $started = false, <abbr title="Console\Shell\array|string|null">array|string|null</abbr> $rawCommand = null, string|null $savePath = null)
         
                                             <p><p>Describes the command for Shell::fake.</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -451,7 +537,7 @@ itself and the raw output from ShellResult are not changed.</p></p>             
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_childEnv">
-        <div class="location">at line 37</div>
+        <div class="location">at line 41</div>
         <code>                private    array
     <strong>childEnv</strong>()
         </code>
@@ -486,7 +572,7 @@ can load its own settings from .env.testing.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_env">
-        <div class="location">at line 50</div>
+        <div class="location">at line 54</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>env</strong>(array $env)
         </code>
@@ -529,7 +615,7 @@ set here.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_escapeForShell">
-        <div class="location">at line 63</div>
+        <div class="location">at line 67</div>
         <code>                private    string
     <strong>escapeForShell</strong>(array $command)
         </code>
@@ -580,8 +666,75 @@ shell set with the shell function.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_expect">
+        <div class="location">at line 98</div>
+        <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
+    <strong>expect</strong>(string $pattern, string|Closure $answer, bool $secret = false)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Answers a prompt when it appears in the output.  Call it once for each
+prompt, including prompts that are repeated.  Each answer is only used
+once, and answers for prompts that never appear are ignored.  Requires
+Linux, and can't be used with input, interactive, or start.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$pattern</td>
+                <td><p>Regular expression for the prompt.  Color codes are
+removed from output before it is checked.</p></td>
+            </tr>
+                    <tr>
+                <td>string|Closure</td>
+                <td>$answer</td>
+                <td><p>The answer, or a closure that receives the text
+that matched and returns the answer.  Time spent in the closure does not
+count towards timeouts.</p></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$secret</td>
+                <td><p>True to mask the answer the same way as redact.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_forever">
-        <div class="location">at line 88</div>
+        <div class="location">at line 115</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>forever</strong>()
         </code>
@@ -613,7 +766,7 @@ shell set with the shell function.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_idleTimeout">
-        <div class="location">at line 99</div>
+        <div class="location">at line 126</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>idleTimeout</strong>(float|null $seconds)
         </code>
@@ -656,7 +809,7 @@ stopped.  Can't be used with interactive.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_interactive">
-        <div class="location">at line 111</div>
+        <div class="location">at line 138</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>interactive</strong>()
         </code>
@@ -690,7 +843,7 @@ command.  Output is not captured, so ShellResult::output is empty.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_input">
-        <div class="location">at line 125</div>
+        <div class="location">at line 152</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>input</strong>(mixed $input)
         </code>
@@ -733,7 +886,7 @@ or null for no input.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_make">
-        <div class="location">at line 135</div>
+        <div class="location">at line 162</div>
         <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>make</strong>()
         </code>
@@ -765,7 +918,7 @@ or null for no input.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_shell">
-        <div class="location">at line 151</div>
+        <div class="location">at line 178</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>shell</strong>(array $shellWrapper)
         </code>
@@ -811,7 +964,7 @@ only accept string commands.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_start">
-        <div class="location">at line 169</div>
+        <div class="location">at line 196</div>
         <code>                    <a href="../../Console/Shell/RunningShell.html"><abbr title="Console\Shell\RunningShell">RunningShell</abbr></a>
     <strong>start</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, callable|null $outputCallback = null)
         </code>
@@ -871,7 +1024,7 @@ functions of the returned object are used.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_status">
-        <div class="location">at line 190</div>
+        <div class="location">at line 224</div>
         <code>        static            int
     <strong>status</strong>(<a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a> $result)
         </code>
@@ -914,7 +1067,7 @@ Command::SUCCESS and Command::FAILURE.  Same as $result-&gt;status().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createProcess">
-        <div class="location">at line 200</div>
+        <div class="location">at line 234</div>
         <code>                private    <abbr title="Symfony\Component\Process\Process">Process</abbr>
     <strong>createProcess</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $commandLine)
         </code>
@@ -956,7 +1109,7 @@ Command::SUCCESS and Command::FAILURE.  Same as $result-&gt;status().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_displayCommand">
-        <div class="location">at line 216</div>
+        <div class="location">at line 250</div>
         <code>                private    string
     <strong>displayCommand</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command)
         </code>
@@ -998,7 +1151,7 @@ Command::SUCCESS and Command::FAILURE.  Same as $result-&gt;status().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_logArgs">
-        <div class="location">at line 230</div>
+        <div class="location">at line 264</div>
         <code>                private    void
     <strong>logArgs</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, string $level = Logger::INFO)
         </code>
@@ -1045,7 +1198,7 @@ Command::SUCCESS and Command::FAILURE.  Same as $result-&gt;status().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_mask">
-        <div class="location">at line 255</div>
+        <div class="location">at line 289</div>
         <code>                private    string
     <strong>mask</strong>(string $text)
         </code>
@@ -1087,7 +1240,7 @@ Command::SUCCESS and Command::FAILURE.  Same as $result-&gt;status().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_path">
-        <div class="location">at line 265</div>
+        <div class="location">at line 299</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>path</strong>(string $cwd)
         </code>
@@ -1129,7 +1282,7 @@ Command::SUCCESS and Command::FAILURE.  Same as $result-&gt;status().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_prepare">
-        <div class="location">at line 280</div>
+        <div class="location">at line 314</div>
         <code>                private    array
     <strong>prepare</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, callable|null $outputCallback, bool $shouldLog)
         </code>
@@ -1190,8 +1343,76 @@ to display.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_pipe">
+        <div class="location">at line 347</div>
+        <code>                    <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
+    <strong>pipe</strong>(array $commands, callable|null $outputCallback = null, bool $shouldLog = true)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Sends the output of each command to the next one.  The result is only
+successful if every command is successful.  Its output is from the last
+command, its error output is from all of them, and its exit code is from the
+last command that failed.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$commands</td>
+                <td><p>The commands, each as an array.</p></td>
+            </tr>
+                    <tr>
+                <td>callable|null</td>
+                <td>$outputCallback</td>
+                <td><p>Callback function</p></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$shouldLog</td>
+                <td><p>Flag that determines if command information is logged</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a></td>
+            <td><p>The results of the commands.</p></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/LogicException">LogicException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_quiet">
-        <div class="location">at line 300</div>
+        <div class="location">at line 364</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>quiet</strong>()
         </code>
@@ -1222,8 +1443,57 @@ to display.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_quote">
+        <div class="location">at line 376</div>
+        <code>        static            string
+    <strong>quote</strong>(array $command)
+        </code>
+    </h3>
+    <div class="details">    
+    
+                            <table>
+            <tr>
+                <td><span class="label label-warning">internal</span></td>
+                <td>&nbsp; </td>
+            </tr>
+        </table>
+                &nbsp;
+    
+
+        <div class="method-description">
+                            <p><p>Quotes a command for POSIX shells.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$command</td>
+                <td><p>The command as an array.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td><p>The quoted command.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_redact">
-        <div class="location">at line 313</div>
+        <div class="location">at line 392</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>redact</strong>(string ...$values)
         </code>
@@ -1267,7 +1537,7 @@ itself and the raw output from ShellResult are not changed.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_run">
-        <div class="location">at line 336</div>
+        <div class="location">at line 416</div>
         <code>                    <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
     <strong>run</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, callable|null $outputCallback = null, bool $shouldLog = true)
         </code>
@@ -1329,8 +1599,121 @@ Mistakes such as a path that does not exist still throw here.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_runPipeline">
+        <div class="location">at line 463</div>
+        <code>                private    <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
+    <strong>runPipeline</strong>(array $commands, callable|null $outputCallback, bool $shouldLog)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs commands that are connected or have their output saved.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$commands</td>
+                <td><p>The commands.</p></td>
+            </tr>
+                    <tr>
+                <td>callable|null</td>
+                <td>$outputCallback</td>
+                <td><p>Callback function</p></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$shouldLog</td>
+                <td><p>Flag that determines if command information is logged</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a></td>
+            <td><p>The results of the commands.</p></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/LogicException">LogicException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_saveTo">
+        <div class="location">at line 525</div>
+        <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
+    <strong>saveTo</strong>(string $path, int $permissions = 0600)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Saves output to a file instead of capturing it.  This works for output of
+any size since it is never loaded into PHP.  The file is only created or
+replaced if the command is successful.  Can't be used with start, shell,
+expect, or interactive.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$path</td>
+                <td><p>The file.  Its directory must exist.  A relative path is
+based on the working directory of the command.</p></td>
+            </tr>
+                    <tr>
+                <td>int</td>
+                <td>$permissions</td>
+                <td><p>The permissions for the file.  By default, only the
+user that ran the command can read it.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_timeout">
-        <div class="location">at line 363</div>
+        <div class="location">at line 537</div>
         <code>                    <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>timeout</strong>(float|null $seconds)
         </code>
@@ -1372,9 +1755,9 @@ Mistakes such as a path that does not exist still throw here.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_toCall">
-        <div class="location">at line 376</div>
+        <div class="location">at line 553</div>
         <code>                private    <a href="../../Console/Shell/ShellCall.html"><abbr title="Console\Shell\ShellCall">ShellCall</abbr></a>
-    <strong>toCall</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, string $display, bool $started = false)
+    <strong>toCall</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, string $display, bool $started = false, <abbr title="Console\Shell\array|string|null">array|string|null</abbr> $rawCommand = null, string|null $savePath = null)
         </code>
     </h3>
     <div class="details">    
@@ -1402,6 +1785,17 @@ Mistakes such as a path that does not exist still throw here.</p></p>
                 <td>bool</td>
                 <td>$started</td>
                 <td><p>True if the start function was used.</p></td>
+            </tr>
+                    <tr>
+                <td><abbr title="Console\Shell\array|string|null">array|string|null</abbr></td>
+                <td>$rawCommand</td>
+                <td><p>The command as it was provided, if it
+is different.</p></td>
+            </tr>
+                    <tr>
+                <td>string|null</td>
+                <td>$savePath</td>
+                <td><p>The file for the output.</p></td>
             </tr>
             </table>
 
