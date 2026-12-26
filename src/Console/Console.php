@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Console;
 
 use Core\Traits\HasValidators;
+use Symfony\Component\Console\Command\Command;
 
 /**
  * Class that can be extended by helpers when validators needs to be used.
@@ -125,7 +126,8 @@ class Console {
      * @param bool $defaultNone When set to true user will have to specify 
      * all validators.  Default value is false.  When false the validators you 
      * supply are appended to list of default validators.
-     * @return mixed The user response.
+     * @return string The user response.  The command exits with a status of 
+     * Command::FAILURE if the response is blank.
      */
     public static function prompt(
         string $message, 
@@ -144,7 +146,10 @@ class Console {
         }
 
         $response = $question->ask($message, $suggestions, $default);
-        if(!$response) die;
-        return $response;
+        if((string)$response === '') {
+            console_error('No answer was provided.');
+            exit(Command::FAILURE);
+        }
+        return (string)$response;
     }
 }
