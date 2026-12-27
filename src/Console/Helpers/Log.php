@@ -12,7 +12,7 @@ class Log extends Console {
     /**
      * Path for log files.
      */
-    private const LOG_PATH = ROOT.DS.'storage'.DS.'logs'.DS;
+    public const LOG_PATH = ROOT.DS.'storage'.DS.'logs'.DS;
 
     /**
      * Performs delete operation on log files.
@@ -23,7 +23,7 @@ class Log extends Console {
     private static function delete(string $fileName): void {
         $path = self::LOG_PATH.$fileName;
         if(!file_exists($path)) return;
-        if(unlink($path)) console_info($fileName.' succesfully cleared');
+        if(unlink($path)) console_info($fileName.' successfully cleared');
     }
 
     /**
@@ -87,5 +87,17 @@ class Log extends Console {
      */
     public static function deletePHPUnit(): void {
         self::delete('phpunit.log');
+    }
+
+    /**
+     * Asks user which log they want to view.
+     *
+     * @param FrameworkQuestion $question Instance of FrameworkQuestion class.
+     * @return string The log type selected by the user.
+     */
+    public static function showPrompt(FrameworkQuestion $question): string {
+        $message = "Which log do you want to show (default: App)?";
+        $options = ['app.log', 'cli.log', 'phpunit.log'];
+        return self::choice($message, $options, $question, $options[0]);
     }
 }
