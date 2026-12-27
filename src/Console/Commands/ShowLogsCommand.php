@@ -39,10 +39,10 @@ class ShowLogsCommand extends ConsoleCommand {
         
         if(PHP_OS_FAMILY === "Windows") {
             $params = "Get-Content $logType -Tail $number -Wait";
-            $results = Shell::interactive()->shell(['powershell', '-NoProfile', '-Command'])->timeout(300)->path(Log::LOG_PATH)->run($params);
+            $results = Shell::interactive()->shell(['powershell', '-NoProfile', '-Command'])->forever()->path(Log::LOG_PATH)->run($params);
         } else {
             $params = ['tail', '-f', $logType, "-n $number"];
-            $results = Shell::interactive()->timeout(300)->path(Log::LOG_PATH)->run($params);
+            $results = Shell::interactive()->forever()->path(Log::LOG_PATH)->run($params);
         }
             
         if($results->successful()) {
