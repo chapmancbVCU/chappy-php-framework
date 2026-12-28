@@ -69,7 +69,8 @@ class Helper {
    * @return string|null $currentPage  The current page.
    */
   public static function currentPage(): string|null {
-    $currentPage = $_SERVER['REQUEST_URI'];
+    // Not set in the console or tests.
+    $currentPage = $_SERVER['REQUEST_URI'] ?? '';
     if($currentPage == Env::get('APP_DOMAIN', '/') || $currentPage == Env::get('APP_DOMAIN', '/').'home/index') {
       $currentPage = Env::get('APP_DOMAIN', '/') . 'home';
     }

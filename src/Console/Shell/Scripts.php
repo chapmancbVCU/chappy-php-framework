@@ -35,6 +35,32 @@ class Scripts extends Console {
     }
 
     /**
+     * Finds a script that is ready to run and reports any problem with it.
+     *
+     * @param string $scriptName The name of the script file.
+     * @param string|null $category The sub-directory under `app/Scripts`.
+     * @return string|null The full path, or null if it can't be run.
+     */
+    public static function find(string $scriptName, ?string $category = null): ?string {
+        if(self::leavesScriptsPath($scriptName, $category)) return null;
+
+        $scriptPath = self::SCRIPTS_PATH;
+        self::appendCategory($scriptPath, $category);
+        $scriptPath .= $scriptName;
+
+        if(!is_file($scriptPath)) {
+            console_error("The script {$scriptName} does not exist");
+            return null;
+        }
+
+        if(!is_executable($scriptPath)) {
+            console_error("The script {$scriptName} is not executable.  Run: chmod +x {$scriptPath}");
+            return null;
+        }
+        return $scriptPath;
+    }
+
+    /**
      * Determines if a script name or category would leave the scripts directory.
      *
      * @param string $scriptName The name of the script file.
@@ -84,21 +110,8 @@ class Scripts extends Console {
      * not be run.
      */
     public static function runScript(string $scriptName, ?string $category = null, array $params = []): int {
-        if(self::leavesScriptsPath($scriptName, $category)) return Command::FAILURE;
-
-        $scriptPath = self::SCRIPTS_PATH;
-        self::appendCategory($scriptPath, $category);
-        $scriptPath .= $scriptName;
-
-        if(!is_file($scriptPath)) {
-            console_error("The script {$scriptName} does not exist");
-            return Command::FAILURE;
-        }
-
-        if(!is_executable($scriptPath)) {
-            console_error("The script {$scriptName} is not executable.  Run: chmod +x {$scriptPath}");
-            return Command::FAILURE;
-        }
+        $scriptPath = self::find($scriptName, $category);
+        if($scriptPath === null) return Command::FAILURE;
 
         $result = Shell::interactive()->forever()->run([$scriptPath, ...$params]);
         if($result->successful()) return Command::SUCCESS;

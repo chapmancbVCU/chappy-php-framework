@@ -4,6 +4,7 @@ namespace Core\Lib\Http;
 
 use Core\Exceptions\FrameworkException;
 use Core\FormHelper;
+use Core\Lib\Testing\JsonTesting;
 use Core\Lib\Utilities\Arr;
 
 /**
@@ -60,8 +61,7 @@ trait JsonResponse {
      * @return array|string Sanitized input as array or string.
      */
     public function get(string|null $input = null): array| string {
-        $raw = self::$rawInputOverride ?? (file_get_contents('php://input') ?: '');
-        $data = json_decode($raw, true) ?: [];
+        $data = json_decode(self::jsonBody(), true) ?: [];
         
         if(!$input) {
             foreach($data as $field => $value) {
@@ -99,11 +99,31 @@ trait JsonResponse {
      * does not exist is an empty string.
      */
     public function raw(string|null $input = null): mixed {
-        $data = json_decode(self::$rawInputOverride ?? (file_get_contents('php://input') ?: ''), true);
+        $data = json_decode(self::jsonBody(), true);
         $data = is_array($data) ? $data : [];
 
         if($input === null) return FormHelper::rawValue($data);
         return array_key_exists($input, $data) ? FormHelper::rawValue($data[$input]) : '';
+    }
+
+    /**
+     * Determines if JSON responses should not send headers or exit.
+     *
+     * @return bool True if testing, otherwise false.
+     */
+    private static function isJsonTesting(): bool {
+        return self::$testing || JsonTesting::$enabled;
+    }
+
+    /**
+     * Reads the JSON request.
+     *
+     * @return string The JSON from a test or the actual request.
+     */
+    private static function jsonBody(): string {
+        return self::$rawInputOverride 
+            ?? JsonTesting::$body 
+            ?? (file_get_contents('php://input') ?: '');
     }
 
     /**
@@ -154,9 +174,10 @@ trait JsonResponse {
         // Capture for tests (handy for assertions)
         self::$lastStatus  = $status;
         self::$lastHeaders = $headers;
+        JsonTesting::$status = $status;
 
         // In tests, don't mutate PHP's global response state or terminate execution
-        if (!self::$testing) {
+        if (!self::isJsonTesting()) {
             foreach ($headers as $k => $v) {
                 header("$k: $v");
             }
@@ -172,7 +193,7 @@ trait JsonResponse {
             echo json_encode($data, $flags | JSON_THROW_ON_ERROR);
         } catch (FrameworkException|\Throwable $e) {
             // In production, reflect failure via status code; in tests, just emit error JSON
-            if (!self::$testing) {
+            if (!self::isJsonTesting()) {
                 http_response_code(500);
             }
             echo json_encode(
@@ -181,7 +202,7 @@ trait JsonResponse {
             );
         }
 
-        if (!self::$testing) {
+        if (!self::isJsonTesting()) {
             exit;
         }
     }

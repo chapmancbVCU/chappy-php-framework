@@ -183,12 +183,12 @@ abstract class ApplicationTestCase extends TestCase {
     }
 
     /**
-     * Set JsonResponse::$testing to true so we can test responses.
+     * Set JsonTesting::$enabled to true so we can test responses.
      *
      * @return void
      */
     protected function enableJsonTestingMode(): void {
-        JsonResponse::$testing = true;
+        JsonTesting::$enabled = true;
     }
 
     /**
@@ -244,7 +244,7 @@ abstract class ApplicationTestCase extends TestCase {
      *
      * This helper is designed for testing API-style controller actions that use the
      * {@see \Core\Lib\Http\JsonResponse} trait. It injects a raw JSON payload into
-     * {@see \Core\Lib\Http\JsonResponse::get()} via {@see \Core\Lib\Http\JsonResponse::$rawInputOverride},
+     * {@see \Core\Lib\Http\JsonResponse::get()} via {@see JsonTesting::$body},
      * enables test mode so JSON responses do not call exit, and sets the request method and
      * JSON content type.
      *
@@ -269,7 +269,8 @@ abstract class ApplicationTestCase extends TestCase {
         self::enableJsonTestingMode();
 
         // Feed raw JSON body to JsonResponse::get()
-        JsonResponse::setRawInputOverride($data);
+        JsonTesting::$body = $data === [] ? null : json_encode($data);
+        JsonTesting::$status = 200;
 
         $_SERVER['REQUEST_METHOD'] = $method;
 
@@ -284,13 +285,13 @@ abstract class ApplicationTestCase extends TestCase {
             $output = $this->controllerOutput($controller, $action, $params);
 
             // Prefer the status code your jsonResponse() set (if you added it)
-            $status = JsonResponse::$lastStatus ?? 200;
+            $status = JsonTesting::$status;
 
             return new TestResponse($output, $status);
         } catch (FrameworkException $e) {
             return new TestResponse($e->getMessage(), 500);
         } finally {
-            JsonResponse::setRawInputOverride();
+            JsonTesting::$body = null;
             unset($_SERVER['REQUEST_METHOD'], $_SERVER['CONTENT_TYPE']);
         }
     }
@@ -427,12 +428,12 @@ abstract class ApplicationTestCase extends TestCase {
      * Router's URL parsing and controller dispatch (i.e., closer to a real HTTP request).
      *
      * It enables test-mode behavior in {@see \Core\Lib\Http\JsonResponse} (preventing exit),
-     * injects a raw JSON payload via {@see \Core\Lib\Http\JsonResponse::$rawInputOverride},
+     * injects a raw JSON payload via {@see JsonTesting::$body},
      * sets {@see $_SERVER['PATH_INFO']} and {@see $_SERVER['REQUEST_URI']} to the provided path,
      * and executes {@see \Core\Router::route()} while capturing output buffering.
      *
      * Status code behavior:
-     * - If your JsonResponse implementation records the last status (e.g., in JsonResponse::$lastStatus),
+     * - If your JsonResponse implementation records the last status (e.g., in JsonTesting::$status),
      *   that value is used.
      * - Otherwise, defaults to 200.
      *
@@ -448,7 +449,8 @@ abstract class ApplicationTestCase extends TestCase {
 
         // Enable test-mode behavior in JsonResponse (no exit, no headers)
         self::enableJsonTestingMode();
-        JsonResponse::setRawInputOverride($payload);
+        JsonTesting::$body = $payload === [] ? null : json_encode($payload);
+        JsonTesting::$status = 200;
 
         self::simulateRequest($method, $pathInfo);
         $_SERVER['CONTENT_TYPE'] = 'application/json';
@@ -458,13 +460,13 @@ abstract class ApplicationTestCase extends TestCase {
             \Core\Router::route();
             $output = ob_get_clean();
 
-            $status = JsonResponse::$lastStatus ?? 200;
+            $status = JsonTesting::$status;
             return new TestResponse($output, $status);
         } catch (FrameworkException $e) {
             self::cleanBuffer();
             return new TestResponse($e->getMessage(), 500);
         } finally {
-            JsonResponse::setRawInputOverride();
+            JsonTesting::$body = null;
             $_SERVER = $prevServer;
         }
     }
@@ -560,7 +562,7 @@ abstract class ApplicationTestCase extends TestCase {
     protected function setUp(): void
     {
         parent::setUp();
-        JsonResponse::$testing = true;
+        JsonTesting::$enabled = true;
 
         // Must be before anything that connects to the database
         TestDatabase::assertSafe(CHAPPY_BASE_PATH);
@@ -598,6 +600,7 @@ abstract class ApplicationTestCase extends TestCase {
     {
         // Prevent faked commands from affecting the next test.
         Shell::restore();
+        JsonTesting::reset();
         parent::tearDown();
     }
 }
