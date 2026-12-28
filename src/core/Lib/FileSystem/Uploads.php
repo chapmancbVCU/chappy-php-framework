@@ -9,6 +9,36 @@ use InvalidArgumentException;
  */
 class Uploads {
     /**
+     * Extensions that a web server could run.  Some servers use every part of a 
+     * name, such as photo.php.png, so these are not allowed anywhere in it.
+     */
+    private const SERVER_EXTENSIONS = [
+        'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'phps', 'pht', 
+        'cgi', 'fcgi', 'asp', 'aspx', 'ashx', 'jsp', 'jspx', 'shtml', 'htaccess', 'htpasswd'
+    ];
+
+    /**
+     * Extensions that a server, browser, or user could run, which are not allowed 
+     * at the end of a name.
+     */
+    private const BLOCKED_EXTENSIONS = [
+        'inc', 'pl', 'py', 'rb', 'sh', 'bash', 'exe', 'bat', 'cmd', 'com', 'ps1', 'cfm', 
+        'shtm', 'stm', 'ini', 'htm', 'html', 'xhtml', 'xht', 'js', 'mjs', 'hta'
+    ];
+
+    /**
+     * Extensions that are accepted for common images.
+     */
+    private const IMAGE_EXTENSIONS = [
+        'image/gif' => ['gif'],
+        'image/jpeg' => ['jpg', 'jpeg', 'jpe', 'jfif'],
+        'image/png' => ['png'],
+        'image/webp' => ['webp'],
+        'image/bmp' => ['bmp'],
+        'image/avif' => ['avif']
+    ];
+
+    /**
      * Path to the bucket where file are stored.
      * @var string
      */
@@ -200,9 +230,15 @@ class Uploads {
 
         // Run validation and report if any errors.
         $uploadInstance->runValidation();
-        $uploadInstance->errorReporting($uploadInstance->validates(), $model);
+        $errors = $uploadInstance->validates();
+        if($errors !== true) {
+            $uploadInstance->errorReporting($errors, $model);
+            // Prevents the model from being saved so the user can correct it.
+            $model->runValidation(false);
+            return null;
+        }
 
-        return $uploadInstance;
+        return $uploadInstance->_files === [] ? null : $uploadInstance;
     }
 
     /**
@@ -245,28 +281,23 @@ class Uploads {
      * @return void
      */
     public function runValidation(): void { 
-        if (empty($this->_files) || !isset($this->_files[0]['error'])) {
-            return; // No file, do nothing
-        }
-    
-        $firstFile = $this->_files[0];
-    
-        // ✅ Allow user to skip uploading a file without error
-        if ($firstFile['error'] === UPLOAD_ERR_NO_FILE) {
-            info("No file uploaded. Skipping upload validation.");
+        // Forms can be sent with empty slots, so remove them and check the rest.
+        $this->_files = array_values(array_filter(
+            $this->_files, 
+            fn($file) => $file['error'] !== UPLOAD_ERR_NO_FILE
+        ));
+
+        foreach ($this->_files as $file) {
+            if ($file['error'] === UPLOAD_ERR_OK) continue;
+
+            $message = match($file['error']) {
+                UPLOAD_ERR_INI_SIZE => "The file exceeds the maximum upload size allowed by the server.",
+                default => "File upload failed with PHP error code " . json_encode($file['error']) . "."
+            };
+            $this->addErrorMessage($this->_fieldName, $message);
             return;
         }
-    
-        if ($firstFile['error'] === UPLOAD_ERR_INI_SIZE) {
-            $this->addErrorMessage($this->_fieldName, "The file exceeds the maximum upload size allowed by the server.");
-            return;
-        }
-    
-        if ($firstFile['error'] !== UPLOAD_ERR_OK) {
-            $this->addErrorMessage($this->_fieldName, "File upload failed with PHP error code {$firstFile['error']}.");
-            return;
-        }
-    
+
         $this->validateSize();
         $this->validateFileType();
     }
@@ -282,6 +313,12 @@ class Uploads {
      */
     public function upload(string $path, string $uploadName, string $fileName): bool {
         info("Attempting to upload file: $uploadName | Path: $path");
+
+        // Checked again here in case validation was skipped.
+        if (!empty($this->_errors) || self::hasBlockedExtension($uploadName)) {
+            error("File upload failed: $uploadName is not allowed");
+            return false;
+        }
 
         $base = rtrim($this->_bucket, '/\\');
         $dir  = ($base === '' ? '' : $base . DS) . trim($path, '/\\');
@@ -341,6 +378,12 @@ class Uploads {
             // Get the MIME type of the file
             $mimeType = $finfo->file($filePath) ?: '';
     
+            // The name decides how the file is treated later, so it must be safe too.
+            if (!self::isExtensionAllowed($fileName, $mimeType)) {
+                $this->addErrorMessage($this->_fieldName, "$fileName does not have an allowed file extension.");
+                continue;
+            }
+
             // Check if the file type is allowed
             if (!in_array($mimeType, $this->_allowedFileTypes, true)) {
                 $msg = "$fileName is not an allowed file type. Please use the following types: " . implode(', ', $reportTypes);
@@ -381,6 +424,33 @@ class Uploads {
             }
         }
     }
-    
-    
+
+    /**
+     * Determines if a file name has an extension that could be run.
+     *
+     * @param string $fileName The name of the file.
+     * @return bool True if the name has a blocked extension, otherwise false.
+     */
+    private static function hasBlockedExtension(string $fileName): bool {
+        $parts = array_map('trim', array_slice(explode('.', strtolower(basename($fileName))), 1));
+        return array_intersect($parts, self::SERVER_EXTENSIONS) !== []
+            || in_array(end($parts), self::BLOCKED_EXTENSIONS, true);
+    }
+
+    /**
+     * Determines if the extension of a file is safe and matches its contents.
+     *
+     * @param string $fileName The name of the file.
+     * @param string $mimeType The type based on the contents of the file.
+     * @return bool True if the extension is allowed, otherwise false.
+     */
+    private static function isExtensionAllowed(string $fileName, string $mimeType): bool {
+        if (self::hasBlockedExtension($fileName)) return false;
+
+        $extension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+        if ($extension !== '' && !preg_match('/^[a-z0-9]{1,10}$/D', $extension)) return false;
+
+        $allowed = self::IMAGE_EXTENSIONS[$mimeType] ?? null;
+        return $allowed === null || in_array($extension, $allowed, true);
+    }
 }
