@@ -20,7 +20,7 @@ class ShowLogsCommand extends ConsoleCommand {
     protected function configure(): void
     {
         $this->setName('log:show')
-            ->setDescription('Removes log file')
+            ->setDescription('Shows contents of a log file')
             ->setHelp('Run php console log:show to show log file\'s recent contents.')
             ->addOption('number', 'N', InputOption::VALUE_REQUIRED, 'number all output lines')
             ->addOption('wait', 'w', InputOption::VALUE_NONE, 'wait for continuous output');
