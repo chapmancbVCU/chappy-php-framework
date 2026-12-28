@@ -22,7 +22,8 @@ class ShowLogsCommand extends ConsoleCommand {
         $this->setName('log:show')
             ->setDescription('Removes log file')
             ->setHelp('Run php console log:show to show log file\'s recent contents.')
-            ->addOption('number', 'N', InputOption::VALUE_REQUIRED, 'number all output lines');
+            ->addOption('number', 'N', InputOption::VALUE_REQUIRED, 'number all output lines')
+            ->addOption('wait', 'w', InputOption::VALUE_NONE, 'wait for continuous output');
     }
 
     /**
@@ -36,15 +37,21 @@ class ShowLogsCommand extends ConsoleCommand {
         
         $number = $this->getOption('number');
         if(!$number) $number = 10;
+
+        $shell = Shell::make();
         
         if(PHP_OS_FAMILY === "Windows") {
             $params = "Get-Content $logType -Tail $number -Wait";
-            $results = Shell::interactive()->shell(['powershell', '-NoProfile', '-Command'])->forever()->path(Log::LOG_PATH)->run($params);
+            $shell->shell(['powershell', '-NoProfile', '-Command']);
         } else {
-            $params = ['tail', '-f', $logType, "-n $number"];
-            $results = Shell::interactive()->forever()->path(Log::LOG_PATH)->run($params);
+            $params = ['tail', '-f', $logType, "-n $number"];             
         }
-            
+           
+        if($this->getOption('wait')) {
+            $shell->forever();
+        }
+
+        $results = $shell->interactive()->path(Log::LOG_PATH)->run($params);
         if($results->successful()) {
             echo $results->output();
             return self::SUCCESS;
