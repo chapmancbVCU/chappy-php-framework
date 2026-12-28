@@ -151,6 +151,15 @@ class Shell {
     }
 
     /**
+     * Returns a new instance of ShellProcess.
+     *
+     * @return ShellProcess
+     */
+    public static function make(): ShellProcess {
+        return ShellProcess::make();
+    }
+
+    /**
      * Shows the output of a command in the console.  Failures include the reason 
      * along with anything written to STDOUT and STDERR.
      *
