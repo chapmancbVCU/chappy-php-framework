@@ -2,7 +2,7 @@
 <?php $this->start('body'); ?>
 <div class="row align-items-center justify-content-center">
     <div class="col-md-6 bg-light p-3">
-        <h1 class="text-center">Change Password for <?=$this->user->username?></h1>
+        <h1 class="text-center">Change Password for <?= e($this->user->username, false) ?></h1>
         <hr>  
         <?php $this->component('password_complexity_requirements', true); ?>
         <form class="form" action="" method="post">

@@ -7,7 +7,7 @@
 <?php $this->start('body'); ?>
 <div class="row align-items-center justify-content-center">
     <div class="col-md-6 bg-light p-3">
-        <h1 class="text-center">Edit Details for <?=$this->user->username?></h1>
+        <h1 class="text-center">Edit Details for <?= e($this->user->username, false) ?></h1>
         <hr>
         <form class="form" action=<?=$this->postAction?> method="post">
             <?= csrf() ?>

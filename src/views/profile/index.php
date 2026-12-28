@@ -1,6 +1,6 @@
 <?php $this->setSiteTitle("Profile Details for ".$this->user->username); ?>
 <?php $this->start('body'); ?>
-<h1 class="text-center">Profile Details for <?=$this->user->username?></h1>
+<h1 class="text-center">Profile Details for <?= e($this->user->username, false) ?></h1>
 
 <div class="col align-items-center justify-content-center mx-auto my-3 w-50">
     <?php if($this->profileImages != null):?>
@@ -12,26 +12,26 @@
         <tbody>
             <tr>
                 <th class="text-center">First Name</th>
-                <td class="text-center"><?=$this->user->fname?></td>
+                <td class="text-center"><?= e($this->user->fname, false) ?></td>
             </tr>
             <tr>
                 <th class="text-center">Last Name</th>
-                <td class="text-center"><?=$this->user->lname?></td>
+                <td class="text-center"><?= e($this->user->lname, false) ?></td>
             </tr>
             <tr>
                 <th class="text-center">E-mail</th>
-                <td class="text-center"><?=$this->user->email?></td>
+                <td class="text-center"><?= e($this->user->email, false) ?></td>
             </tr>
             <tr>
                 <th class="text-center">ACL</th>
-                <td class="text-center"><?=$this->user->acl?></td>
+                <td class="text-center"><?= e($this->user->acl, false) ?></td>
             </tr>
             <?php if($this->user->description): ?>
                 <tr>
                     <th class="text-center" colspan="2">Description</th>
                 </tr>
                 <tr>
-                    <td class="p-4" colspan="2"><?=htmlspecialchars_decode(stripslashes($this->user->description));?></td>
+                    <td class="p-4" colspan="2"><?=safeHtml($this->user->description);?></td>
                 </tr>
             <?php else: ?>
                 <tr>

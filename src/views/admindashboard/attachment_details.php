@@ -12,16 +12,16 @@
 <div class="row align-items-center justify-content-center">
     <div class="col-md-6 bg-light p-3">
         <a href="<?=route('admindashboard.attachments')?>" class="btn btn-sm btn-secondary">Back</a>
-        <h2 class="text-center"><?=$this->attachment->attachment_name?></h2>
+        <h2 class="text-center"><?= e($this->attachment->attachment_name, false) ?></h2>
         <div class="row">
             <div class="col-md-6">
                 <p><strong>Created at: </strong><?= $this->attachment->date('created_at')->diffForHumans() ?></p>
                 <p><strong>Updated at: </strong><?= $this->attachment->date('updated_at')->diffForHumans() ?></p>
                 <p><strong>Size: </strong><?= EmailAttachments::formatBytes($this->attachment->size) ?></p>
-                <p><strong>MIME Type: </strong><?= $this->attachment->mime_type ?></p>
-                <p><strong>Uploader: </strong><?= $this->uploader->username ?></p>
-                <p><strong>Description: </strong><?= htmlspecialchars_decode(stripslashes($this->attachment->description)) ?></p>
-                <p><strong>Preview: </strong><a href="<?= route('admindashboard.preview', [$this->attachment->id]) ?>" target="_blank"><?= $this->attachment->attachment_name ?></a></p>
+                <p><strong>MIME Type: </strong><?= e($this->attachment->mime_type, false) ?></p>
+                <p><strong>Uploader: </strong><?= e($this->uploader->username, false) ?></p>
+                <p><strong>Description: </strong><?= safeHtml($this->attachment->description) ?></p>
+                <p><strong>Preview: </strong><a href="<?= route('admindashboard.preview', [$this->attachment->id]) ?>" target="_blank"><?= e($this->attachment->attachment_name, false) ?></a></p>
             </div>
         </div>
     </div>

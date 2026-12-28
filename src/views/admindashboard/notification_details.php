@@ -14,11 +14,11 @@
             </tr>
             <tr>
                 <th scope="row" class="text-center w-25">Type</th>
-                <td class="text-center" colspan="2"><?= $this->notification->type ?></td>
+                <td class="text-center" colspan="2"><?= e($this->notification->type, false) ?></td>
             </tr>
             <tr>
                 <th scope="row" class="text-center w-25">Notifiable Type</th>
-                <td class="text-center" colspan="2"><?= $this->notification->notifiable_type ?></td>
+                <td class="text-center" colspan="2"><?= e($this->notification->notifiable_type, false) ?></td>
             </tr>
             <tr>
                 <th scope="row" class="text-center w-25">Notifiable ID</th>

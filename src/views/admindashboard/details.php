@@ -1,6 +1,6 @@
 <?php $this->setSiteTitle($this->user->username . " Details"); ?>
 <?php $this->start('body'); ?>
-<h1 class="text-center">Details for <?=$this->user->username?></h1>
+<h1 class="text-center">Details for <?= e($this->user->username, false) ?></h1>
 
 <div class="align-items-center justify-content-center mx-auto my-3 w-50">
     <a href="<?=route('admindashboard.index')?>" class="btn btn-sm btn-secondary mb-3">Back</a>
@@ -16,15 +16,15 @@
             <tbody>
                 <tr>
                     <th class="text-center">First Name</th>
-                    <td class="text-center"><?=$this->user->fname?></td>
+                    <td class="text-center"><?= e($this->user->fname, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">Last Name</th>
-                    <td class="text-center"><?=$this->user->lname?></td>
+                    <td class="text-center"><?= e($this->user->lname, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">E-mail</th>
-                    <td class="text-center"><?=$this->user->email?></td>
+                    <td class="text-center"><?= e($this->user->email, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">Status</th>
@@ -32,7 +32,7 @@
                 </tr>
                 <tr>
                     <th class="text-center">ACL</th>
-                    <td class="text-center"><?=$this->user->acl?></td>
+                    <td class="text-center"><?= e($this->user->acl, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">Login Attempts</th>
@@ -55,7 +55,7 @@
                         <th class="text-center" colspan="2">Description</th>
                     </tr>
                     <tr>
-                        <td class="p-4" colspan="2"><?=htmlspecialchars_decode(stripslashes($this->user->description));?></td>
+                        <td class="p-4" colspan="2"><?=safeHtml($this->user->description);?></td>
                     </tr>
                 <?php else: ?>
                     <tr>
@@ -78,7 +78,7 @@
         </a>
         <form method="POST"
             action="<?=route('admindashboard.delete', [$this->user->id])?>"
-            onsubmit="return confirm('Are you sure you want to delete the following user? <?=$this->user->username?>')">
+            onsubmit="return confirm(<?= e(json_encode('Are you sure you want to delete the following user? ' . html_entity_decode($this->user->username, ENT_QUOTES))) ?>)">
             <?= csrf() ?>
             <button type="submit" class="btn btn-danger btn-sm mt-5 w-100 text-left">
                 <i class="fa fa-trash"></i> Delete

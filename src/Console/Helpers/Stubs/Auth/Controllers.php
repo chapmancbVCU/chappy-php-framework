@@ -114,7 +114,10 @@ class AuthController extends Controller {
             // Handle file upload
             \$uploads = AuthService::profileImageUpload(\$user);
 
-            \$user->assign(\$this->request->get(), {$userClass}::whiteList, {$userClass}::WHITELIST);
+            // React escapes text when it is displayed, so save it as it was typed.
+            \$user->assign(\$this->request->raw(), {$userClass}::whiteList, {$userClass}::WHITELIST);
+            // The login feature uses get(), so these must use it too.
+            \$user->assign(\$this->request->get(), ['username', 'password'], {$userClass}::WHITELIST);
             \$user->confirm = AuthService::confirm(\$this->request);
             \$user->acl = ACLService::setAclAtRegistration();
             \$user->save();

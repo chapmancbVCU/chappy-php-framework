@@ -18,7 +18,7 @@ class SendAccountDeactivatedEmail {
      */
     public function handle(AccountDeactivated $event): void {
         $user = $event->user;
-        flashMessage(Session::INFO, "Account Deactivated Email sent to {$user->username} via {$user->email}");
+        flashMessage(Session::INFO, e("Account Deactivated Email sent to {$user->username} via {$user->email}", false));
         AccountDeactivatedMailer::sendTo($user);
     }
 }

@@ -63,7 +63,8 @@ class ProfileController extends Controller {
         if(\$this->request->isPost()) {
             \$this->request->csrfCheck();
             \$uploads = AuthService::profileImageUpload(\$user);
-            \$user->assign(\$this->request->get(), {$userClass}::profileFields, {$userClass}::WHITELIST);
+            // React escapes text when it is displayed, so save it as it was typed.
+            \$user->assign(\$this->request->raw(), {$userClass}::profileFields, {$userClass}::WHITELIST);
             \$user->save();
             if(\$user->validationPassed()){
                 UserService::handleProfileImages(\$user, \$uploads, \$_POST['images_sorted']);

@@ -18,7 +18,7 @@ class SendPasswordResetEmail {
      */
     public function handle(UserPasswordResetRequested $event): void {
         $user = $event->user;
-        flashMessage(Session::INFO, "Reset Password Email sent to {$user->username} via {$user->email}");
+        flashMessage(Session::INFO, e("Reset Password Email sent to {$user->username} via {$user->email}", false));
         PasswordResetMailer::sendTo($user);
     }
 }

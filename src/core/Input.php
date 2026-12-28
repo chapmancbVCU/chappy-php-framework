@@ -57,6 +57,22 @@ class Input {
     
 
     /**
+     * Returns input as it was typed.  Use this for text that will be saved or 
+     * sent to a React view.  In a PHP view, always display it with e().
+     *
+     * Do not use this for passwords.  The login feature uses the get function, so 
+     * a password that contains characters such as & or < would no longer match.
+     *
+     * @param string|null $input Field name from POST/GET request, or null to get all.
+     * @return array|string Input as an array or string.  A field that does not 
+     * exist is an empty string.
+     */
+    public function raw(string|null $input = null): array|string {
+        if ($input === null) return FormHelper::rawValue($_REQUEST);
+        return FormHelper::rawValue($_REQUEST[$input] ?? '');
+    }
+
+    /**
      * Returns the request element within the $_SERVER superglobal array.
      *
      * @return string The type of request stored in the REQUEST_METHOD element 

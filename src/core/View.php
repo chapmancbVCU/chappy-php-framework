@@ -239,7 +239,7 @@ class View extends stdClass {
      * @return void
      */
     public function setSiteTitle(string $title): void {
-        $this->_siteTitle = htmlentities($title);
+        $this->_siteTitle = htmlentities($title, ENT_QUOTES, 'UTF-8', false);
     }
 
     /**

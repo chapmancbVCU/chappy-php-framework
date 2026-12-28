@@ -1,7 +1,7 @@
 <?php $this->setSiteTitle("Reset Password for ".$this->user->username); ?>
 <?php $this->start('body') ?>
 
-<h1 class="text-center">Reset Password for <?=$this->user->username?></h1>
+<h1 class="text-center">Reset Password for <?= e($this->user->username, false) ?></h1>
 
 <div class="row align-items-center justify-content-center">
     <div class="col-md-3 bg-light p-3">

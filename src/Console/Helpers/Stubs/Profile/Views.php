@@ -105,7 +105,7 @@ JSX;
 <?php \$this->start('body'); ?>
 <div class="row align-items-center justify-content-center mb-5">
     <div class="col-md-6 bg-light p-3">
-        <h1 class="text-center">Edit Details for <?=\$this->user->username?></h1>
+        <h1 class="text-center">Edit Details for <?= e(\$this->user->username, false) ?></h1>
         <hr>
         <form class="form" action="" method="POST" enctype="multipart/form-data">
             <?= csrf() ?>
@@ -221,7 +221,7 @@ JSX;
         return <<<PHP
 <?php \$this->setSiteTitle("Profile Details for ".\$this->user->username); ?>
 <?php \$this->start('body'); ?>
-<h1 class="text-center">Profile Details for <?=\$this->user->username?></h1>
+<h1 class="text-center">Profile Details for <?= e(\$this->user->username, false) ?></h1>
 
 <div class="col align-items-center justify-content-center mx-auto my-3 w-50">
     <?php if(\$this->profileImages != null):?>
@@ -233,26 +233,26 @@ JSX;
         <tbody>
             <tr>
                 <th class="text-center">First Name</th>
-                <td class="text-center"><?=\$this->user->fname?></td>
+                <td class="text-center"><?= e(\$this->user->fname, false) ?></td>
             </tr>
             <tr>
                 <th class="text-center">Last Name</th>
-                <td class="text-center"><?=\$this->user->lname?></td>
+                <td class="text-center"><?= e(\$this->user->lname, false) ?></td>
             </tr>
             <tr>
                 <th class="text-center">E-mail</th>
-                <td class="text-center"><?=\$this->user->email?></td>
+                <td class="text-center"><?= e(\$this->user->email, false) ?></td>
             </tr>
             <tr>
                 <th class="text-center">ACL</th>
-                <td class="text-center"><?=\$this->user->acl?></td>
+                <td class="text-center"><?= e(\$this->user->acl, false) ?></td>
             </tr>
             <?php if(\$this->user->description): ?>
                 <tr>
                     <th class="text-center" colspan="2">Description</th>
                 </tr>
                 <tr>
-                    <td class="p-4" colspan="2"><?=htmlspecialchars_decode(stripslashes(\$this->user->description));?></td>
+                    <td class="p-4" colspan="2"><?=safeHtml(\$this->user->description);?></td>
                 </tr>
             <?php else: ?>
                 <tr>
@@ -350,7 +350,7 @@ JSX;
 <?php \$this->start('body'); ?>
 <div class="row align-items-center justify-content-center">
     <div class="col-md-6 bg-light p-3">
-        <h1 class="text-center">Change Password for <?=\$this->user->username?></h1>
+        <h1 class="text-center">Change Password for <?= e(\$this->user->username, false) ?></h1>
         <hr>  
         <?php \$this->component('password_complexity_requirements', true); ?>
         <form class="form" action="" method="post">

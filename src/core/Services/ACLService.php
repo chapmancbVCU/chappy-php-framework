@@ -72,7 +72,7 @@ class ACLService {
         }
     
         if ($acl->isAssignedToUsers()) {
-            flashMessage(Session::DANGER, "Access denied. '{$acl->acl}' is assigned to one or more users and cannot be edited.");
+            flashMessage(Session::DANGER, e("Access denied. '{$acl->acl}' is assigned to one or more users and cannot be edited.", false));
             redirect('admindashboard.manageAcls');
         }
     }
@@ -89,7 +89,7 @@ class ACLService {
 
         $users = $acl->isAssignedToUsers();
         if(is_countable($users) > 0) {
-            flashMessage(Session::INFO, "Cannot delete ". $acl->acl. ", assigned to one or more users.");
+            flashMessage(Session::INFO, e("Cannot delete ". $acl->acl. ", assigned to one or more users.", false));
             return false;
         }
         

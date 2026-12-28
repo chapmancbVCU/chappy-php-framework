@@ -39,6 +39,7 @@
         "tijsverkoyen/css-to-inline-styles": "^2.3",
         "predis/predis": "^3.1",
         "symfony/finder": "^8.0",
+        "symfony/html-sanitizer": "^8.0",
         "symfony/process": "^8.2"
     },
     "require-dev": {

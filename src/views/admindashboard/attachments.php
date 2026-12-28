@@ -19,7 +19,7 @@
             <?php foreach($this->attachments as $attachment): ?>
                 <tr>
                     <td>
-                        <a href="<?=route('admindashboard.attachmentDetails', [$attachment->id])?>"><?=$attachment->attachment_name?></a>
+                        <a href="<?=route('admindashboard.attachmentDetails', [$attachment->id])?>"><?= e($attachment->attachment_name, false) ?></a>
                     </td>
                     <td><?=EmailAttachments::uploadUsername($attachment->user_id)?></td>
                     <td><?=EmailAttachments::formatBytes($attachment->size)?></td>

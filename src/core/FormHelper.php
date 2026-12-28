@@ -166,7 +166,7 @@ class FormHelper {
         $html = '<div' . $divString . '>';
         $html .= '<label class="form-label" for="' . htmlspecialchars($id) . '">';
         $html .= htmlspecialchars($label) . ' ';
-        $html .= '<input type="checkbox" id="' . htmlspecialchars($id) . '" name="' . $nameWithBrackets . '" value="' . htmlspecialchars($value) . '"' . $checkString . $inputString . ' />';
+        $html .= '<input type="checkbox" id="' . htmlspecialchars($id) . '" name="' . $nameWithBrackets . '" value="' . self::escape($value) . '"' . $checkString . $inputString . ' />';
         $html .= '</label>';
         $html .= '<span class="invalid-feedback">' . self::errorMsg($errors, $name) . '</span>';
         $html .= '</div>';
@@ -235,7 +235,7 @@ class FormHelper {
         $id = Str::replace('[]', '', $name) . '_' . $value; // Ensure unique ID
     
         $html = '<div' . $divString . '>';
-        $html .= '<input class="form-label" type="checkbox" id="' . htmlspecialchars($id) . '" name="' . $nameWithBrackets . '" value="' . htmlspecialchars($value) . '"' . $checkString . $inputString . '> ';
+        $html .= '<input class="form-label" type="checkbox" id="' . htmlspecialchars($id) . '" name="' . $nameWithBrackets . '" value="' . self::escape($value) . '"' . $checkString . $inputString . '> ';
         $html .= '<label for="' . htmlspecialchars($id) . '">' . htmlspecialchars($label) . '</label>';
         $html .= '<span class="invalid-feedback">' . self::errorMsg($errors, $name) . '</span>';
         $html .= '</div>';
@@ -325,7 +325,7 @@ class FormHelper {
 
         $input = '<input type="checkbox" id="' . htmlspecialchars($id) . '"'
             . ' name="' . htmlspecialchars($name) . '"'
-            . ' value="' . htmlspecialchars($value) . '"'
+            . ' value="' . self::escape($value) . '"'
             . $checkString . $inputString . ' />';
 
         $text = htmlspecialchars($label);
@@ -430,7 +430,7 @@ class FormHelper {
             . htmlspecialchars($label) . '</label>';
         $html .= '<input type="text" id="' . htmlspecialchars($id) . '"'
             . ' name="' . htmlspecialchars($name) . '"'
-            . ' value="' . htmlspecialchars($display) . '"'
+            . ' value="' . self::escape($display) . '"'
             . $inputString . ' />';
         $html .= '<span class="invalid-feedback">'.self::errorMsg($errors, $name).'</span>';
         $html .= '</div>';
@@ -478,16 +478,16 @@ class FormHelper {
 
         $html = '<div' . $divString . '>';
         $html .= '<label class="form-label" for="'.htmlspecialchars($id).'">'.htmlspecialchars($label).'</label>';
-        $html .= '<input type="'.htmlspecialchars($type).'" list="'.htmlspecialchars($listName).'" id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'" value="'.htmlspecialchars($value).'"'.$inputString.' />';
+        $html .= '<input type="'.htmlspecialchars($type).'" list="'.htmlspecialchars($listName).'" id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'" value="'.self::escape($value).'"'.$inputString.' />';
         
         $html .= '<datalist id="'.$listName.'">';
         if($type === 'range') {
             foreach($options as $k => $v) {
-                $html .= '<option value="'.$k.'" label="'.$v.'">';
+                $html .= '<option value="'.self::escape($k).'" label="'.self::escape($v).'">';
             }
         } else {
             foreach($options as $option) {
-                $html .= '<option value="'.$option.'">';
+                $html .= '<option value="'.self::escape($option).'">';
             }
         }
         $html .= '</datalist>';
@@ -723,7 +723,7 @@ class FormHelper {
      * @return string The html input element with type hidden.
      */
     public static function hidden(string $name, mixed $value): string {
-        return '<input type="hidden" name="'.$name.'" id="'.$name.'" value="'.$value.'" />';
+        return '<input type="hidden" name="'.$name.'" id="'.$name.'" value="'.self::escape($value).'" />';
     }
 
     /**
@@ -871,7 +871,7 @@ class FormHelper {
 
         $html = '<div' . $divString . '>';
         $html .= '<label class="form-label" for="'.htmlspecialchars($id).'">'.htmlspecialchars($label).'</label>';
-        $html .= '<input type="'.htmlspecialchars($type).'" id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'" value="'.$value.'"'.$inputString.' />';
+        $html .= '<input type="'.htmlspecialchars($type).'" id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'" value="'.self::escape($value).'"'.$inputString.' />';
         $html .= '<span class="invalid-feedback">'.self::errorMsg($errors, $name).'</span>';
         $html .= '</div>';
         return $html;
@@ -997,7 +997,7 @@ class FormHelper {
             . htmlspecialchars($label) . '</label>';
         $html .= '<input type="' . $type . '" id="' . htmlspecialchars($id) . '"'
             . ' name="' . htmlspecialchars($name) . '"'
-            . ' value="' . htmlspecialchars($display) . '"'
+            . ' value="' . self::escape($display) . '"'
             . $inputString . ' />';
         $html .= '<span class="invalid-feedback">' . self::errorMsg($errors, $name) . '</span>';
         $html .= '</div>';
@@ -1045,9 +1045,20 @@ class FormHelper {
         $html = "";
         foreach($options as $value => $display){
             $selStr = ($selectedValue == $value) ? ' selected="selected"' : '';
-            $html .= '<option value="'.$value.'"'.$selStr.'>'.$display.'</option>';
+            $html .= '<option value="'.self::escape($value).'"'.$selStr.'>'.self::escape($display).'</option>';
         }
         return $html;  
+    }
+
+    /**
+     * Escapes a value so that it is safe to use in HTML.  Values that were 
+     * already encoded by the get function are not encoded a second time.
+     *
+     * @param mixed $value The value to escape.
+     * @return string The escaped value.
+     */
+    private static function escape(mixed $value): string {
+        return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8', false);
     }
 
     /** 
@@ -1175,7 +1186,7 @@ class FormHelper {
         $checkString = ($checked) ? ' checked="checked"' : '';
         $id = $name . '_' . $value;   // derive once, use for both
 
-        return '<input type="radio" id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'" value="'.htmlspecialchars($value).'"'.$checkString.$inputString.'>'
+        return '<input type="radio" id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'" value="'.self::escape($value).'"'.$checkString.$inputString.'>'
          . '<label class="form-label me-3" for="'.htmlspecialchars($id).'">'.htmlspecialchars($label).'</label> ';
     }
 
@@ -1190,6 +1201,20 @@ class FormHelper {
             return Arr::map($dirty, [self::class, 'sanitize']); // Recursively sanitize arrays
         }
         return htmlentities((string)$dirty, ENT_QUOTES, 'UTF-8');
+    }
+
+    /**
+     * Prepares a value for storage without encoding it.  Spaces are removed from 
+     * the beginning and end of text, and text that is not valid UTF-8 becomes an 
+     * empty string.
+     *
+     * @param mixed $value The value or array of values.
+     * @return mixed The value, with its type unchanged.
+     */
+    public static function rawValue(mixed $value): mixed {
+        if(is_array($value)) return array_map([self::class, 'rawValue'], $value);
+        if(!is_string($value)) return $value;
+        return preg_match('//u', $value) === 1 ? trim($value) : '';
     }
 
     /**
@@ -1252,6 +1277,7 @@ class FormHelper {
     public static function stringifyAttrs(array $attrs) {
         $string = '';
         (new ArraySet($attrs))->each(function($val, $key) use (&$string) {
+            $val = htmlspecialchars((string)$val, ENT_COMPAT, 'UTF-8', false);
             $string .= " $key=\"$val\"";
         });
         return $string;
@@ -1441,7 +1467,7 @@ class FormHelper {
         $id = Str::replace('[]','',$name);
         $html = '<div' . $divString . '>';
         $html .= '<label class="form-label" for="'.htmlspecialchars($id).'" class="form-label">' . htmlspecialchars($label) . '</label>';
-        $html .= '<textarea id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'"'.$inputString.'>'.$value.'</textarea>';
+        $html .= '<textarea id="'.htmlspecialchars($id).'" name="'.htmlspecialchars($name).'"'.$inputString.'>'.self::escape($value).'</textarea>';
         $html .= '<span class="invalid-feedback">'.self::errorMsg($errors, $name).'</span>';
         $html .= '</div>';
         return $html;

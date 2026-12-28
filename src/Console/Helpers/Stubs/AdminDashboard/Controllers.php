@@ -258,7 +258,8 @@ class AdmindashboardController extends Controller {
     
         if (\$this->request->isPost()) {
             \$this->request->csrfCheck();
-            \$user->assign(\$this->request->get(), {$userClass}::profileFields, {$userClass}::WHITELIST);
+            // React escapes text when it is displayed, so save it as it was typed.
+            \$user->assign(\$this->request->raw(), {$userClass}::profileFields, {$userClass}::WHITELIST);
     
             // Handle ACL updates from checkboxes
             ACLService::updateUserACLs(\$user, \$userAcls, \$acls, \$_POST['acls']);

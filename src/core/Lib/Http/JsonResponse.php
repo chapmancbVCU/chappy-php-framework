@@ -87,6 +87,26 @@ trait JsonResponse {
     }
 
     /**
+     * Returns values from a JSON request as they were sent.  Similar in behavior 
+     * to the raw function from the Input class, except that numbers, booleans, 
+     * and null keep their type.
+     *
+     * Do not use this for passwords.  The login feature uses the get function, so 
+     * a password that contains characters such as & or < would no longer match.
+     *
+     * @param string|null $input Field name from the request, or null to get all.
+     * @return mixed The value, or an array when getting all fields.  A field that 
+     * does not exist is an empty string.
+     */
+    public function raw(string|null $input = null): mixed {
+        $data = json_decode(self::$rawInputOverride ?? (file_get_contents('php://input') ?: ''), true);
+        $data = is_array($data) ? $data : [];
+
+        if($input === null) return FormHelper::rawValue($data);
+        return array_key_exists($input, $data) ? FormHelper::rawValue($data[$input]) : '';
+    }
+
+    /**
      * Makes JSON Response for error payloads.
      *
      * @param string $message The error message.

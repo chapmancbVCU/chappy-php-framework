@@ -87,16 +87,16 @@ JSX;
 <div class="row align-items-center justify-content-center">
     <div class="col-md-6 bg-light p-3">
         <a href="<?=route('admindashboard.attachments')?>" class="btn btn-sm btn-secondary">Back</a>
-        <h2 class="text-center"><?=\$this->attachment->attachment_name?></h2>
+        <h2 class="text-center"><?= e(\$this->attachment->attachment_name, false) ?></h2>
         <div class="row">
             <div class="col-md-6">
                 <p><strong>Created at: </strong><?= \$this->attachment->date('created_at')->diffForHumans() ?></p>
                 <p><strong>Updated at: </strong><?= \$this->attachment->date('updated_at')->diffForHumans() ?></p>
                 <p><strong>Size: </strong><?= EmailAttachments::formatBytes(\$this->attachment->size) ?></p>
-                <p><strong>MIME Type: </strong><?= \$this->attachment->mime_type ?></p>
-                <p><strong>Uploader: </strong><?= \$this->uploader->username ?></p>
-                <p><strong>Description: </strong><?= htmlspecialchars_decode(stripslashes(\$this->attachment->description)) ?></p>
-                <p><strong>Preview: </strong><a href="<?= route('admindashboard.preview', [\$this->attachment->id]) ?>" target="_blank"><?= \$this->attachment->attachment_name ?></a></p>
+                <p><strong>MIME Type: </strong><?= e(\$this->attachment->mime_type, false) ?></p>
+                <p><strong>Uploader: </strong><?= e(\$this->uploader->username, false) ?></p>
+                <p><strong>Description: </strong><?= safeHtml(\$this->attachment->description) ?></p>
+                <p><strong>Preview: </strong><a href="<?= route('admindashboard.preview', [\$this->attachment->id]) ?>" target="_blank"><?= e(\$this->attachment->attachment_name, false) ?></a></p>
             </div>
         </div>
     </div>
@@ -373,7 +373,7 @@ JSX;
             <?php foreach(\$this->attachments as \$attachment): ?>
                 <tr>
                     <td>
-                        <a href="<?=route('admindashboard.attachmentDetails', [\$attachment->id])?>"><?=\$attachment->attachment_name?></a>
+                        <a href="<?=route('admindashboard.attachmentDetails', [\$attachment->id])?>"><?= e(\$attachment->attachment_name, false) ?></a>
                     </td>
                     <td><?=EmailAttachments::uploadUsername(\$attachment->user_id)?></td>
                     <td><?=EmailAttachments::formatBytes(\$attachment->size)?></td>
@@ -561,7 +561,7 @@ JSX;
         return <<<PHP
 <?php \$this->setSiteTitle(\$this->user->username . " Details"); ?>
 <?php \$this->start('body'); ?>
-<h1 class="text-center">Details for <?=\$this->user->username?></h1>
+<h1 class="text-center">Details for <?= e(\$this->user->username, false) ?></h1>
 
 <div class="align-items-center justify-content-center mx-auto my-3 w-50">
     <a href="<?=route('admindashboard.index')?>" class="btn btn-sm btn-secondary mb-3">Back</a>
@@ -577,15 +577,15 @@ JSX;
             <tbody>
                 <tr>
                     <th class="text-center">First Name</th>
-                    <td class="text-center"><?=\$this->user->fname?></td>
+                    <td class="text-center"><?= e(\$this->user->fname, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">Last Name</th>
-                    <td class="text-center"><?=\$this->user->lname?></td>
+                    <td class="text-center"><?= e(\$this->user->lname, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">E-mail</th>
-                    <td class="text-center"><?=\$this->user->email?></td>
+                    <td class="text-center"><?= e(\$this->user->email, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">Status</th>
@@ -593,7 +593,7 @@ JSX;
                 </tr>
                 <tr>
                     <th class="text-center">ACL</th>
-                    <td class="text-center"><?=\$this->user->acl?></td>
+                    <td class="text-center"><?= e(\$this->user->acl, false) ?></td>
                 </tr>
                 <tr>
                     <th class="text-center">Login Attempts</th>
@@ -616,7 +616,7 @@ JSX;
                         <th class="text-center" colspan="2">Description</th>
                     </tr>
                     <tr>
-                        <td class="p-4" colspan="2"><?=htmlspecialchars_decode(stripslashes(\$this->user->description));?></td>
+                        <td class="p-4" colspan="2"><?=safeHtml(\$this->user->description);?></td>
                     </tr>
                 <?php else: ?>
                     <tr>
@@ -639,7 +639,7 @@ JSX;
         </a>
         <form method="POST"
             action="<?=route('admindashboard.delete', [\$this->user->id])?>"
-            onsubmit="return confirm('Are you sure you want to delete the following user? <?=\$this->user->username?>')">
+            onsubmit="return confirm(<?= e(json_encode('Are you sure you want to delete the following user? ' . html_entity_decode(\$this->user->username, ENT_QUOTES))) ?>)">
             <?= csrf() ?>
             <button type="submit" class="btn btn-danger btn-sm mt-5 w-100 text-left">
                 <i class="fa fa-trash"></i> Delete
@@ -839,7 +839,7 @@ JSX;
 <?php \$this->start('body'); ?>
 <div class="row align-items-center justify-content-center">
     <div class="col-md-6 bg-light p-3">
-        <h1 class="text-center">Edit Details for <?=\$this->user->username?></h1>
+        <h1 class="text-center">Edit Details for <?= e(\$this->user->username, false) ?></h1>
         <hr>
         <form class="form" action=<?=\$this->postAction?> method="post">
             <?= csrf() ?>
@@ -1705,11 +1705,11 @@ PHP;
             </tr>
             <tr>
                 <th scope="row" class="text-center w-25">Type</th>
-                <td class="text-center" colspan="2"><?= \$this->notification->type ?></td>
+                <td class="text-center" colspan="2"><?= e(\$this->notification->type, false) ?></td>
             </tr>
             <tr>
                 <th scope="row" class="text-center w-25">Notifiable Type</th>
-                <td class="text-center" colspan="2"><?= \$this->notification->notifiable_type ?></td>
+                <td class="text-center" colspan="2"><?= e(\$this->notification->notifiable_type, false) ?></td>
             </tr>
             <tr>
                 <th scope="row" class="text-center w-25">Notifiable ID</th>
@@ -1873,7 +1873,7 @@ PHP;
                 <?php foreach(\$this->notifications as \$notification): ?>
                     <tr>
                         <td><?= \$notification->id ?></td>
-                        <td><?= \$notification->notification_type ?></td>
+                        <td><?= e(\$notification->notification_type, false) ?></td>
                         <td><?= \$notification->date('created_at')->diffForHumans() ?></td>
                         <td><?= \$notification->date('updated_at')->diffForHumans() ?></td>
                         <td class="text-end">
@@ -2144,7 +2144,7 @@ JSX;
 <?php \$this->setSiteTitle("Set Status for ".\$this->user->username); ?>
 <?php \$this->start('body') ?>
 
-<h1 class="text-center">Set Status for <?=\$this->user->username?></h1>
+<h1 class="text-center">Set Status for <?= e(\$this->user->username, false) ?></h1>
 
 <div class="row align-items-center justify-content-center">
     <div class="col-md-3 bg-light p-3">
@@ -2225,7 +2225,7 @@ JSX;
 <?php \$this->setSiteTitle("Reset Password for ".\$this->user->username); ?>
 <?php \$this->start('body') ?>
 
-<h1 class="text-center">Reset Password for <?=\$this->user->username?></h1>
+<h1 class="text-center">Reset Password for <?= e(\$this->user->username, false) ?></h1>
 
 <div class="row align-items-center justify-content-center">
     <div class="col-md-3 bg-light p-3">

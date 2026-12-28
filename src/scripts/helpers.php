@@ -3,6 +3,7 @@
 use Core\Router;
 use Core\Session;
 use Core\Lib\Utilities\Arr;
+use Core\Lib\Utilities\Html;
 use Core\Lib\Utilities\Env;
 use Core\Lib\Utilities\Config;
 use Core\Lib\Utilities\DateTime;
@@ -94,10 +95,25 @@ if(!function_exists('e')) {
      * Equivalent to Laravel's `e()` function and wraps `htmlspecialchars()` using UTF-8 encoding.
      *
      * @param string|null $value The string to be escaped. Non-string values will be cast to string.
+     * @param bool $doubleEncode Set to false for text that may have already been 
+     * encoded, such as text saved using the get function of the Input class.
      * @return string The escaped string safe for HTML output.
      */
-    function e($value) {
-        return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    function e($value, bool $doubleEncode = true): string {
+        return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8', $doubleEncode);
+    }
+}
+
+if(!function_exists('safeHtml')) {
+    /**
+     * Prepares text that contains HTML, such as text from TinyMCE, so it is safe 
+     * to display.  Formatting is kept and anything that could run code is removed.
+     *
+     * @param string|null $html The HTML to display.
+     * @return string HTML that is safe to display.
+     */
+    function safeHtml(?string $html): string {
+        return Html::clean($html);
     }
 }
 

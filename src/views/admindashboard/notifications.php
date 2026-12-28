@@ -19,7 +19,7 @@
                 <?php foreach($this->notifications as $notification): ?>
                     <tr>
                         <td><?= $notification->id ?></td>
-                        <td><?= $notification->notification_type ?></td>
+                        <td><?= e($notification->notification_type, false) ?></td>
                         <td><?= $notification->date('created_at')->diffForHumans() ?></td>
                         <td><?= $notification->date('updated_at')->diffForHumans() ?></td>
                         <td class="text-end">

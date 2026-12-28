@@ -2,6 +2,9 @@ import React, { useMemo } from 'react';
 import DOMPurify from 'dompurify';
 
 function decodeEntities(str = '') {
+  // Text that was encoded by the server never contains this character.  Decoding 
+  // HTML would remove its tags.
+  if (String(str).includes('<')) return str;
   if (!/&(?:lt|gt|amp|quot|#39);/i.test(str)) return str;
   const doc = new DOMParser().parseFromString(String(str), 'text/html');
   return doc.documentElement.textContent || '';
