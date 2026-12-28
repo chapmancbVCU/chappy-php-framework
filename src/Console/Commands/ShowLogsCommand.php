@@ -44,7 +44,7 @@ class ShowLogsCommand extends ConsoleCommand {
             $params = "Get-Content $logType -Tail $number -Wait";
             $shell->shell(['powershell', '-NoProfile', '-Command']);
         } else {
-            $params = ['tail', '-f', $logType, "-n $number"];             
+            $params = ['tail', '-n', (string)$number, '-f', $logType];             
         }
            
         if($this->getOption('wait')) {
