@@ -96,7 +96,7 @@ class Log extends Console {
      * @return string The log type selected by the user.
      */
     public static function showPrompt(FrameworkQuestion $question): string {
-        $message = "Which log do you want to show (default: App)?";
+        $message = "Which log do you want to show (default: app.log)?";
         $options = ['app.log', 'cli.log', 'phpunit.log'];
         return self::choice($message, $options, $question, $options[0]);
     }
