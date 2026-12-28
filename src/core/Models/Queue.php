@@ -5,8 +5,10 @@ use Core\Model;
 use Core\Exceptions\FrameworkException;
 use Core\Lib\Utilities\Config;
 use Core\Lib\Utilities\DateTime;
+use Core\Lib\Queue\JobLock;
 use Core\Lib\Queue\QueueableJobInterface;
 use Core\Traits\HasTimestamps;
+use PDO;
 use Throwable;
 
 /**
@@ -81,6 +83,13 @@ class Queue extends Model {
      * @var string
      */
     public string $payload;
+
+    /**
+     * Locks for the jobs that were reserved by this process, with the id of the 
+     * job as the key.
+     * @var array<int, JobLock>
+     */
+    private static array $locks = [];
 
     /**
      * Calculate delay when performing retry for a job.
@@ -235,6 +244,54 @@ class Queue extends Model {
     }
     
     /**
+     * Makes jobs available again when the worker that was running them was killed 
+     * or the server lost power.  These do not count as an attempt since the job 
+     * did not fail.  A job that is interrupted too many times is marked as failed 
+     * because it may be the reason that the worker stops.
+     *
+     * @param string $queueName The name of the queue.
+     * @return int The number of jobs that are available again.
+     */
+    public static function recoverInterrupted(string $queueName): int {
+        $recovered = 0;
+        foreach(self::reserved($queueName) as $job) {
+            $lock = JobLock::claim($job->reservedBy());
+            if(!$lock) continue;
+
+            $payload = json_decode($job->payload, true);
+            $interruptions = ($payload['interruptions'] ?? 0) + 1;
+            $payload['interruptions'] = $interruptions;
+            $fields = ['reserved_at' => null, 'payload' => json_encode($payload)];
+
+            $failed = $interruptions > (int)Config::get('queue.max_interruptions', 3);
+            if($failed) {
+                $fields = [
+                    'payload' => $fields['payload'],
+                    'failed_at' => DateTime::timeStamps(),
+                    'exception' => "The worker stopped {$interruptions} times while running this job."
+                ];
+            }
+
+            // The payload contains the name of the lock, so nothing is changed if 
+            // the job was finished since it was read.
+            $changed = static::updateWhere($fields, [
+                'conditions' => 'id = ? AND payload = ? AND reserved_at IS NOT NULL AND failed_at IS NULL',
+                'bind' => [$job->id, $job->payload]
+            ]);
+            $lock->release();
+            if($changed === 0) continue;
+
+            if($failed) {
+                console_warning("Job {$job->id} was marked as failed because the worker stopped {$interruptions} times while running it.");
+            } else {
+                console_notice("Job {$job->id} was interrupted and is available again.");
+                $recovered++;
+            }
+        }
+        return $recovered;
+    }
+
+    /**
      * Clears reserved_at field so the job can be picked up again.  Model::save 
      * skips null values, so the field is updated directly.
      *
@@ -246,20 +303,52 @@ class Queue extends Model {
             ['reserved_at' => null],
             ['conditions' => 'id = ?', 'bind' => [$jobId]]
         );
+        self::unlock($jobId);
     }
 
     /**
-     * Updates reserved_at field.
+     * Finds jobs that were started and have not finished or failed.
+     *
+     * @param string|null $queueName The name of the queue, or null for all queues.
+     * @return array<int, self> The jobs.
+     */
+    public static function reserved(?string $queueName = null): array {
+        $params = ['conditions' => 'reserved_at IS NOT NULL AND failed_at IS NULL', 'order' => 'id'];
+        if($queueName !== null) {
+            $params['conditions'] .= ' AND queue = ?';
+            $params['bind'] = [$queueName];
+        }
+        return static::find($params) ?: [];
+    }
+
+    /**
+     * Information about the worker that reserved the job.
+     *
+     * @return array|null The information, or null if there is none.
+     */
+    public function reservedBy(): ?array {
+        $payload = json_decode($this->payload, true);
+        $reservedBy = is_array($payload) ? $payload['reserved_by'] ?? null : null;
+        return is_array($reservedBy) ? $reservedBy : null;
+    }
+
+    /**
+     * Updates reserved_at field and locks the job so that other workers can tell 
+     * if this one stops.
      *
      * @param DB $db Instance of DB class.
      * @param self $job Queue model.
      * @return self This instance of Queue model passed as parameter.
      */
     private static function reservedAt(DB $db, self $job): self {
-        static::updateWhere(
-            ['reserved_at' => DateTime::timeStamps()],
-            ['conditions' => 'id = ?', 'bind' => [$job->id]]
-        );
+        $fields = ['reserved_at' => DateTime::timeStamps()];
+        $payload = json_decode($job->payload, true);
+        if(is_array($payload)) {
+            self::$locks[$job->id] = JobLock::create();
+            $payload['reserved_by'] = self::$locks[$job->id]->details();
+            $fields['payload'] = json_encode($payload);
+        }
+        static::updateWhere($fields, ['conditions' => 'id = ?', 'bind' => [$job->id]]);
 
         $db->commit();
         return $job;
@@ -296,6 +385,11 @@ class Queue extends Model {
 
         try {
             $db->beginTransaction();
+            if($db->getPDO()->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
+                // SQLite does not support FOR UPDATE.  An update locks the database, 
+                // even when it changes nothing, so other workers wait.
+                static::updateWhere(['attempts' => 0], ['conditions' => '1 = 0']);
+            }
             $job = self::findFirstWithLock($queueName);
             
             if($job) {
@@ -308,6 +402,7 @@ class Queue extends Model {
             $db->commit();
         } catch (FrameworkException $e) {
             $db->rollBack();
+            if(!empty($job)) self::unlock($job->id);
             throw $e;
         }
         return null;
@@ -339,6 +434,18 @@ class Queue extends Model {
     private static function setAvailableAt(int $delay, self $job) {
         console_warning("Job will be retried. Attempt: {$job->attempts}");
         return DateTime::nowPlusSeconds($delay);
+    }
+
+    /**
+     * Removes the lock for a job that was reserved by this process.
+     *
+     * @param int $jobId The id of the job.
+     * @return void
+     */
+    public static function unlock(int $jobId): void {
+        if(!isset(self::$locks[$jobId])) return;
+        self::$locks[$jobId]->release();
+        unset(self::$locks[$jobId]);
     }
 
     /**

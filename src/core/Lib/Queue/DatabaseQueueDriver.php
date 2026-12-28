@@ -11,6 +11,17 @@ use Core\Models\Queue;
  */
 class DatabaseQueueDriver implements QueueDriverInterface {
     /**
+     * How often to check for jobs that were interrupted, in seconds.
+     */
+    private const int RECOVERY_INTERVAL = 30;
+
+    /**
+     * When each queue was last checked for interrupted jobs.
+     * @var array<string, int>
+     */
+    private array $lastRecovery = [];
+
+    /**
      * Deletes a job from the queue.
      *
      * @param mixed $jobId The unique identifier of the job to delete.
@@ -21,15 +32,22 @@ class DatabaseQueueDriver implements QueueDriverInterface {
         if($job) {
             $job->delete();
         }
+        Queue::unlock((int)$jobId);
     }
 
     /**
-     * Retrieves and reserves the next available job from the specified queue.
+     * Retrieves and reserves the next available job from the specified queue.  
+     * Jobs that were interrupted are made available again first.
      *
      * @param string $queue The name of the queue to pop from.
      * @return array|null The job payload as an associative array, or null if no job is available.
      */
     public function pop(string $queue): ?array {
+        if(time() - ($this->lastRecovery[$queue] ?? 0) >= self::RECOVERY_INTERVAL) {
+            $this->lastRecovery[$queue] = time();
+            Queue::recoverInterrupted($queue);
+        }
+
         $job = Queue::reserveNext($queue);
         if($job) {
             return [

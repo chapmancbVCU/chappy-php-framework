@@ -6,6 +6,7 @@ use Console\Console;
 use Console\Helpers\Stubs\QueueStubs;
 use Core\Exceptions\FrameworkException;
 use Core\Lib\Utilities\Arr;
+use Core\Lib\Queue\JobLock;
 use Core\Lib\Queue\QueueManager;
 use Core\Models\Queue as QueueModel;
 use Symfony\Component\Console\Command\Command;
@@ -110,6 +111,56 @@ class Queue extends Console {
     }
 
     /**
+     * Makes a reserved job available again.
+     *
+     * @param int $jobId The id of the job.
+     * @param bool $force Releases the job when it's not known if it is running.
+     * @return int A value that indicates success, invalid, or failure.
+     */
+    public static function releaseJob(int $jobId, bool $force = false): int {
+        $job = QueueModel::findById($jobId);
+        if(!$job || $job->reserved_at === null || $job->failed_at !== null) {
+            console_warning("Job {$jobId} is not reserved.");
+            return Command::FAILURE;
+        }
+
+        $status = JobLock::status($job->reservedBy());
+        if($status === JobLock::RUNNING) {
+            console_warning("Job {$jobId} is running.  Stop its worker first.");
+            return Command::FAILURE;
+        }
+        if($status !== JobLock::INTERRUPTED && !$force) {
+            console_warning("It's not known if job {$jobId} is running.  Make sure that it stopped, and then use --force.");
+            return Command::FAILURE;
+        }
+
+        QueueModel::releaseReservation($jobId);
+        console_info("Job {$jobId} is available again.");
+        return Command::SUCCESS;
+    }
+
+    /**
+     * Lists jobs that were started and have not finished.
+     *
+     * @return int A value that indicates success, invalid, or failure.
+     */
+    public static function reservedJobs(): int {
+        $jobs = QueueModel::reserved();
+        if($jobs === []) {
+            console_info('There are no reserved jobs.');
+            return Command::SUCCESS;
+        }
+
+        foreach($jobs as $job) {
+            $class = json_decode($job->payload, true)['job'] ?? 'unknown job';
+            $status = JobLock::status($job->reservedBy());
+            $message = "{$job->id}: {$class} on {$job->queue}, started {$job->reserved_at} UTC ... {$status}";
+            $status === JobLock::RUNNING ? console_info($message) : console_notice($message);
+        }
+        return Command::SUCCESS;
+    }
+
+    /**
      * Manages shutdown signals.
      *
      * @return void
@@ -157,6 +208,7 @@ class Queue extends Console {
                     // One bad job should not stop the worker.
                     QueueModel::exceptionMessaging($e, $job);
                 }
+                if(self::$currentJobId !== null) QueueModel::unlock(self::$currentJobId);
                 self::$currentJobId = null;
             }
 
