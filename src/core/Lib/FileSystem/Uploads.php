@@ -205,8 +205,8 @@ class Uploads {
         Model $model,
         string $mode = self::SINGLE
     ): ?self {
-        $file = $_FILES[$name];
-        if (empty($file['tmp_name'])) {
+        $file = $_FILES[$name] ?? null;
+        if ($file === null || self::isEmpty($file)) {
             return null;
         }
         
@@ -291,7 +291,8 @@ class Uploads {
             if ($file['error'] === UPLOAD_ERR_OK) continue;
 
             $message = match($file['error']) {
-                UPLOAD_ERR_INI_SIZE => "The file exceeds the maximum upload size allowed by the server.",
+                UPLOAD_ERR_INI_SIZE => "The file is too large.  The server allows files up to " . ini_get('upload_max_filesize') . ".",
+                UPLOAD_ERR_PARTIAL => "The file was not completely uploaded.  Please try again.",
                 default => "File upload failed with PHP error code " . json_encode($file['error']) . "."
             };
             $this->addErrorMessage($this->_fieldName, $message);
@@ -435,6 +436,19 @@ class Uploads {
         $parts = array_map('trim', array_slice(explode('.', strtolower(basename($fileName))), 1));
         return array_intersect($parts, self::SERVER_EXTENSIONS) !== []
             || in_array(end($parts), self::BLOCKED_EXTENSIONS, true);
+    }
+
+    /**
+     * Determines if a field was submitted without choosing a file.  A file that 
+     * is too large for the server does not have a temporary name, so the error 
+     * code is checked instead.
+     *
+     * @param array $file The information from $_FILES.
+     * @return bool True if there are no files, otherwise false.
+     */
+    private static function isEmpty(array $file): bool {
+        $errors = (array)($file['error'] ?? UPLOAD_ERR_NO_FILE);
+        return array_filter($errors, fn($error) => $error !== UPLOAD_ERR_NO_FILE) === [];
     }
 
     /**

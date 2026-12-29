@@ -77,9 +77,9 @@ foreach ($envLines as $line) {
 }
 
 // 8️⃣ Write the updated content back to .env
+// Other users on the server must not be able to read passwords and keys
+chmod($envFile, 0640);
 file_put_contents($envFile, implode("\n", $updatedEnv) . "\n");
-
-chmod($envFile, 0775);
 
 echo "🔑 Successfully updated .env with generated keys.\n";
 
@@ -142,5 +142,6 @@ echo "➡️ Run: git commit -m \"Initial commit\"\n";
 echo "➡️ Set GitHub origin: git remote add origin https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git\n";
 echo "➡️ Run: git push -u origin main\n";
 echo "➡️ Run: php console serve\n";
+echo "🔒 If you use Apache or Nginx, let it read .env: sudo chgrp www-data .env\n";
 echo "🌍 Open your project at: http://localhost:8000\n";
 exit(0);

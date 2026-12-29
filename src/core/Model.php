@@ -34,6 +34,13 @@ class Model implements \JsonSerializable {
     public int $id;
     
     /**
+     * Names of the properties that had a value when the record was loaded or last 
+     * saved.  Used to find out which fields were changed to null.
+     * @var array<int, string>
+     */
+    private array $_storedFields = [];
+
+    /**
      * The name of the model.
      * @var string
      */
@@ -65,6 +72,8 @@ class Model implements \JsonSerializable {
      */
     public function __construct() {
         $this->_modelName = Str::replace(' ', '', Str::ucwords(Str::replace('_',' ', static::$_table)));
+        // Properties are already set when a record is loaded from the database.
+        if(!$this->isNew()) $this->rememberStoredFields();
         $this->onConstruct();
     }
 
@@ -203,7 +212,10 @@ class Model implements \JsonSerializable {
     }
 
     /**
-     * Gets an associative array of field values for insert or updating.
+     * Gets an associative array of field values for insert or updating.  A null 
+     * is only included when the field had a value before.  Otherwise, columns 
+     * that were not loaded would be erased, and new records would not use the 
+     * default values from the database.
      *
      * @return array Associative array of fields from database and values 
      * from model object.
@@ -222,10 +234,16 @@ class Model implements \JsonSerializable {
             return [];
         }
 
-        (new ArraySet($columns))->each(function($column) use (&$columnKey, &$key, &$fields) {
+        // Does not include properties that were removed with unset.
+        $values = get_object_vars($this);
+
+        (new ArraySet($columns))->each(function($column) use (&$columnKey, &$key, &$fields, $values) {
             $key = $column->{$columnKey};
-            if (isset($this->{$key})) $fields[$key] = $this->{$key};
-            
+            if (isset($this->{$key})) {
+                $fields[$key] = $this->{$key};
+            } elseif (Arr::exists($values, $key) && in_array($key, $this->_storedFields, true)) {
+                $fields[$key] = null;
+            }
         });
 
         debug("Fields prepared for save on " . static::$_table . " (count=" . count($fields) . ")");
@@ -476,6 +494,16 @@ class Model implements \JsonSerializable {
     }
 
     /**
+     * Records which properties have a value in the database.
+     *
+     * @return void
+     */
+    private function rememberStoredFields(): void {
+        $values = array_filter(get_object_vars($this), fn($value) => $value !== null);
+        $this->_storedFields = array_keys($values);
+    }
+
+    /**
      * Wrapper for update and insert functions.  A failed form validation will
      * cause this function to return false.
      * 
@@ -510,6 +538,7 @@ class Model implements \JsonSerializable {
             }
 
             if($save){
+                $this->rememberStoredFields();
                 $this->afterSave();
             }
         }
