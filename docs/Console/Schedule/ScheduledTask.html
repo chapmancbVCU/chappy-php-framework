@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="index, follow, all" />
+    <title>Console\Schedule\ScheduledTask | Chappy.php API</title>
+
+            <link rel="stylesheet" type="text/css" href="../../css/bootstrap.min.css">
+        <link rel="stylesheet" type="text/css" href="../../css/bootstrap-theme.min.css">
+        <link rel="stylesheet" type="text/css" href="../../css/doctum.css">
+        <link rel="stylesheet" type="text/css" href="../../fonts/doctum-font.css">
+        <script src="../../js/jquery-3.5.1.slim.min.js"></script>
+        <script async defer src="../../doctum.js"></script>
+        <script async defer src="../../js/bootstrap.min.js"></script>
+        <script async defer src="../../js/autocomplete.min.js"></script>
+        <meta name="MobileOptimized" content="width">
+        <meta name="HandheldFriendly" content="true">
+        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+
+        <link rel="search"
+          type="application/opensearchdescription+xml"
+          href="/docs/opensearch.xml"
+          title="Chappy.php API (main)" />
+    </head>
+
+    <body id="class" data-name="class:Console_Schedule_ScheduledTask" data-root-path="../../" data-search-index-url="../../doctum-search.json">
+            <div id="content">
+        <div id="left-column">
+                <div id="control-panel">
+                <div class="search-bar hidden" id="search-progress-bar-container">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" id="search-progress-bar"
+                    aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+            </div>
+        </div>
+        <form id="search-form" action="../../search.html">
+            <span class="icon icon-search"></span>
+            <input name="search"
+                   id="doctum-search-auto-complete"
+                   class="typeahead form-control"
+                   type="search"
+                   placeholder="Search"
+                   spellcheck="false"
+                   autocorrect="off"
+                   autocomplete="off"
+                   autocapitalize="off">
+            <div class="auto-complete-results" id="auto-complete-results"></div>
+        </form>
+    </div>
+
+                <div id="api-tree"></div>
+
+        </div>
+        <div id="right-column">
+                <nav id="site-nav" class="navbar navbar-default" role="navigation">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-elements">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="../../index.html">Chappy.php API</a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar-elements">
+                <ul class="nav navbar-nav">
+                    <li><a href="../../classes.html">Classes</a></li>
+                    <li><a href="../../namespaces.html">Namespaces</a></li>
+                    <li><a href="../../interfaces.html">Interfaces</a></li>
+                    <li><a href="../../traits.html">Traits</a></li>
+                    <li><a href="../../doc-index.html">Index</a></li>
+                    <li><a href="../../search.html">Search</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+                        <div class="namespace-breadcrumbs">
+            <ol class="breadcrumb">
+                <li><span class="label label-default">class</span></li>
+                        <li><a href="../../Console.html">Console</a></li><li class="backslash">\</li><li><a href="../../Console/Schedule.html">Schedule</a></li><li class="backslash">\</li><li>ScheduledTask</li>
+            </ol>
+        </div>
+                <div id="page-content">
+    <div class="page-header">
+        <h1>ScheduledTask    
+            </h1>
+    </div>
+
+    
+    <p>final         class
+    <strong>ScheduledTask</strong>
+</p>
+
+        
+    
+        
+
+            <div class="description">
+            <p><p>A command, script, or job that runs on a schedule.  Times use the TIME_ZONE
+setting.</p></p>                    </div>
+            
+        
+            <h2>Constants</h2>    <table class="table table-condensed">
+                    <tr>
+                <td>
+                                                            private
+                                                                                TIMEOUT
+                                    </td>
+                <td class="last">
+                    <p><em><p>Default time limit in seconds.</p></em></p>
+                    <p></p>
+                </td>
+            </tr>
+            </table>
+
+    
+            <h2>Properties</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td class="type" id="property_cron">
+                                                            private                    <abbr title="Console\Schedule\Cron\CronExpression">CronExpression</abbr>|null
+                                                                                
+                                    </td>
+                <td>$cron</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_overlaps">
+                                                            private                    bool
+                                                                                
+                                    </td>
+                <td>$overlaps</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_timeout">
+                                                            private                    int|null
+                                                                                
+                                    </td>
+                <td>$timeout</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
+            </table>
+
+    
+            <h2>Methods</h2>
+
+            <div class="container-fluid underlined">
+                    <div class="row">
+                <div class="col-md-2 type">
+                    
+                </div>
+                <div class="col-md-8">
+                    <a href="#method___construct">__construct</a>(string $name, <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $command = null, <abbr title="Console\Schedule\Console\Schedule\ScheduledJob">ScheduledJob</abbr>|null $job = null)
+        
+                                            <p><p>Creates a ScheduledTask.  Use the functions of the Schedule class instead.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_cron">cron</a>(string $expression)
+        
+                                            <p><p>Sets when the task runs using the same format as cron.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_daily">daily</a>()
+        
+                                            <p><p>Runs the task every day at midnight.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_dailyAt">dailyAt</a>(string $time)
+        
+                                            <p><p>Runs the task every day.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_everyMinute">everyMinute</a>()
+        
+                                            <p><p>Runs the task every minute.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_everyMinutes">everyMinutes</a>(int $minutes)
+        
+                                            <p><p>Runs the task every few minutes, starting at the beginning of each hour.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_expression">expression</a>()
+        
+                                            <p><p>The schedule in cron format.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_forever">forever</a>()
+        
+                                            <p><p>Removes the time limit.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_hourly">hourly</a>(int $minute = 0)
+        
+                                            <p><p>Runs the task every hour.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_isDue">isDue</a>(<a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a> $time)
+        
+                                            <p><p>Determines if the task should run.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_key">key</a>()
+        
+                                            <p><p>Identifies the task in files.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_minuteAndHour">minuteAndHour</a>(string $time)
+        
+                                            <p><p>Converts time to cron format.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_monthly">monthly</a>(int $day = 1, string $time = &#039;00:00&#039;)
+        
+                                            <p><p>Runs the task on the same day each month.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a>|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_next">next</a>(<a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a> $time)
+        
+                                            <p><p>Finds when the task runs next.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_overlaps">overlaps</a>()
+        
+                                            <p><p>Determines if the task can start while an earlier one is running.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_timeout">timeout</a>(int $seconds)
+        
+                                            <p><p>Sets how long the task can run before it is stopped.  The default is one
+hour.  For jobs, this has no effect.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    int|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_timeLimit">timeLimit</a>()
+        
+                                            <p><p>The time limit.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_weekly">weekly</a>(int $day = 0, string $time = &#039;00:00&#039;)
+        
+                                            <p><p>Runs the task once a week.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_withoutOverlapping">withoutOverlapping</a>()
+        
+                                            <p><p>Skips the task when an earlier one is still running.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+            </div>
+
+
+        <h2>Details</h2>
+
+            <div id="method-details">
+                    <div class="method-item">
+                    <h3 id="method___construct">
+        <div class="location">at line 30</div>
+        <code>                    
+    <strong>__construct</strong>(string $name, <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $command = null, <abbr title="Console\Schedule\Console\Schedule\ScheduledJob">ScheduledJob</abbr>|null $job = null)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Creates a ScheduledTask.  Use the functions of the Schedule class instead.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$name</td>
+                <td><p>Describes the task.</p></td>
+            </tr>
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null</td>
+                <td>$command</td>
+                <td><p>Returns the command to run as an array, or null
+if it can't be run.  Not used for jobs.</p></td>
+            </tr>
+                    <tr>
+                <td><abbr title="Console\Schedule\Console\Schedule\ScheduledJob">ScheduledJob</abbr>|null</td>
+                <td>$job</td>
+                <td><p>The job, or null if this is a command.</p></td>
+            </tr>
+            </table>
+
+            
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_cron">
+        <div class="location">at line 44</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>cron</strong>(string $expression)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Sets when the task runs using the same format as cron.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$expression</td>
+                <td><p>The minute, hour, day of the month, month, and day
+of the week.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_daily">
+        <div class="location">at line 54</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>daily</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs the task every day at midnight.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_dailyAt">
+        <div class="location">at line 65</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>dailyAt</strong>(string $time)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs the task every day.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$time</td>
+                <td><p>The time in 24 hour format, such as 17:30.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_everyMinute">
+        <div class="location">at line 74</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>everyMinute</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs the task every minute.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_everyMinutes">
+        <div class="location">at line 86</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>everyMinutes</strong>(int $minutes)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs the task every few minutes, starting at the beginning of each hour.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$minutes</td>
+                <td><p>A number that divides evenly into an hour.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_expression">
+        <div class="location">at line 98</div>
+        <code>                    string|null
+    <strong>expression</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>The schedule in cron format.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string|null</td>
+            <td><p>The expression, or null if it is not set.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_forever">
+        <div class="location">at line 107</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>forever</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Removes the time limit.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_hourly">
+        <div class="location">at line 119</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>hourly</strong>(int $minute = 0)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs the task every hour.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$minute</td>
+                <td><p>The minute of the hour.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_isDue">
+        <div class="location">at line 129</div>
+        <code>                    bool
+    <strong>isDue</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a> $time)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Determines if the task should run.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a></td>
+                <td>$time</td>
+                <td><p>The current time.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td><p>True if it should run during this minute, otherwise false.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_key">
+        <div class="location">at line 138</div>
+        <code>                    string
+    <strong>key</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Identifies the task in files.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td><p>A name that can be used for a file.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_minuteAndHour">
+        <div class="location">at line 149</div>
+        <code>        static        private    string
+    <strong>minuteAndHour</strong>(string $time)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Converts time to cron format.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$time</td>
+                <td><p>The time in 24 hour format.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td><p>The minute and hour.</p></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_monthly">
+        <div class="location">at line 164</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>monthly</strong>(int $day = 1, string $time = &#039;00:00&#039;)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs the task on the same day each month.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$day</td>
+                <td><p>The day of the month.  Use 28 or less to run every month.</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$time</td>
+                <td><p>The time in 24 hour format.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_next">
+        <div class="location">at line 174</div>
+        <code>                    <a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a>|null
+    <strong>next</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a> $time)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Finds when the task runs next.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a></td>
+                <td>$time</td>
+                <td><p>The current time.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a target="_blank" rel="noopener" href="https://www.php.net/DateTimeInterface">DateTimeInterface</a>|null</td>
+            <td><p>The next time, or null if it is not set.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_overlaps">
+        <div class="location">at line 183</div>
+        <code>                    bool
+    <strong>overlaps</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Determines if the task can start while an earlier one is running.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td><p>True if it can, otherwise false.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_timeout">
+        <div class="location">at line 195</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>timeout</strong>(int $seconds)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Sets how long the task can run before it is stopped.  The default is one
+hour.  For jobs, this has no effect.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$seconds</td>
+                <td><p>The time limit in seconds.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_timeLimit">
+        <div class="location">at line 206</div>
+        <code>                    int|null
+    <strong>timeLimit</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>The time limit.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>int|null</td>
+            <td><p>The number of seconds, or null if there is no limit.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_weekly">
+        <div class="location">at line 218</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>weekly</strong>(int $day = 0, string $time = &#039;00:00&#039;)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Runs the task once a week.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$day</td>
+                <td><p>The day of the week, where Sunday is 0 and Saturday is 6.</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$time</td>
+                <td><p>The time in 24 hour format.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_withoutOverlapping">
+        <div class="location">at line 227</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>withoutOverlapping</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Skips the task when an earlier one is still running.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+            </div>
+
+    
+</div><div id="footer">
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.</div></div>
+    </div>
+    </body>
+
+</html>

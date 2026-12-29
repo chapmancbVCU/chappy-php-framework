@@ -129,6 +129,17 @@ fails the user is routed to a view stating access is restricted.</p></p>        
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <abbr title="Core\array|string">array|string</abbr>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_raw">raw</a>(<abbr title="Core\string|null">string|null</abbr> $input = null)
+        
+                                            <p><p>Returns input as it was typed.  Use this for text that will be saved or
+sent to a React view.  In a PHP view, always display it with e().</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     string
                 </div>
                 <div class="col-md-8">
@@ -259,8 +270,53 @@ fails the user is routed to a view stating access is restricted.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_raw">
+        <div class="location">at line 70</div>
+        <code>                    <abbr title="Core\array|string">array|string</abbr>
+    <strong>raw</strong>(<abbr title="Core\string|null">string|null</abbr> $input = null)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Returns input as it was typed.  Use this for text that will be saved or
+sent to a React view.  In a PHP view, always display it with e().</p></p>                <p><p>Do not use this for passwords.  The login feature uses the get function, so
+a password that contains characters such as &amp; or &lt; would no longer match.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><abbr title="Core\string|null">string|null</abbr></td>
+                <td>$input</td>
+                <td><p>Field name from POST/GET request, or null to get all.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><abbr title="Core\array|string">array|string</abbr></td>
+            <td><p>Input as an array or string.  A field that does not
+exist is an empty string.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_getRequestMethod">
-        <div class="location">at line 65</div>
+        <div class="location">at line 81</div>
         <code>                    string
     <strong>getRequestMethod</strong>()
         </code>
@@ -293,7 +349,7 @@ within the $_SERVER superglobal array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_isAjax">
-        <div class="location">at line 74</div>
+        <div class="location">at line 90</div>
         <code>                    bool
     <strong>isAjax</strong>()
         </code>
@@ -325,7 +381,7 @@ within the $_SERVER superglobal array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_isGet">
-        <div class="location">at line 83</div>
+        <div class="location">at line 99</div>
         <code>                    bool
     <strong>isGet</strong>()
         </code>
@@ -357,7 +413,7 @@ within the $_SERVER superglobal array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_isPost">
-        <div class="location">at line 92</div>
+        <div class="location">at line 108</div>
         <code>                    bool
     <strong>isPost</strong>()
         </code>
@@ -389,7 +445,7 @@ within the $_SERVER superglobal array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_isPut">
-        <div class="location">at line 101</div>
+        <div class="location">at line 117</div>
         <code>                    bool
     <strong>isPut</strong>()
         </code>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="index, follow, all" />
+    <title>Console\Schedule\Schedule | Chappy.php API</title>
+
+            <link rel="stylesheet" type="text/css" href="../../css/bootstrap.min.css">
+        <link rel="stylesheet" type="text/css" href="../../css/bootstrap-theme.min.css">
+        <link rel="stylesheet" type="text/css" href="../../css/doctum.css">
+        <link rel="stylesheet" type="text/css" href="../../fonts/doctum-font.css">
+        <script src="../../js/jquery-3.5.1.slim.min.js"></script>
+        <script async defer src="../../doctum.js"></script>
+        <script async defer src="../../js/bootstrap.min.js"></script>
+        <script async defer src="../../js/autocomplete.min.js"></script>
+        <meta name="MobileOptimized" content="width">
+        <meta name="HandheldFriendly" content="true">
+        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+
+        <link rel="search"
+          type="application/opensearchdescription+xml"
+          href="/docs/opensearch.xml"
+          title="Chappy.php API (main)" />
+    </head>
+
+    <body id="class" data-name="class:Console_Schedule_Schedule" data-root-path="../../" data-search-index-url="../../doctum-search.json">
+            <div id="content">
+        <div id="left-column">
+                <div id="control-panel">
+                <div class="search-bar hidden" id="search-progress-bar-container">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" id="search-progress-bar"
+                    aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+            </div>
+        </div>
+        <form id="search-form" action="../../search.html">
+            <span class="icon icon-search"></span>
+            <input name="search"
+                   id="doctum-search-auto-complete"
+                   class="typeahead form-control"
+                   type="search"
+                   placeholder="Search"
+                   spellcheck="false"
+                   autocorrect="off"
+                   autocomplete="off"
+                   autocapitalize="off">
+            <div class="auto-complete-results" id="auto-complete-results"></div>
+        </form>
+    </div>
+
+                <div id="api-tree"></div>
+
+        </div>
+        <div id="right-column">
+                <nav id="site-nav" class="navbar navbar-default" role="navigation">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-elements">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="../../index.html">Chappy.php API</a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar-elements">
+                <ul class="nav navbar-nav">
+                    <li><a href="../../classes.html">Classes</a></li>
+                    <li><a href="../../namespaces.html">Namespaces</a></li>
+                    <li><a href="../../interfaces.html">Interfaces</a></li>
+                    <li><a href="../../traits.html">Traits</a></li>
+                    <li><a href="../../doc-index.html">Index</a></li>
+                    <li><a href="../../search.html">Search</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+                        <div class="namespace-breadcrumbs">
+            <ol class="breadcrumb">
+                <li><span class="label label-default">class</span></li>
+                        <li><a href="../../Console.html">Console</a></li><li class="backslash">\</li><li><a href="../../Console/Schedule.html">Schedule</a></li><li class="backslash">\</li><li>Schedule</li>
+            </ol>
+        </div>
+                <div id="page-content">
+    <div class="page-header">
+        <h1>Schedule    
+            </h1>
+    </div>
+
+    
+    <p>final         class
+    <strong>Schedule</strong>
+</p>
+
+        
+    
+        
+
+            <div class="description">
+            <p><p>The tasks that a project runs on a schedule.  They are defined in
+app/Console/ScheduledTasks.php.</p></p>                    </div>
+            
+        
+    
+            <h2>Properties</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td class="type" id="property_tasks">
+                                                            private                    <abbr title="Console\Schedule\array&lt;int,\Console\Schedule\ScheduledTask&gt;">ScheduledTask&gt;</abbr>
+                                                                                
+                                    </td>
+                <td>$tasks</td>
+                <td class="last"><p>The tasks in the order they were defined.</p></td>
+                <td></td>
+            </tr>
+            </table>
+
+    
+            <h2>Methods</h2>
+
+            <div class="container-fluid underlined">
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_add">add</a>(<a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a> $task)
+        
+                                            <p><p>Adds a task.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_command">command</a>(string $command)
+        
+                                            <p><p>Schedules a console command.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_job">job</a>(string $jobClass, array $data = [], string $queue = &#039;default&#039;)
+        
+                                            <p><p>Schedules a job.  It is added to the queue, so a queue worker must be
+running.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_script">script</a>(string $scriptName, string|null $category = null, array $params = [])
+        
+                                            <p><p>Schedules a script from the app/Scripts directory.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_tasks">tasks</a>()
+        
+                                            <p><p>Gets the tasks.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+            </div>
+
+
+        <h2>Details</h2>
+
+            <div id="method-details">
+                    <div class="method-item">
+                    <h3 id="method_add">
+        <div class="location">at line 26</div>
+        <code>                private    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>add</strong>(<a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a> $task)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Adds a task.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+                <td>$task</td>
+                <td><p>The task.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td><p>The same task, so its options can be set.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_command">
+        <div class="location">at line 38</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>command</strong>(string $command)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Schedules a console command.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$command</td>
+                <td><p>The command as you would type it after
+<code>php console</code>.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td><p>The task.  Set how often it runs next.</p></td>
+        </tr>
+    </table>
+
+            
+                            <h4>Exceptions</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/InvalidArgumentException">InvalidArgumentException</a></td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_job">
+        <div class="location">at line 56</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>job</strong>(string $jobClass, array $data = [], string $queue = &#039;default&#039;)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Schedules a job.  It is added to the queue, so a queue worker must be
+running.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$jobClass</td>
+                <td><p>The class of the job.</p></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$data</td>
+                <td><p>Data for the job.</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$queue</td>
+                <td><p>The name of the queue.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td><p>The task.  Set how often it runs next.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_script">
+        <div class="location">at line 70</div>
+        <code>                    <a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>
+    <strong>script</strong>(string $scriptName, string|null $category = null, array $params = [])
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Schedules a script from the app/Scripts directory.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$scriptName</td>
+                <td><p>The name of the script.</p></td>
+            </tr>
+                    <tr>
+                <td>string|null</td>
+                <td>$category</td>
+                <td><p>The sub-directory of app/Scripts.</p></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$params</td>
+                <td><p>Parameters for the script.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a></td>
+            <td><p>The task.  Set how often it runs next.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_tasks">
+        <div class="location">at line 84</div>
+        <code>                    array
+    <strong>tasks</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Gets the tasks.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td><p>The tasks in the order they were defined.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+            </div>
+
+    
+</div><div id="footer">
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.</div></div>
+    </div>
+    </body>
+
+</html>

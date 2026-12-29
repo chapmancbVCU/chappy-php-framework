@@ -260,6 +260,11 @@ for your custom commands.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                    <a href="Console/Commands/MakeScheduleCommand.html"><abbr title="Console\Commands\MakeScheduleCommand">MakeScheduleCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Generates the class that defines scheduled tasks.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                     <a href="Console/Commands/MakeScriptCommand.html"><abbr title="Console\Commands\MakeScriptCommand">MakeScriptCommand</abbr></a>    </div>
                 <div class="col-md-6"><p>Generates a new script.</p></div>
             </div>
@@ -372,6 +377,16 @@ to generate.  More information can be found
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                    <a href="Console/Commands/QueueReleaseCommand.html"><abbr title="Console\Commands\QueueReleaseCommand">QueueReleaseCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Makes a reserved job available again.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Commands/QueueReservedCommand.html"><abbr title="Console\Commands\QueueReservedCommand">QueueReservedCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Lists jobs that were started and have not finished.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                     <a href="Console/Commands/QueueWorkerCommand.html"><abbr title="Console\Commands\QueueWorkerCommand">QueueWorkerCommand</abbr></a>    </div>
                 <div class="col-md-6"><p>Executes a queue worker.</p></div>
             </div>
@@ -438,6 +453,16 @@ existing profile images.  May need sudo privileges.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                    <a href="Console/Commands/ScheduleListCommand.html"><abbr title="Console\Commands\ScheduleListCommand">ScheduleListCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Lists scheduled tasks.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Commands/ScheduleRunCommand.html"><abbr title="Console\Commands\ScheduleRunCommand">ScheduleRunCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Runs the scheduled tasks that are due.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                     <a href="Console/Commands/SeedCommand.html"><abbr title="Console\Commands\SeedCommand">SeedCommand</abbr></a>    </div>
                 <div class="col-md-6"><p>Runs the command for seeding database with random data.</p></div>
             </div>
@@ -455,6 +480,11 @@ existing profile images.  May need sudo privileges.</p></div>
                 <div class="col-md-6">
                     <a href="Console/Commands/ServeUserGuideCommand.html"><abbr title="Console\Commands\ServeUserGuideCommand">ServeUserGuideCommand</abbr></a>    </div>
                 <div class="col-md-6"><p>Performs the command for serving the Jekyll user guide locally.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Commands/ShowLogsCommand.html"><abbr title="Console\Commands\ShowLogsCommand">ShowLogsCommand</abbr></a>    </div>
+                <div class="col-md-6"><p>Supports ability to show log file's contents.  A wrapper for the tail function.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
@@ -785,6 +815,28 @@ tests.</p></div>
                     <a href="Console/Helpers/View.html"><abbr title="Console\Helpers\View">View</abbr></a>    </div>
                 <div class="col-md-6"><p>Supports ability to create views, layouts, and menu_acl
 json files.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Schedule/Schedule.html"><abbr title="Console\Schedule\Schedule">Schedule</abbr></a>    </div>
+                <div class="col-md-6"><p>The tasks that a project runs on a schedule.  They are defined in
+app/Console/ScheduledTasks.php.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Schedule/ScheduleRunner.html"><abbr title="Console\Schedule\ScheduleRunner">ScheduleRunner</abbr></a>    </div>
+                <div class="col-md-6"><p>Supports commands related to the schedule.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Schedule/ScheduledJob.html"><abbr title="Console\Schedule\ScheduledJob">ScheduledJob</abbr></a>    </div>
+                <div class="col-md-6"><p>Adds a job to the queue for a scheduled task.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Console/Schedule/ScheduledTask.html"><abbr title="Console\Schedule\ScheduledTask">ScheduledTask</abbr></a>    </div>
+                <div class="col-md-6"><p>A command, script, or job that runs on a schedule.  Times use the TIME_ZONE
+setting.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
@@ -1428,6 +1480,11 @@ that support database queue operations.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                    <a href="Core/Lib/Queue/JobLock.html"><abbr title="Core\Lib\Queue\JobLock">JobLock</abbr></a>    </div>
+                <div class="col-md-6"><p>Shows if the worker that reserved a job is still running.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                     <a href="Core/Lib/Queue/Jobs/QueuedListenerJob.html"><abbr title="Core\Lib\Queue\Jobs\QueuedListenerJob">QueuedListenerJob</abbr></a>    </div>
                 <div class="col-md-6"><p>Job wrapper that executes an event listener asynchronously.</p></div>
             </div>
@@ -1468,6 +1525,13 @@ that support Redis queue operations.</p></div>
                 <div class="col-md-6">
                     <a href="Core/Lib/Testing/InteractsWithTime.html"><abbr title="Core\Lib\Testing\InteractsWithTime">InteractsWithTime</abbr></a>    </div>
                 <div class="col-md-6"><p>Time travel helpers for tests.</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Testing/JsonTesting.html"><abbr title="Core\Lib\Testing\JsonTesting">JsonTesting</abbr></a>    </div>
+                <div class="col-md-6"><p>Shares information between tests and every class that uses the JsonResponse
+trait.  Static properties of a trait can't be used for this, because each class
+that uses the trait has its own copy.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">
@@ -1514,6 +1578,11 @@ wrappers for those found in the Carbon class.</p></div>
                 <div class="col-md-6">
                     <a href="Core/Lib/Utilities/Env.html"><abbr title="Core\Lib\Utilities\Env">Env</abbr></a>    </div>
                 <div class="col-md-6"><p>Class Env</p></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
+                    <a href="Core/Lib/Utilities/Html.html"><abbr title="Core\Lib\Utilities\Html">Html</abbr></a>    </div>
+                <div class="col-md-6"><p>Supports displaying text that contains HTML, such as text from TinyMCE.</p></div>
             </div>
                     <div class="row">
                 <div class="col-md-6">

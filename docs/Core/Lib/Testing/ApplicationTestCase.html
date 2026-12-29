@@ -195,6 +195,41 @@ the corresponding controller and action, capturing the output.</p></p>          
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    mixed
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_raw">raw</a>(<abbr title="Core\Lib\Http\string|null">string|null</abbr> $input = null)
+        
+                                            <p><p>Returns values from a JSON request as they were sent.  Similar in behavior
+to the raw function from the Input class, except that numbers, booleans,
+and null keep their type.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../../Core/Lib/Http/JsonResponse.html#method_raw">
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_isJsonTesting">isJsonTesting</a>()
+        
+                                            <p><p>Determines if JSON responses should not send headers or exit.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../../Core/Lib/Http/JsonResponse.html#method_isJsonTesting">
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_jsonBody">jsonBody</a>()
+        
+                                            <p><p>Reads the JSON request.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../../Core/Lib/Http/JsonResponse.html#method_jsonBody">
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     void
                 </div>
                 <div class="col-md-8">
@@ -317,7 +352,7 @@ to DELETE and runs the matching controller action.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_enableJsonTestingMode">enableJsonTestingMode</a>()
         
-                                            <p><p>Set JsonResponse::$testing to true so we can test responses.</p></p>                </div>
+                                            <p><p>Set JsonTesting::$enabled to true so we can test responses.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -478,7 +513,7 @@ segments array.</p></p>                </div>
                     <div class="method-item">
                     <h3 id="method_apiCsrfCheck">
         <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_apiCsrfCheck">
-<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 47</div>
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 48</div>
         <code>                    bool
     <strong>apiCsrfCheck</strong>()
         </code>
@@ -557,9 +592,122 @@ parameters passed positionally.</p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_raw">
+        <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_raw">
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 101</div>
+        <code>                    mixed
+    <strong>raw</strong>(<abbr title="Core\Lib\Http\string|null">string|null</abbr> $input = null)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Returns values from a JSON request as they were sent.  Similar in behavior
+to the raw function from the Input class, except that numbers, booleans,
+and null keep their type.</p></p>                <p><p>Do not use this for passwords.  The login feature uses the get function, so
+a password that contains characters such as &amp; or &lt; would no longer match.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><abbr title="Core\Lib\Http\string|null">string|null</abbr></td>
+                <td>$input</td>
+                <td><p>Field name from the request, or null to get all.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>mixed</td>
+            <td><p>The value, or an array when getting all fields.  A field that
+does not exist is an empty string.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_isJsonTesting">
+        <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_isJsonTesting">
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 114</div>
+        <code>        static        private    bool
+    <strong>isJsonTesting</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Determines if JSON responses should not send headers or exit.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td><p>True if testing, otherwise false.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_jsonBody">
+        <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_jsonBody">
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 123</div>
+        <code>        static        private    string
+    <strong>jsonBody</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Reads the JSON request.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td><p>The JSON from a test or the actual request.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_jsonError">
         <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_jsonError">
-<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 97</div>
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 137</div>
         <code>                    void
     <strong>jsonError</strong>(string $message, int $status = 400, array $errors = [])
         </code>
@@ -612,7 +760,7 @@ parameters passed positionally.</p>
                     <div class="method-item">
                     <h3 id="method_jsonRedirect">
         <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_jsonRedirect">
-<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 110</div>
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 150</div>
         <code>                    void
     <strong>jsonRedirect</strong>(string $url)
         </code>
@@ -655,7 +803,7 @@ parameters passed positionally.</p>
                     <div class="method-item">
                     <h3 id="method_jsonResponse">
         <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_jsonResponse">
-<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 125</div>
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 165</div>
         <code>                    void
     <strong>jsonResponse</strong>(mixed $data, int $status = 200, array $extraHeaders = [])
         </code>
@@ -708,7 +856,7 @@ parameters passed positionally.</p>
                     <div class="method-item">
                     <h3 id="method_preflight">
         <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_preflight">
-<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 174</div>
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 215</div>
         <code>                    void
     <strong>preflight</strong>()
         </code>
@@ -741,7 +889,7 @@ parameters passed positionally.</p>
                     <div class="method-item">
                     <h3 id="method_setRawInputOverride">
         <div class="location">in <a href="../../../Core/Lib/Http/JsonResponse.html#method_setRawInputOverride">
-<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 190</div>
+<abbr title="Core\Lib\Http\JsonResponse">JsonResponse</abbr></a> at line 231</div>
         <code>        static            void
     <strong>setRawInputOverride</strong>(mixed $payload = null)
         </code>
@@ -1106,7 +1254,7 @@ to DELETE and runs the matching controller action.</p></p>
             
 
         <div class="method-description">
-                            <p><p>Set JsonResponse::$testing to true so we can test responses.</p></p>                        
+                            <p><p>Set JsonTesting::$enabled to true so we can test responses.</p></p>                        
         </div>
         <div class="tags">
             
@@ -1174,7 +1322,7 @@ to be authenticated.</p></p>
                             <p><p>Simulates a JSON request to a controller/action route (bypassing the Router) and
 returns a {TestResponse} containing the captured output and status.</p></p>                <p><p>This helper is designed for testing API-style controller actions that use the
 {\Core\Lib\Http\JsonResponse} trait. It injects a raw JSON payload into
-{<a href="../../../Core/Lib/Http/JsonResponse.html">\Core\Lib\Http\JsonResponse::get()}</a> via {<a href="../../../Core/Lib/Http/JsonResponse.html">\Core\Lib\Http\JsonResponse::$rawInputOverride},
+{<a href="../../../Core/Lib/Http/JsonResponse.html">\Core\Lib\Http\JsonResponse::get()}</a> via {<a href="../../../Core/Lib/Testing/JsonTesting.html">\Core\Lib\Testing\JsonTesting::$body},
 enables</a> test mode so JSON responses do not call exit, and sets the request method and
 JSON content type.</p>
 <p>URI mapping behavior:</p>
@@ -1226,7 +1374,7 @@ and executes the action via {\Core\Lib\Testing\controllerOutput()}.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_mockFile">
-        <div class="location">at line 304</div>
+        <div class="location">at line 305</div>
         <code>            protected        void
     <strong>mockFile</strong>(string $files)
         </code>
@@ -1268,7 +1416,7 @@ and executes the action via {\Core\Lib\Testing\controllerOutput()}.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_patch">
-        <div class="location">at line 322</div>
+        <div class="location">at line 323</div>
         <code>            protected        <a href="../../../Core/Lib/Testing/TestResponse.html"><abbr title="Core\Lib\Testing\TestResponse">TestResponse</abbr></a>
     <strong>patch</strong>(string $uri, array $data = [])
         </code>
@@ -1316,7 +1464,7 @@ to PATCH and runs the matching controller action.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_post">
-        <div class="location">at line 334</div>
+        <div class="location">at line 335</div>
         <code>            protected        <a href="../../../Core/Lib/Testing/TestResponse.html"><abbr title="Core\Lib\Testing\TestResponse">TestResponse</abbr></a>
     <strong>post</strong>(string $uri, array $data = [])
         </code>
@@ -1364,7 +1512,7 @@ controller and action. Returns a TestResponse with the output and status.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_put">
-        <div class="location">at line 346</div>
+        <div class="location">at line 347</div>
         <code>            protected        <a href="../../../Core/Lib/Testing/TestResponse.html"><abbr title="Core\Lib\Testing\TestResponse">TestResponse</abbr></a>
     <strong>put</strong>(string $uri, array $data = [])
         </code>
@@ -1412,7 +1560,7 @@ to PUT and runs the matching controller action.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_request">
-        <div class="location">at line 371</div>
+        <div class="location">at line 372</div>
         <code>            protected        <a href="../../../Core/Lib/Testing/TestResponse.html"><abbr title="Core\Lib\Testing\TestResponse">TestResponse</abbr></a>
     <strong>request</strong>(string $method, string $uri, array $data = [])
         </code>
@@ -1475,7 +1623,7 @@ and executes the action via {\Core\Lib\Testing\controllerOutput()}.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_resolveControllerAction">
-        <div class="location">at line 404</div>
+        <div class="location">at line 405</div>
         <code>        static        private    array
     <strong>resolveControllerAction</strong>(array $segments)
         </code>
@@ -1520,7 +1668,7 @@ action name.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_resolveParams">
-        <div class="location">at line 418</div>
+        <div class="location">at line 419</div>
         <code>        static        private    array
     <strong>resolveParams</strong>(array $segments)
         </code>
@@ -1563,7 +1711,7 @@ name, and params.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_routeJson">
-        <div class="location">at line 444</div>
+        <div class="location">at line 445</div>
         <code>            protected        <a href="../../../Core/Lib/Testing/TestResponse.html"><abbr title="Core\Lib\Testing\TestResponse">TestResponse</abbr></a>
     <strong>routeJson</strong>(string $method, string $pathInfo, array $payload = [])
         </code>
@@ -1577,12 +1725,12 @@ name, and params.</p></td>
 {TestResponse} containing the captured output and status.</p></p>                <p><p>This helper is intended for end-to-end API tests where you want to exercise the
 Router's URL parsing and controller dispatch (i.e., closer to a real HTTP request).</p>
 <p>It enables test-mode behavior in {\Core\Lib\Http\JsonResponse} (preventing exit),
-injects a raw JSON payload via {<a href="../../../Core/Lib/Http/JsonResponse.html">\Core\Lib\Http\JsonResponse::$rawInputOverride},
+injects a raw JSON payload via {<a href="../../../Core/Lib/Testing/JsonTesting.html">\Core\Lib\Testing\JsonTesting::$body},
 sets</a> {$_SERVER['PATH_INFO']} and {$_SERVER['REQUEST_URI']} to the provided path,
 and executes {<a href="../../../Core/Router.html">\Core\Router::route()}</a> while capturing output buffering.</p>
 <p>Status code behavior:</p>
 <ul>
-<li>If your JsonResponse implementation records the last status (e.g., in JsonResponse::$lastStatus),
+<li>If your JsonResponse implementation records the last status (e.g., in JsonTesting::$status),
 that value is used.</li>
 <li>Otherwise, defaults to 200.</li>
 </ul></p>        
@@ -1627,7 +1775,7 @@ that value is used.</li>
             </div>
                     <div class="method-item">
                     <h3 id="method_routeRequest">
-        <div class="location">at line 499</div>
+        <div class="location">at line 501</div>
         <code>            protected        <a href="../../../Core/Lib/Testing/TestResponse.html"><abbr title="Core\Lib\Testing\TestResponse">TestResponse</abbr></a>
     <strong>routeRequest</strong>(string $method, string $pathInfo, array $data = [])
         </code>
@@ -1702,7 +1850,7 @@ or ACL flows may redirect rather than throw, depending on your Router design.</p
             </div>
                     <div class="method-item">
                     <h3 id="method_simulateRequest">
-        <div class="location">at line 549</div>
+        <div class="location">at line 551</div>
         <code>        static        private    void
     <strong>simulateRequest</strong>(string $method, string $pathInfo)
         </code>
@@ -1749,7 +1897,7 @@ or ACL flows may redirect rather than throw, depending on your Router design.</p
             </div>
                     <div class="method-item">
                     <h3 id="method_setUp">
-        <div class="location">at line 560</div>
+        <div class="location">at line 562</div>
         <code>            protected        void
     <strong>setUp</strong>()
         </code>
@@ -1781,7 +1929,7 @@ or ACL flows may redirect rather than throw, depending on your Router design.</p
             </div>
                     <div class="method-item">
                     <h3 id="method_tearDown">
-        <div class="location">at line 597</div>
+        <div class="location">at line 599</div>
         <code>            protected        void
     <strong>tearDown</strong>()
         </code>
