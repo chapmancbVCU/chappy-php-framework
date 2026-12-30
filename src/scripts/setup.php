@@ -64,16 +64,19 @@ $sessionSecret = bin2hex(random_bytes(32));
 $envLines = file($envFile, FILE_IGNORE_NEW_LINES);
 $updatedEnv = [];
 
+$newKeys = [
+    'APP_KEY' => $appKey,
+    'CURRENT_USER_SESSION_NAME' => $cookieSecret,
+    'REMEMBER_ME_COOKIE_NAME' => $sessionSecret
+];
+
+// Composer runs this script on every install, so keep existing values.  Changing 
+// them signs out every user.
 foreach ($envLines as $line) {
-    if (preg_match('/^APP_KEY\s*=\s*/', $line)) {
-        $updatedEnv[] = "APP_KEY={$appKey}";
-    } elseif (preg_match('/^CURRENT_USER_SESSION_NAME\s*=\s*/', $line)) {
-        $updatedEnv[] = "CURRENT_USER_SESSION_NAME={$cookieSecret}";
-    } elseif (preg_match('/^REMEMBER_ME_COOKIE_NAME\s*=\s*/', $line)) {
-        $updatedEnv[] = "REMEMBER_ME_COOKIE_NAME={$sessionSecret}";
-    } else {
-        $updatedEnv[] = $line;
+    if (preg_match('/^(\w+)\s*=\s*(""|\'\')?\s*$/', $line, $match) && isset($newKeys[$match[1]])) {
+        $line = "{$match[1]}={$newKeys[$match[1]]}";
     }
+    $updatedEnv[] = $line;
 }
 
 // 8️⃣ Write the updated content back to .env
@@ -81,7 +84,7 @@ foreach ($envLines as $line) {
 chmod($envFile, 0640);
 file_put_contents($envFile, implode("\n", $updatedEnv) . "\n");
 
-echo "🔑 Successfully updated .env with generated keys.\n";
+echo "🔑 Keys in .env are ready.\n";
 
 // 1️⃣1️⃣ Create necessary directories
 $directories = [

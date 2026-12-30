@@ -453,7 +453,10 @@ class DB {
             if ($this->_query->execute()) {
                 $executionTime = microtime(true) - $startTime;
                 $this->_result = $class ? $this->_query->fetchAll(PDO::FETCH_CLASS, $class) : $this->_query->fetchAll($this->_fetchStyle);
-                $this->_count = $this->_query->rowCount();
+                // SQLite does not provide the number of rows returned by a query.
+                $this->_count = $this->_query->columnCount() > 0 
+                    ? count($this->_result) 
+                    : $this->_query->rowCount();
                 $this->_lastInsertID = $this->_pdo->lastInsertId();
 
                 // If multiple rows updated, log a summary

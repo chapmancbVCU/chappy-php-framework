@@ -115,8 +115,7 @@ class ACLService {
         $acl = ACL::findById($id);
         if(!$acl) return false;
 
-        $users = $acl->isAssignedToUsers();
-        if(is_countable($users) > 0) {
+        if($acl->isAssignedToUsers()) {
             flashMessage(Session::INFO, e("Cannot delete ". $acl->acl. ", assigned to one or more users.", false));
             return false;
         }

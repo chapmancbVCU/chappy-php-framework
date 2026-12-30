@@ -123,6 +123,7 @@ class Migrate extends Console {
         // If the migrations table exists, load previous migrations
         $batch = 1;
         if ($migrationTable > 0) {
+            self::removeDuplicateMigrations();
             $batch = Migration::getNextBatch();
             $query = $db->query("SELECT migration FROM migrations")->results();
             foreach ($query as $q) {
@@ -243,6 +244,26 @@ class Migrate extends Console {
         } else {
             console_debug("No duplicate {$acl} ACL entries found");
         }
+    }
+
+    /**
+     * Removes records of migrations that ran more than one time.  Version 4.9.0 
+     * and earlier did this with SQLite.  The first record is kept.
+     *
+     * @return void
+     */
+    private static function removeDuplicateMigrations(): void {
+        $db = DB::getInstance();
+        $found = [];
+        $removed = 0;
+        foreach($db->query("SELECT id, migration FROM migrations ORDER BY id")->results() as $record) {
+            if(isset($found[$record->migration])) {
+                $db->delete('migrations', (int)$record->id);
+                $removed++;
+            }
+            $found[$record->migration] = true;
+        }
+        if($removed > 0) console_info("Removed {$removed} duplicate records from the migrations table.");
     }
 
     /**
