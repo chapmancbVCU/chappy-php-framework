@@ -4,6 +4,8 @@ namespace Core\Models;
 
 use Core\Model;
 use Core\Lib\Utilities\Arr;
+use Core\Lib\Utilities\Str;
+use Core\Services\ACLService;
 use Core\Services\AuthService;
 use Core\Lib\Contracts\Principal;
 use Core\Traits\{
@@ -275,6 +277,13 @@ class User extends Model implements Principal {
 
         if($this->isNew()) {
             $this->runValidation('username', ['min:6', 'max:150', 'unique:'.static::class], 'Username');
+
+            // An entry in acl.json with the name of a user gives that user access, 
+            // so a new user could choose the name of an ACL to receive its access.
+            if(in_array(Str::lower($this->username ?? ''), ACLService::aclNames(), true)) {
+                $this->addErrorMessage('Username is not available.');
+                $this->runValidation(false);
+            }
         }
 
         if($this->isNew() || $this->changePassword) {
