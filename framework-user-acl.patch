@@ -1,0 +1,249 @@
+diff --git a/src/Console/Commands/UserAclCommand.php b/src/Console/Commands/UserAclCommand.php
+new file mode 100644
+index 00000000..dbb59836
+--- /dev/null
++++ b/src/Console/Commands/UserAclCommand.php
+@@ -0,0 +1,44 @@
++<?php
++declare(strict_types=1);
++namespace Console\Commands;
++
++use Console\ConsoleCommand;
++use Console\Helpers\UserAcl;
++use Symfony\Component\Console\Input\InputArgument;
++use Symfony\Component\Console\Input\InputOption;
++
++/**
++ * Displays, adds, and removes the ACLs of a user.
++ * More information can be found <a href="https://chapmancbvcu.github.io/chappy-php-starter/access_control_levels#user-acl">here</a>.
++ */
++class UserAclCommand extends ConsoleCommand
++{
++    /**
++     * Configures the command.
++     *
++     * @return void
++     */
++    protected function configure(): void
++    {
++        $this->setName('user:acl')
++            ->setDescription('Displays, adds, and removes the ACLs of a user')
++            ->setHelp('php console user:acl <username> --add=<acl> --remove=<acl>')
++            ->addArgument('username', InputArgument::REQUIRED, 'The username')
++            ->addOption('add', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'ACL to add')
++            ->addOption('remove', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'ACL to remove');
++    }
++
++    /**
++     * Executes the command
++     *
++     * @return int A value that indicates success, invalid, or failure.
++     */
++    protected function handle(): int
++    {
++        return UserAcl::update(
++            $this->getArgument('username'), 
++            $this->getOption('add'), 
++            $this->getOption('remove')
++        );
++    }
++}
+diff --git a/src/Console/Helpers/UserAcl.php b/src/Console/Helpers/UserAcl.php
+new file mode 100644
+index 00000000..b8ca7e2e
+--- /dev/null
++++ b/src/Console/Helpers/UserAcl.php
+@@ -0,0 +1,96 @@
++<?php
++declare(strict_types=1);
++namespace Console\Helpers;
++
++use Core\DB;
++use Core\FormHelper;
++use Core\Lib\Auth\Auth;
++use Core\Lib\Utilities\DateTime;
++use Core\Models\ACL;
++use Core\Services\ACLService;
++use Symfony\Component\Console\Command\Command;
++
++/**
++ * Supports the command that manages the ACLs of a user.
++ */
++final class UserAcl {
++    /** Every user has these based on whether they are logged in. */
++    private const array AUTOMATIC = ['Guest', 'LoggedIn'];
++
++    /**
++     * Finds the reason that an ACL can't be assigned.
++     *
++     * @param string $acl The name of the ACL.
++     * @return string|null The reason, or null if it can be assigned.
++     */
++    private static function problem(string $acl): ?string {
++        if(in_array($acl, self::AUTOMATIC, true)) return "{$acl} can't be assigned to a user.";
++
++        $names = ACLService::aclNames();
++        if(in_array($acl, $names, true)) return null;
++
++        // The name must be the same as acl.json, including uppercase letters.
++        foreach($names as $name) {
++            if(strcasecmp($name, $acl) === 0) return "There is no ACL named {$acl}.  Did you mean {$name}?";
++        }
++
++        // A project can check for ACLs that are not in acl.json.
++        $record = ACL::findFirst(['columns' => 'id, acl', 'conditions' => 'acl = ?', 'bind' => [$acl]]);
++        return $record && $record->acl === $acl ? null : "Add {$acl} to app/acl.json first.";
++    }
++
++    /**
++     * Adds and removes ACLs, or displays them when there are no changes.
++     *
++     * @param string $username The username.
++     * @param array<int, string> $add The ACLs to add.
++     * @param array<int, string> $remove The ACLs to remove.
++     * @return int A value that indicates success, invalid, or failure.
++     */
++    public static function update(string $username, array $add = [], array $remove = []): int {
++        $model = Auth::userModel();
++        // Usernames from forms are encoded.
++        $user = $model::findFirst([
++            'conditions' => 'username = ? OR username = ?', 
++            'bind' => [$username, FormHelper::sanitize($username)]
++        ]);
++        if(!$user) {
++            console_error("There is no user named {$username}.");
++            return Command::FAILURE;
++        }
++
++        // Users without any ACLs have one that is empty.
++        $current = array_values(array_filter($user->getAcls(), fn($acl) => $acl !== ''));
++
++        foreach($add as $acl) {
++            $problem = self::problem($acl);
++            if($problem !== null) {
++                console_error($problem);
++                return Command::INVALID;
++            }
++        }
++        foreach($remove as $acl) {
++            if(!in_array($acl, $current, true)) {
++                console_error("{$username} does not have {$acl}.");
++                return Command::INVALID;
++            }
++        }
++
++        $acls = array_values(array_unique([...array_diff($current, $remove), ...$add]));
++        if($acls !== $current) {
++            foreach($add as $acl) ACLService::createIfMissing($acl);
++
++            // Does not use save, since other fields may not pass validation.
++            $model::updateWhere(
++                ['acl' => json_encode($acls === [] ? [''] : $acls), 'updated_at' => DateTime::timeStamps()],
++                ['conditions' => 'id = ?', 'bind' => [$user->id]]
++            );
++        }
++        console_info("{$username}: " . ($acls === [] ? 'no ACLs' : implode(', ', $acls)));
++
++        if(in_array('Admin', $remove, true) && !DB::getInstance()->valueExistsInColumn('users', 'acl', 'Admin')) {
++            console_warning('There are no users with the Admin ACL.');
++        }
++        return Command::SUCCESS;
++    }
++}
+diff --git a/src/core/Services/ACLService.php b/src/core/Services/ACLService.php
+index bbc77b99..7d9afe3f 100644
+--- a/src/core/Services/ACLService.php
++++ b/src/core/Services/ACLService.php
+@@ -7,6 +7,7 @@ use Core\Models\ACL;
+ use Core\Models\User;
+ use Core\Lib\Auth\Auth;
+ use Core\Lib\Utilities\Arr;
++use Core\Lib\Utilities\Config;
+ use Core\Session;
+ 
+ /**
+@@ -38,6 +39,17 @@ class ACLService {
+         return Arr::map($acls, 'strval');
+     }
+ 
++    /**
++     * Gets the names in the acl.json file.
++     *
++     * @return array<int, string> The names, including Guest and LoggedIn.
++     */
++    public static function aclNames(): array {
++        $file = @file_get_contents(CHAPPY_BASE_PATH . DS . 'app' . DS . 'acl.json');
++        $acls = json_decode((string)$file, true);
++        return is_array($acls) ? array_map('strval', array_keys($acls)) : [];
++    }
++
+     /**
+      * Add ACL to user's acl field as an element of an array.
+      *
+@@ -77,6 +89,22 @@ class ACLService {
+         }
+     }
+ 
++    /**
++     * Adds a record to the acl table if there isn't one, so that the ACL can be 
++     * selected in the administration dashboard.
++     *
++     * @param string $acl The name of the ACL.
++     * @return bool True if the record exists, otherwise false.
++     */
++    public static function createIfMissing(string $acl): bool {
++        // Only loads the name, since records added by hand may not have dates.
++        $params = ['columns' => 'id, acl', 'conditions' => 'acl = ?', 'bind' => [$acl]];
++        if(ACL::findFirst($params)) return true;
++        $record = new ACL();
++        $record->acl = $acl;
++        return $record->save();
++    }
++
+     /**
+      * Deletes ACL if allowed.
+      *
+@@ -139,15 +167,18 @@ class ACLService {
+     }
+ 
+     /**
+-     * Sets ACL at registration.  If users table is empty the default 
+-     * value is Admin.  Otherwise, we set the value to "".
++     * Sets ACL at registration.  The first user is assigned the ACLs from 
++     * first_user_acls in config/auth.php.  Any that are missing from the acl 
++     * table are added.  Otherwise, we set the value to "".
+      *
+      * @return string The value of the ACL we are setting upon 
+      * registration of a user.
+      */
+     public static function setAclAtRegistration(): string {
+         if(Auth::userModel()::findTotal() == 0) {
+-            return '["Admin", "DBInspector"]';
++            $acls = (array)Config::get('auth.first_user_acls', ['Admin', 'DBInspector']);
++            foreach($acls as $acl) self::createIfMissing($acl);
++            return json_encode(array_values($acls));
+         }
+         return '[""]';
+     }
+diff --git a/src/core/Services/UserService.php b/src/core/Services/UserService.php
+index ccc6ea69..9853cfc6 100644
+--- a/src/core/Services/UserService.php
++++ b/src/core/Services/UserService.php
+@@ -17,7 +17,7 @@ use Core\Session;
+  */
+ final class UserService {
+     /**
+-     * Deletes user if not admin and unlinks profile images if $unlink
++     * Deletes user if they do not have the Admin ACL and unlinks profile images if $unlink
+      * is set to true.  Appropriate messaging is displayed based on success or 
+      * failure.
+      *
+@@ -27,7 +27,7 @@ final class UserService {
+      */
+     public static function deleteIfAllowed(int $id, bool $unlink = false): void {
+         $user = Auth::userModel()::findById((int)$id);
+-        if($user && $user->acl != '["Admin"]') {
++        if($user && !$user->hasAcl('Admin')) {
+             ProfileImages::deleteImages($id, $unlink);
+             $user->delete();
+             flashMessage(Session::SUCCESS, 'User has been deleted.');

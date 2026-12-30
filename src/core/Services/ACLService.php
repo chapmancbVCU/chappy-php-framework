@@ -7,6 +7,7 @@ use Core\Models\ACL;
 use Core\Models\User;
 use Core\Lib\Auth\Auth;
 use Core\Lib\Utilities\Arr;
+use Core\Lib\Utilities\Config;
 use Core\Session;
 
 /**
@@ -36,6 +37,17 @@ class ACLService {
             $acls = [];
         }
         return Arr::map($acls, 'strval');
+    }
+
+    /**
+     * Gets the names in the acl.json file.
+     *
+     * @return array<int, string> The names, including Guest and LoggedIn.
+     */
+    public static function aclNames(): array {
+        $file = @file_get_contents(CHAPPY_BASE_PATH . DS . 'app' . DS . 'acl.json');
+        $acls = json_decode((string)$file, true);
+        return is_array($acls) ? array_map('strval', array_keys($acls)) : [];
     }
 
     /**
@@ -75,6 +87,22 @@ class ACLService {
             flashMessage(Session::DANGER, e("Access denied. '{$acl->acl}' is assigned to one or more users and cannot be edited.", false));
             redirect('admindashboard.manageAcls');
         }
+    }
+
+    /**
+     * Adds a record to the acl table if there isn't one, so that the ACL can be 
+     * selected in the administration dashboard.
+     *
+     * @param string $acl The name of the ACL.
+     * @return bool True if the record exists, otherwise false.
+     */
+    public static function createIfMissing(string $acl): bool {
+        // Only loads the name, since records added by hand may not have dates.
+        $params = ['columns' => 'id, acl', 'conditions' => 'acl = ?', 'bind' => [$acl]];
+        if(ACL::findFirst($params)) return true;
+        $record = new ACL();
+        $record->acl = $acl;
+        return $record->save();
     }
 
     /**
@@ -139,15 +167,18 @@ class ACLService {
     }
 
     /**
-     * Sets ACL at registration.  If users table is empty the default 
-     * value is Admin.  Otherwise, we set the value to "".
+     * Sets ACL at registration.  The first user is assigned the ACLs from 
+     * first_user_acls in config/auth.php.  Any that are missing from the acl 
+     * table are added.  Otherwise, we set the value to "".
      *
      * @return string The value of the ACL we are setting upon 
      * registration of a user.
      */
     public static function setAclAtRegistration(): string {
         if(Auth::userModel()::findTotal() == 0) {
-            return '["Admin", "DBInspector"]';
+            $acls = (array)Config::get('auth.first_user_acls', ['Admin', 'DBInspector']);
+            foreach($acls as $acl) self::createIfMissing($acl);
+            return json_encode(array_values($acls));
         }
         return '[""]';
     }

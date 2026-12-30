@@ -17,7 +17,7 @@ use Core\Session;
  */
 final class UserService {
     /**
-     * Deletes user if not admin and unlinks profile images if $unlink
+     * Deletes user if they do not have the Admin ACL and unlinks profile images if $unlink
      * is set to true.  Appropriate messaging is displayed based on success or 
      * failure.
      *
@@ -27,7 +27,7 @@ final class UserService {
      */
     public static function deleteIfAllowed(int $id, bool $unlink = false): void {
         $user = Auth::userModel()::findById((int)$id);
-        if($user && $user->acl != '["Admin"]') {
+        if($user && !$user->hasAcl('Admin')) {
             ProfileImages::deleteImages($id, $unlink);
             $user->delete();
             flashMessage(Session::SUCCESS, 'User has been deleted.');
