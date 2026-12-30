@@ -306,7 +306,9 @@ contains the specified keys and values.</p></dd><dt><a href="Core/Lib/Testing/Te
                     <dd><p>Returns an array containing access control list information.  When the
 $acl instance variable is empty an empty array is returned.</p></dd><dt><a href="Core/Services/ACLService.html#method_aclToArray">
 <abbr title="Core\Services\ACLService">ACLService</abbr>::aclToArray</a>() &mdash; <em>Method in class <a href="Core/Services/ACLService.html"><abbr title="Core\Services\ACLService">ACLService</abbr></a></em></dt>
-                    <dd><p>Ensures that we are always dealing with an array of ACLs.</p></dd><dt><a href="Core/Services/ACLService.html#method_addAcl">
+                    <dd><p>Ensures that we are always dealing with an array of ACLs.</p></dd><dt><a href="Core/Services/ACLService.html#method_aclNames">
+<abbr title="Core\Services\ACLService">ACLService</abbr>::aclNames</a>() &mdash; <em>Method in class <a href="Core/Services/ACLService.html"><abbr title="Core\Services\ACLService">ACLService</abbr></a></em></dt>
+                    <dd><p>Gets the names in the acl.json file.</p></dd><dt><a href="Core/Services/ACLService.html#method_addAcl">
 <abbr title="Core\Services\ACLService">ACLService</abbr>::addAcl</a>() &mdash; <em>Method in class <a href="Core/Services/ACLService.html"><abbr title="Core\Services\ACLService">ACLService</abbr></a></em></dt>
                     <dd><p>Add ACL to user's acl field as an element of an array.</p></dd><dt><a href="Core/Services/AttachmentService.html"><abbr title="Core\Services\AttachmentService">AttachmentService</abbr></a> &mdash; <em>Class in namespace <a href="Core/Services.html">Core\Services</a></em></dt>
                     <dd><p>Service for managing attachment uploads and deletion.</p></dd><dt><a href="Core/Services/AttachmentService.html#method_attachmentUpload">
@@ -427,7 +429,7 @@ block.</p></dd><dt><a href="Core/Helper.html#method_buildMenuListItems">
 <abbr title="Core\Models\Queue">Queue</abbr>::beforeSave</a>() &mdash; <em>Method in class <a href="Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a></em></dt>
                     <dd><p>Implements beforeSave.</p></dd><dt><a href="Core/Models/User.html#method_beforeSave">
 <abbr title="Core\Models\User">User</abbr>::beforeSave</a>() &mdash; <em>Method in class <a href="Core/Models/User.html"><abbr title="Core\Models\User">User</abbr></a></em></dt>
-                    <dd><p>Called after save.</p></dd><dt><a href="Core/Models/UserSessions.html#method_beforeSave">
+                    <dd><p>Implements beforeSave function described in Model parent class.</p></dd><dt><a href="Core/Models/UserSessions.html#method_beforeSave">
 <abbr title="Core\Models\UserSessions">UserSessions</abbr>::beforeSave</a>() &mdash; <em>Method in class <a href="Core/Models/UserSessions.html"><abbr title="Core\Models\UserSessions">UserSessions</abbr></a></em></dt>
                     <dd><p>Called after save.</p></dd><dt><a href="Core/Services/AuthService.html#method_beginPasswordReset">
 <abbr title="Core\Services\AuthService">AuthService</abbr>::beginPasswordReset</a>() &mdash; <em>Method in class <a href="Core/Services/AuthService.html"><abbr title="Core\Services\AuthService">AuthService</abbr></a></em></dt>
@@ -599,6 +601,8 @@ before redirecting to the reset page.</p></dd><dt><a href="Core/Traits/HasValida
 <abbr title="Console\Commands\ShowLogsCommand">ShowLogsCommand</abbr>::configure</a>() &mdash; <em>Method in class <a href="Console/Commands/ShowLogsCommand.html"><abbr title="Console\Commands\ShowLogsCommand">ShowLogsCommand</abbr></a></em></dt>
                     <dd><p>Configures the command.</p></dd><dt><a href="Console/Commands/TinkerCommand.html#method_configure">
 <abbr title="Console\Commands\TinkerCommand">TinkerCommand</abbr>::configure</a>() &mdash; <em>Method in class <a href="Console/Commands/TinkerCommand.html"><abbr title="Console\Commands\TinkerCommand">TinkerCommand</abbr></a></em></dt>
+                    <dd><p>Configures the command.</p></dd><dt><a href="Console/Commands/UserAclCommand.html#method_configure">
+<abbr title="Console\Commands\UserAclCommand">UserAclCommand</abbr>::configure</a>() &mdash; <em>Method in class <a href="Console/Commands/UserAclCommand.html"><abbr title="Console\Commands\UserAclCommand">UserAclCommand</abbr></a></em></dt>
                     <dd><p>Configures the command.</p></dd><dt><a href="Console/Console.html"><abbr title="Console\Console">Console</abbr></a> &mdash; <em>Class in namespace <a href="Console.html">Console</a></em></dt>
                     <dd><p>Class that can be extended by helpers when validators needs to be used.</p></dd><dt><a href="Console/Console.html#method_choice">
 <abbr title="Console\Console">Console</abbr>::choice</a>() &mdash; <em>Method in class <a href="Console/Console.html"><abbr title="Console\Console">Console</abbr></a></em></dt>
@@ -894,7 +898,10 @@ value is false.</p></dd><dt>$<a href="Core/Models/User.html#property_confirm">
 confirm field.</p></dd><dt><a href="Core/Services/ACLService.html#method_checkACL">
 <abbr title="Core\Services\ACLService">ACLService</abbr>::checkACL</a>() &mdash; <em>Method in class <a href="Core/Services/ACLService.html"><abbr title="Core\Services\ACLService">ACLService</abbr></a></em></dt>
                     <dd><p>Checks if ACL is found and sets flash message if not the case.  Also,
-checks if it is assigned to a user and sets flash message.</p></dd><dt><a href="Core/Services/AuthService.html#method_confirm">
+checks if it is assigned to a user and sets flash message.</p></dd><dt><a href="Core/Services/ACLService.html#method_createIfMissing">
+<abbr title="Core\Services\ACLService">ACLService</abbr>::createIfMissing</a>() &mdash; <em>Method in class <a href="Core/Services/ACLService.html"><abbr title="Core\Services\ACLService">ACLService</abbr></a></em></dt>
+                    <dd><p>Adds a record to the acl table if there isn't one, so that the ACL can be
+selected in the administration dashboard.</p></dd><dt><a href="Core/Services/AuthService.html#method_confirm">
 <abbr title="Core\Services\AuthService">AuthService</abbr>::confirm</a>() &mdash; <em>Method in class <a href="Core/Services/AuthService.html"><abbr title="Core\Services\AuthService">AuthService</abbr></a></em></dt>
                     <dd><p>Gets value of password confirm field.  Assumes field value is &quot;confirm&quot;.</p></dd><dt><a href="Core/Services/AuthService.html#method_currentUser">
 <abbr title="Core\Services\AuthService">AuthService</abbr>::currentUser</a>() &mdash; <em>Method in class <a href="Core/Services/AuthService.html"><abbr title="Core\Services\AuthService">AuthService</abbr></a></em></dt>
@@ -1162,7 +1169,7 @@ to permanently image file.</p></dd><dt>$<a href="Core/Models/User.html#property_
                     <dd><p>Supports admin dashboard operations.</p></dd><dt><a href="Core/Services/DatabaseInspectorService.html"><abbr title="Core\Services\DatabaseInspectorService">DatabaseInspectorService</abbr></a> &mdash; <em>Class in namespace <a href="Core/Services.html">Core\Services</a></em></dt>
                     <dd><p>Read-only database inspection for the admin dashboard.</p></dd><dt><a href="Core/Services/UserService.html#method_deleteIfAllowed">
 <abbr title="Core\Services\UserService">UserService</abbr>::deleteIfAllowed</a>() &mdash; <em>Method in class <a href="Core/Services/UserService.html"><abbr title="Core\Services\UserService">UserService</abbr></a></em></dt>
-                    <dd><p>Deletes user if not admin and unlinks profile images if $unlink
+                    <dd><p>Deletes user if they do not have the Admin ACL and unlinks profile images if $unlink
 is set to true.  Appropriate messaging is displayed based on success or
 failure.</p></dd><dt><a href="Core/Services/UserService.html#method_deleteProfileImage">
 <abbr title="Core\Services\UserService">UserService</abbr>::deleteProfileImage</a>() &mdash; <em>Method in class <a href="Core/Services/UserService.html"><abbr title="Core\Services\UserService">UserService</abbr></a></em></dt>
@@ -1759,8 +1766,8 @@ checked.</p></dd><dt><a href="Core/Models/ProfileImages.html#method_getAllowedFi
 <abbr title="Core\Models\User">User</abbr>::getAcls</a>() &mdash; <em>Method in class <a href="Core/Models/User.html"><abbr title="Core\Models\User">User</abbr></a></em></dt>
                     <dd><p>Returns the user's assigned ACLs as an array.</p></dd><dt><a href="Core/Models/User.html#method_getRememberTokenName">
 <abbr title="Core\Models\User">User</abbr>::getRememberTokenName</a>() &mdash; <em>Method in class <a href="Core/Models/User.html"><abbr title="Core\Models\User">User</abbr></a></em></dt>
-                    <dd><p>Gets the name of the column that stores the remember-me token, or
-null if the model does not support remember-me.</p></dd><dt><a href="Core/Models/UserSessions.html#method_getFromCookie">
+                    <dd><p>Remember-me tokens are stored per device in the user_sessions table,
+not on the users row.</p></dd><dt><a href="Core/Models/UserSessions.html#method_getFromCookie">
 <abbr title="Core\Models\UserSessions">UserSessions</abbr>::getFromCookie</a>() &mdash; <em>Method in class <a href="Core/Models/UserSessions.html"><abbr title="Core\Models\UserSessions">UserSessions</abbr></a></em></dt>
                     <dd><p>Retrieves User Session information from cookie.</p></dd><dt><a href="Core/Router.html#method_get_link">
 <abbr title="Core\Router">Router</abbr>::get_link</a>() &mdash; <em>Method in class <a href="Core/Router.html"><abbr title="Core\Router">Router</abbr></a></em></dt>
@@ -1951,6 +1958,8 @@ this model.</p></dd>        </dl><h2 id="letterH">H</h2>
 <abbr title="Console\Commands\ShowLogsCommand">ShowLogsCommand</abbr>::handle</a>() &mdash; <em>Method in class <a href="Console/Commands/ShowLogsCommand.html"><abbr title="Console\Commands\ShowLogsCommand">ShowLogsCommand</abbr></a></em></dt>
                     <dd><p>Executes the command</p></dd><dt><a href="Console/Commands/TinkerCommand.html#method_handle">
 <abbr title="Console\Commands\TinkerCommand">TinkerCommand</abbr>::handle</a>() &mdash; <em>Method in class <a href="Console/Commands/TinkerCommand.html"><abbr title="Console\Commands\TinkerCommand">TinkerCommand</abbr></a></em></dt>
+                    <dd><p>Executes the command</p></dd><dt><a href="Console/Commands/UserAclCommand.html#method_handle">
+<abbr title="Console\Commands\UserAclCommand">UserAclCommand</abbr>::handle</a>() &mdash; <em>Method in class <a href="Console/Commands/UserAclCommand.html"><abbr title="Console\Commands\UserAclCommand">UserAclCommand</abbr></a></em></dt>
                     <dd><p>Executes the command</p></dd><dt><a href="Console/ConsoleCommand.html#method_handle">
 <abbr title="Console\ConsoleCommand">ConsoleCommand</abbr>::handle</a>() &mdash; <em>Method in class <a href="Console/ConsoleCommand.html"><abbr title="Console\ConsoleCommand">ConsoleCommand</abbr></a></em></dt>
                     <dd><p>Executes logic for command.</p></dd><dt><a href="Console/ConsoleIO.html#method_hasOption">
@@ -3271,7 +3280,9 @@ based tests.</p></dd><dt><a href="Console/Helpers/Testing/TestRunner.html#method
 <abbr title="Console\Helpers\Testing\VitestTestRunner">VitestTestRunner</abbr>::parseOptions</a>() &mdash; <em>Method in class <a href="Console/Helpers/Testing/VitestTestRunner.html"><abbr title="Console\Helpers\Testing\VitestTestRunner">VitestTestRunner</abbr></a></em></dt>
                     <dd><p>Parses related arguments and ignore Symfony arguments.</p></dd><dt><a href="Console/Helpers/Tools.html#method_pathExists">
 <abbr title="Console\Helpers\Tools">Tools</abbr>::pathExists</a>() &mdash; <em>Method in class <a href="Console/Helpers/Tools.html"><abbr title="Console\Helpers\Tools">Tools</abbr></a></em></dt>
-                    <dd><p>Tests if a path exits and creates it if necessary.</p></dd><dt><a href="Console/Shell/RunningShell.html#method_pid">
+                    <dd><p>Tests if a path exits and creates it if necessary.</p></dd><dt><a href="Console/Helpers/UserAcl.html#method_problem">
+<abbr title="Console\Helpers\UserAcl">UserAcl</abbr>::problem</a>() &mdash; <em>Method in class <a href="Console/Helpers/UserAcl.html"><abbr title="Console\Helpers\UserAcl">UserAcl</abbr></a></em></dt>
+                    <dd><p>Finds the reason that an ACL can't be assigned.</p></dd><dt><a href="Console/Shell/RunningShell.html#method_pid">
 <abbr title="Console\Shell\RunningShell">RunningShell</abbr>::pid</a>() &mdash; <em>Method in class <a href="Console/Shell/RunningShell.html"><abbr title="Console\Shell\RunningShell">RunningShell</abbr></a></em></dt>
                     <dd><p>The process id of the command.</p></dd><dt><a href="Console/Shell/Shell.html#method_path">
 <abbr title="Console\Shell\Shell">Shell</abbr>::path</a>() &mdash; <em>Method in class <a href="Console/Shell/Shell.html"><abbr title="Console\Shell\Shell">Shell</abbr></a></em></dt>
@@ -3558,7 +3569,10 @@ requested version's contents.</p></dd><dt><a href="Console/Helpers/Migrate.html#
                     <dd><p>Performs refresh operation.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_removeDuplicateACLEntries">
 <abbr title="Console\Helpers\Migrate">Migrate</abbr>::removeDuplicateACLEntries</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
                     <dd><p>Checks for duplicate &quot;Admin&quot; acl entries during migration and removes
-them.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_rollback">
+them.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_removeDuplicateMigrations">
+<abbr title="Console\Helpers\Migrate">Migrate</abbr>::removeDuplicateMigrations</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
+                    <dd><p>Removes records of migrations that ran more than one time.  Version 4.9.0
+and earlier did this with SQLite.  The first record is kept.</p></dd><dt><a href="Console/Helpers/Migrate.html#method_rollback">
 <abbr title="Console\Helpers\Migrate">Migrate</abbr>::rollback</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
                     <dd><p>Performs roll back operation</p></dd><dt><a href="Console/Helpers/Migrate.html#method_rollbackStep">
 <abbr title="Console\Helpers\Migrate">Migrate</abbr>::rollbackStep</a>() &mdash; <em>Method in class <a href="Console/Helpers/Migrate.html"><abbr title="Console\Helpers\Migrate">Migrate</abbr></a></em></dt>
@@ -4296,8 +4310,9 @@ cause this function to return false.</p></dd><dt>$<a href="Core/Models/EmailAtta
 <abbr title="Core\Models\UserSessions">UserSessions</abbr>#session</a> &mdash; <em>Property in class <a href="Core/Models/UserSessions.html"><abbr title="Core\Models\UserSessions">UserSessions</abbr></a></em></dt>
                     <dd><p>The session.</p></dd><dt><a href="Core/Services/ACLService.html#method_setAclAtRegistration">
 <abbr title="Core\Services\ACLService">ACLService</abbr>::setAclAtRegistration</a>() &mdash; <em>Method in class <a href="Core/Services/ACLService.html"><abbr title="Core\Services\ACLService">ACLService</abbr></a></em></dt>
-                    <dd><p>Sets ACL at registration.  If users table is empty the default
-value is Admin.  Otherwise, we set the value to &quot;&quot;.</p></dd><dt><a href="Core/Services/ACLService.html#method_saveACL">
+                    <dd><p>Sets ACL at registration.  The first user is assigned the ACLs from
+first_user_acls in config/auth.php.  Any that are missing from the acl
+table are added.  Otherwise, we set the value to &quot;&quot;.</p></dd><dt><a href="Core/Services/ACLService.html#method_saveACL">
 <abbr title="Core\Services\ACLService">ACLService</abbr>::saveACL</a>() &mdash; <em>Method in class <a href="Core/Services/ACLService.html"><abbr title="Core\Services\ACLService">ACLService</abbr></a></em></dt>
                     <dd><p>Saves ACL record.</p></dd><dt><a href="Core/Services/UserService.html#method_sendWhenSetToInactive">
 <abbr title="Core\Services\UserService">UserService</abbr>::sendWhenSetToInactive</a>() &mdash; <em>Method in class <a href="Core/Services/UserService.html"><abbr title="Core\Services\UserService">UserService</abbr></a></em></dt>
@@ -4562,7 +4577,8 @@ get value of $user-&gt;inactive before post.</p></dd><dt><a href="Core/Services/
                     <dd><p>Ensures response is in colon notation format.</p></dd><dt><a href="Core/Traits/HasValidators.html#method_tokens">
 <abbr title="Core\Traits\HasValidators">HasValidators</abbr>::tokens</a>() &mdash; <em>Method in class <a href="Core/Traits/HasValidators.html"><abbr title="Core\Traits\HasValidators">HasValidators</abbr></a></em></dt>
                     <dd><p>Split on commas (tolerate spaces), normalize to lowercase, drop empties.</p></dd>        </dl><h2 id="letterU">U</h2>
-        <dl id="indexU"><dt><a href="Console/Helpers/Model.html#method_uploadPrompt">
+        <dl id="indexU"><dt><a href="Console/Commands/UserAclCommand.html"><abbr title="Console\Commands\UserAclCommand">UserAclCommand</abbr></a> &mdash; <em>Class in namespace <a href="Console/Commands.html">Console\Commands</a></em></dt>
+                    <dd><p>Displays, adds, and removes the ACLs of a user.</p></dd><dt><a href="Console/Helpers/Model.html#method_uploadPrompt">
 <abbr title="Console\Helpers\Model">Model</abbr>::uploadPrompt</a>() &mdash; <em>Method in class <a href="Console/Helpers/Model.html"><abbr title="Console\Helpers\Model">Model</abbr></a></em></dt>
                     <dd><p>Prompts user if they want an upload model if model name
 argument is not provided and upload flag is not set.  Once the input
@@ -4584,7 +4600,10 @@ whatever the application has configured.</p></dd><dt><a href="Console/Helpers/Te
 <abbr title="Console\Helpers\Testing\PHPUnitStubs">PHPUnitStubs</abbr>::unitTestStub</a>() &mdash; <em>Method in class <a href="Console/Helpers/Testing/PHPUnitStubs.html"><abbr title="Console\Helpers\Testing\PHPUnitStubs">PHPUnitStubs</abbr></a></em></dt>
                     <dd><p>The template for a new Unit Test class that extends TestCase.</p></dd><dt><a href="Console/Helpers/Testing/VitestStubs.html#method_unitTestStub">
 <abbr title="Console\Helpers\Testing\VitestStubs">VitestStubs</abbr>::unitTestStub</a>() &mdash; <em>Method in class <a href="Console/Helpers/Testing/VitestStubs.html"><abbr title="Console\Helpers\Testing\VitestStubs">VitestStubs</abbr></a></em></dt>
-                    <dd><p>Stub for unit tests.</p></dd><dt><a href="Console/Shell/ShellPrompts.html#method_unanswered">
+                    <dd><p>Stub for unit tests.</p></dd><dt><a href="Console/Helpers/UserAcl.html"><abbr title="Console\Helpers\UserAcl">UserAcl</abbr></a> &mdash; <em>Class in namespace <a href="Console/Helpers.html">Console\Helpers</a></em></dt>
+                    <dd><p>Supports the command that manages the ACLs of a user.</p></dd><dt><a href="Console/Helpers/UserAcl.html#method_update">
+<abbr title="Console\Helpers\UserAcl">UserAcl</abbr>::update</a>() &mdash; <em>Method in class <a href="Console/Helpers/UserAcl.html"><abbr title="Console\Helpers\UserAcl">UserAcl</abbr></a></em></dt>
+                    <dd><p>Adds and removes ACLs, or displays them when there are no changes.</p></dd><dt><a href="Console/Shell/ShellPrompts.html#method_unanswered">
 <abbr title="Console\Shell\ShellPrompts">ShellPrompts</abbr>::unanswered</a>() &mdash; <em>Method in class <a href="Console/Shell/ShellPrompts.html"><abbr title="Console\Shell\ShellPrompts">ShellPrompts</abbr></a></em></dt>
                     <dd><p>The text a command stopped on, which is likely a prompt that has no answer.</p></dd><dt><a href="Console/Shell/ShellResult.html#method_unansweredPrompt">
 <abbr title="Console\Shell\ShellResult">ShellResult</abbr>::unansweredPrompt</a>() &mdash; <em>Method in class <a href="Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a></em></dt>
@@ -4849,10 +4868,7 @@ will not proceed.  This function is just a signature and must be
 implemented by models that run form validation because since it is
 called from within this class.</p></dd><dt><a href="Core/Models/User.html#method_validator">
 <abbr title="Core\Models\User">User</abbr>::validator</a>() &mdash; <em>Method in class <a href="Core/Models/User.html"><abbr title="Core\Models\User">User</abbr></a></em></dt>
-                    <dd><p>Function that is called on save.  If validation fails the save function
-will not proceed.  This function is just a signature and must be
-implemented by models that run form validation because since it is
-called from within this class.</p></dd><dt>$<a href="Core/Traits/HasValidators.html#property_validators">
+                    <dd><p>Performs validation on user related forms.</p></dd><dt>$<a href="Core/Traits/HasValidators.html#property_validators">
 <abbr title="Core\Traits\HasValidators">HasValidators</abbr>#validators</a> &mdash; <em>Property in class <a href="Core/Traits/HasValidators.html"><abbr title="Core\Traits\HasValidators">HasValidators</abbr></a></em></dt>
                     <dd><p>Array of validator callbacks.</p></dd><dt><a href="Core/Traits/HasValidators.html#method_validate">
 <abbr title="Core\Traits\HasValidators">HasValidators</abbr>::validate</a>() &mdash; <em>Method in class <a href="Core/Traits/HasValidators.html"><abbr title="Core\Traits\HasValidators">HasValidators</abbr></a></em></dt>

@@ -129,6 +129,16 @@ $acl instance variable is empty an empty array is returned.</p></p>             
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;array
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_aclNames">aclNames</a>()
+        
+                                            <p><p>Gets the names in the acl.json file.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;bool
                 </div>
                 <div class="col-md-8">
@@ -146,6 +156,17 @@ $acl instance variable is empty an empty array is returned.</p></p>             
         
                                             <p><p>Checks if ACL is found and sets flash message if not the case.  Also,
 checks if it is assigned to a user and sets flash message.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_createIfMissing">createIfMissing</a>(string $acl)
+        
+                                            <p><p>Adds a record to the acl table if there isn't one, so that the ACL can be
+selected in the administration dashboard.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -185,8 +206,9 @@ checks if it is assigned to a user and sets flash message.</p></p>              
                 <div class="col-md-8">
                     <a href="#method_setAclAtRegistration">setAclAtRegistration</a>()
         
-                                            <p><p>Sets ACL at registration.  If users table is empty the default
-value is Admin.  Otherwise, we set the value to &quot;&quot;.</p></p>                </div>
+                                            <p><p>Sets ACL at registration.  The first user is assigned the ACLs from
+first_user_acls in config/auth.php.  Any that are missing from the acl
+table are added.  Otherwise, we set the value to &quot;&quot;.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -237,7 +259,7 @@ value is Admin.  Otherwise, we set the value to &quot;&quot;.</p></p>           
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_aclsForUser">
-        <div class="location">at line 23</div>
+        <div class="location">at line 24</div>
         <code>        static            array
     <strong>aclsForUser</strong>(<a href="../../Core/Models/User.html"><abbr title="Core\Models\User">User</abbr></a> $user)
         </code>
@@ -280,7 +302,7 @@ $acl instance variable is empty an empty array is returned.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_aclToArray">
-        <div class="location">at line 34</div>
+        <div class="location">at line 35</div>
         <code>        static            array
     <strong>aclToArray</strong>(mixed $acls)
         </code>
@@ -321,8 +343,40 @@ $acl instance variable is empty an empty array is returned.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_aclNames">
+        <div class="location">at line 47</div>
+        <code>        static            array
+    <strong>aclNames</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Gets the names in the acl.json file.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td><p>The names, including Guest and LoggedIn.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_addAcl">
-        <div class="location">at line 49</div>
+        <div class="location">at line 61</div>
         <code>        static            bool
     <strong>addAcl</strong>(int $user_id, string $acl)
         </code>
@@ -370,7 +424,7 @@ modify.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_checkACL">
-        <div class="location">at line 68</div>
+        <div class="location">at line 80</div>
         <code>        static            void
     <strong>checkACL</strong>(<a href="../../Core/Models/ACL.html"><abbr title="Core\Models\ACL">ACL</abbr></a> $acl)
         </code>
@@ -412,8 +466,51 @@ checks if it is assigned to a user and sets flash message.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_createIfMissing">
+        <div class="location">at line 99</div>
+        <code>        static            bool
+    <strong>createIfMissing</strong>(string $acl)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Adds a record to the acl table if there isn't one, so that the ACL can be
+selected in the administration dashboard.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$acl</td>
+                <td><p>The name of the ACL.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td><p>True if the record exists, otherwise false.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_deleteIfAllowed">
-        <div class="location">at line 86</div>
+        <div class="location">at line 114</div>
         <code>        static            bool
     <strong>deleteIfAllowed</strong>(int $id)
         </code>
@@ -455,7 +552,7 @@ checks if it is assigned to a user and sets flash message.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_manageAcls">
-        <div class="location">at line 110</div>
+        <div class="location">at line 137</div>
         <code>        static            void
     <strong>manageAcls</strong>(array $acls, <a href="../../Core/Models/User.html"><abbr title="Core\Models\User">User</abbr></a> $user, array $newAcls, array $userAcls)
         </code>
@@ -512,7 +609,7 @@ checks if it is assigned to a user and sets flash message.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_removeAcl">
-        <div class="location">at line 128</div>
+        <div class="location">at line 155</div>
         <code>        static            bool
     <strong>removeAcl</strong>(int $user_id, string $acl)
         </code>
@@ -559,7 +656,7 @@ checks if it is assigned to a user and sets flash message.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setAclAtRegistration">
-        <div class="location">at line 148</div>
+        <div class="location">at line 176</div>
         <code>        static            string
     <strong>setAclAtRegistration</strong>()
         </code>
@@ -569,8 +666,9 @@ checks if it is assigned to a user and sets flash message.</p></p>
             
 
         <div class="method-description">
-                            <p><p>Sets ACL at registration.  If users table is empty the default
-value is Admin.  Otherwise, we set the value to &quot;&quot;.</p></p>                        
+                            <p><p>Sets ACL at registration.  The first user is assigned the ACLs from
+first_user_acls in config/auth.php.  Any that are missing from the acl
+table are added.  Otherwise, we set the value to &quot;&quot;.</p></p>                        
         </div>
         <div class="tags">
             
@@ -593,7 +691,7 @@ registration of a user.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_saveACL">
-        <div class="location">at line 162</div>
+        <div class="location">at line 192</div>
         <code>        static            bool
     <strong>saveACL</strong>(<a href="../../Core/Models/ACL.html"><abbr title="Core\Models\ACL">ACL</abbr></a> $acl, <a href="../../Core/Input.html"><abbr title="Core\Input">Input</abbr></a> $request)
         </code>
@@ -640,7 +738,7 @@ registration of a user.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_updateUserACLs">
-        <div class="location">at line 181</div>
+        <div class="location">at line 211</div>
         <code>        static            void
     <strong>updateUserACLs</strong>(<a href="../../Core/Models/User.html"><abbr title="Core\Models\User">User</abbr></a> $user, array $userAcls, array $acls, array|null $postAcls = null)
         </code>
@@ -697,7 +795,7 @@ registration of a user.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_unUsedACLs">
-        <div class="location">at line 193</div>
+        <div class="location">at line 223</div>
         <code>        static            array
     <strong>unUsedACLs</strong>(array $acls)
         </code>
@@ -739,7 +837,7 @@ registration of a user.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_usedACLs">
-        <div class="location">at line 209</div>
+        <div class="location">at line 239</div>
         <code>        static            array
     <strong>usedACLs</strong>(array $acls)
         </code>

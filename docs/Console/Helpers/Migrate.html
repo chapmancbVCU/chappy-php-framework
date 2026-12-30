@@ -773,6 +773,17 @@ them.</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_removeDuplicateMigrations">removeDuplicateMigrations</a>()
+        
+                                            <p><p>Removes records of migrations that ran more than one time.  Version 4.9.0
+and earlier did this with SQLite.  The first record is kept.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;int
                 </div>
                 <div class="col-md-8">
@@ -2382,7 +2393,7 @@ don't bleed into next question if instance is reused.</p></p>
                     <div class="method-item">
                     <h3 id="method___construct">
         <div class="location">in <a href="../../Console/Console.html#method___construct">
-<abbr title="Console\Console">Console</abbr></a> at line 19</div>
+<abbr title="Console\Console">Console</abbr></a> at line 20</div>
         <code>                    
     <strong>__construct</strong>(string $fieldName = &quot;&quot;)
         </code>
@@ -2416,7 +2427,7 @@ don't bleed into next question if instance is reused.</p></p>
                     <div class="method-item">
                     <h3 id="method_argOptionValidate">
         <div class="location">in <a href="../../Console/Console.html#method_argOptionValidate">
-<abbr title="Console\Console">Console</abbr></a> at line 41</div>
+<abbr title="Console\Console">Console</abbr></a> at line 42</div>
         <code>        static            void
     <strong>argOptionValidate</strong>(string $field, string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, array $validators = [], bool $defaultNone = false)
         </code>
@@ -2485,7 +2496,7 @@ supply are appended to list of default validators.</p></td>
                     <div class="method-item">
                     <h3 id="method_choice">
         <div class="location">in <a href="../../Console/Console.html#method_choice">
-<abbr title="Console\Console">Console</abbr></a> at line 73</div>
+<abbr title="Console\Console">Console</abbr></a> at line 74</div>
         <code>        static            mixed
     <strong>choice</strong>(string $message, array $choices, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null)
         </code>
@@ -2544,7 +2555,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_confirm">
         <div class="location">in <a href="../../Console/Console.html#method_confirm">
-<abbr title="Console\Console">Console</abbr></a> at line 91</div>
+<abbr title="Console\Console">Console</abbr></a> at line 92</div>
         <code>        static            mixed
     <strong>confirm</strong>(string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = true)
         </code>
@@ -2598,7 +2609,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_getInstance">
         <div class="location">in <a href="../../Console/Console.html#method_getInstance">
-<abbr title="Console\Console">Console</abbr></a> at line 105</div>
+<abbr title="Console\Console">Console</abbr></a> at line 106</div>
         <code>        static            <a href="../../Console/Console.html"><abbr title="Console\Console">Console</abbr></a>
     <strong>getInstance</strong>(string $fieldName = &quot;&quot;)
         </code>
@@ -2641,7 +2652,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_prompt">
         <div class="location">in <a href="../../Console/Console.html#method_prompt">
-<abbr title="Console\Console">Console</abbr></a> at line 130</div>
+<abbr title="Console\Console">Console</abbr></a> at line 132</div>
         <code>        static            string
     <strong>prompt</strong>(string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, array $attributes = [], array $suggestions = [], <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null, bool $defaultNone = false)
         </code>
@@ -2703,7 +2714,8 @@ supply are appended to list of default validators.</p></td>
                     <table class="table table-condensed">
         <tr>
             <td>string</td>
-            <td><p>The user response.</p></td>
+            <td><p>The user response.  The command exits with a status of
+Command::FAILURE if the response is blank.</p></td>
         </tr>
     </table>
 
@@ -2907,7 +2919,7 @@ when in production mode.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_refresh">
-        <div class="location">at line 177</div>
+        <div class="location">at line 178</div>
         <code>        static            int
     <strong>refresh</strong>(<abbr title="Console\Helpers\bool|int">bool|int</abbr> $step = false)
         </code>
@@ -2950,7 +2962,7 @@ back.  When set to false all tables are dropped one by one.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_removeDuplicateACLEntries">
-        <div class="location">at line 231</div>
+        <div class="location">at line 232</div>
         <code>        static        private    void
     <strong>removeDuplicateACLEntries</strong>(string $acl)
         </code>
@@ -2992,8 +3004,41 @@ them.</p></p>
 
             </div>
                     <div class="method-item">
-                    <h3 id="method_rollback">
+                    <h3 id="method_removeDuplicateMigrations">
         <div class="location">at line 255</div>
+        <code>        static        private    void
+    <strong>removeDuplicateMigrations</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Removes records of migrations that ran more than one time.  Version 4.9.0
+and earlier did this with SQLite.  The first record is kept.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_rollback">
+        <div class="location">at line 276</div>
         <code>        static            int
     <strong>rollback</strong>(<abbr title="Console\Helpers\string|int|bool">string|int|bool</abbr> $batch = false)
         </code>
@@ -3036,7 +3081,7 @@ that we want to roll back latest batch of migrations.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_rollbackStep">
-        <div class="location">at line 303</div>
+        <div class="location">at line 324</div>
         <code>        static            int
     <strong>rollbackStep</strong>(<abbr title="Console\Helpers\string|int">string|int</abbr> $step)
         </code>
@@ -3078,7 +3123,7 @@ that we want to roll back latest batch of migrations.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_status">
-        <div class="location">at line 316</div>
+        <div class="location">at line 337</div>
         <code>        static            int
     <strong>status</strong>()
         </code>
@@ -3110,7 +3155,7 @@ that we want to roll back latest batch of migrations.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_step">
-        <div class="location">at line 372</div>
+        <div class="location">at line 393</div>
         <code>        static        private    <abbr title="Console\Helpers\bool|int">bool|int</abbr>
     <strong>step</strong>(string $klassNamespace, <abbr title="Console\Helpers\bool|int">bool|int</abbr> $step = false)
         </code>
@@ -3160,7 +3205,7 @@ when no number of steps is provided.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_tableCount">
-        <div class="location">at line 393</div>
+        <div class="location">at line 414</div>
         <code>        static        private    int
     <strong>tableCount</strong>()
         </code>
