@@ -233,6 +233,16 @@ and is not captured.</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;<a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_make">make</a>()
+        
+                                            <p><p>Returns a new instance of ShellProcess.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;void
                 </div>
                 <div class="col-md-8">
@@ -877,8 +887,40 @@ and is not captured.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_make">
+        <div class="location">at line 158</div>
+        <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
+    <strong>make</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Returns a new instance of ShellProcess.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_output">
-        <div class="location">at line 165</div>
+        <div class="location">at line 174</div>
         <code>        static            void
     <strong>output</strong>(<a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a> $result, string|null $level = null)
         </code>
@@ -928,7 +970,7 @@ filtered based on the LOGGING setting.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_path">
-        <div class="location">at line 194</div>
+        <div class="location">at line 203</div>
         <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>path</strong>(string $cwd)
         </code>
@@ -970,7 +1012,7 @@ filtered based on the LOGGING setting.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_pipe">
-        <div class="location">at line 207</div>
+        <div class="location">at line 216</div>
         <code>        static            <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
     <strong>pipe</strong>(array $commands, callable|null $outputCallback = null, bool $shouldLog = true)
         </code>
@@ -1023,7 +1065,7 @@ successful if every command is successful.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_quiet">
-        <div class="location">at line 216</div>
+        <div class="location">at line 225</div>
         <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>quiet</strong>()
         </code>
@@ -1055,7 +1097,7 @@ successful if every command is successful.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_redact">
-        <div class="location">at line 227</div>
+        <div class="location">at line 236</div>
         <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>redact</strong>(string ...$values)
         </code>
@@ -1098,7 +1140,7 @@ logged commands, Shell::output, and exception messages.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_response">
-        <div class="location">at line 242</div>
+        <div class="location">at line 251</div>
         <code>        static            <a href="../../Console/Shell/ShellResponse.html"><abbr title="Console\Shell\ShellResponse">ShellResponse</abbr></a>
     <strong>response</strong>(string $output = &#039;&#039;, string $errorOutput = &#039;&#039;, int $exitCode = 0, bool $timedOut = false, int $runningChecks = 0)
         </code>
@@ -1161,7 +1203,7 @@ before the command is finished.  Only used by the start function.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_restore">
-        <div class="location">at line 257</div>
+        <div class="location">at line 266</div>
         <code>        static            void
     <strong>restore</strong>()
         </code>
@@ -1193,7 +1235,7 @@ before the command is finished.  Only used by the start function.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_run">
-        <div class="location">at line 269</div>
+        <div class="location">at line 278</div>
         <code>        static            <a href="../../Console/Shell/ShellResult.html"><abbr title="Console\Shell\ShellResult">ShellResult</abbr></a>
     <strong>run</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, callable|null $outputCallback = null, bool $shouldLog = true)
         </code>
@@ -1245,7 +1287,7 @@ before the command is finished.  Only used by the start function.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_saveTo">
-        <div class="location">at line 281</div>
+        <div class="location">at line 290</div>
         <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>saveTo</strong>(string $path, int $permissions = 0600)
         </code>
@@ -1293,7 +1335,7 @@ or replaced if the command is successful.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setFlags">
-        <div class="location">at line 295</div>
+        <div class="location">at line 304</div>
         <code>        static            array
     <strong>setFlags</strong>(array $args, string $value)
         </code>
@@ -1343,7 +1385,7 @@ changed, so use that for combined flags such as -la.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_shell">
-        <div class="location">at line 315</div>
+        <div class="location">at line 324</div>
         <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>shell</strong>(array $shellWrapper)
         </code>
@@ -1389,7 +1431,7 @@ only accept string commands.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_start">
-        <div class="location">at line 328</div>
+        <div class="location">at line 337</div>
         <code>        static            <a href="../../Console/Shell/RunningShell.html"><abbr title="Console\Shell\RunningShell">RunningShell</abbr></a>
     <strong>start</strong>(<abbr title="Console\Shell\array|string">array|string</abbr> $command, callable|null $outputCallback = null)
         </code>
@@ -1438,7 +1480,7 @@ an array for commands you plan to stop.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_timeout">
-        <div class="location">at line 338</div>
+        <div class="location">at line 347</div>
         <code>        static            <a href="../../Console/Shell/ShellProcess.html"><abbr title="Console\Shell\ShellProcess">ShellProcess</abbr></a>
     <strong>timeout</strong>(float|null $seconds)
         </code>

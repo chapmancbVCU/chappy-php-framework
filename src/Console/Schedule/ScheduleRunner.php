@@ -26,7 +26,7 @@ final class ScheduleRunner {
 
     /**
      * Tasks that are running.
-     * @var array<int, array{task: ScheduledTask, shell: RunningShell, group: int|null, killAt: float|null, lock: resource|null}>
+     * @var array<int,array> {task: ScheduledTask, shell: RunningShell, group: int|null, killAt: float|null, lock: resource|null}>
      */
     private array $running = [];
 
@@ -45,7 +45,7 @@ final class ScheduleRunner {
     /**
      * Gets the tasks for the project.
      *
-     * @return array<int, ScheduledTask>|null The tasks, or null if they can't be 
+     * @return array<int,ScheduledTask>|null The tasks, or null if they can't be 
      * used.
      */
     private static function tasks(): ?array {

@@ -114,8 +114,7 @@
             <h2>Constants</h2>    <table class="table table-condensed">
                     <tr>
                 <td>
-                                                            private
-                                                                                LOG_PATH
+                                                                                                                        LOG_PATH
                                     </td>
                 <td class="last">
                     <p><em><p>Path for log files.</p></em></p>
@@ -768,6 +767,16 @@ user is asked to enter a new value.</p></p>                </div>
                     <a href="#method_deletePHPUnit">deletePHPUnit</a>()
         
                                             <p><p>Deletes phpunit.log.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_showPrompt">showPrompt</a>(<a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question)
+        
+                                            <p><p>Asks user which log they want to view.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
             </div>
@@ -2330,7 +2339,7 @@ don't bleed into next question if instance is reused.</p></p>
                     <div class="method-item">
                     <h3 id="method___construct">
         <div class="location">in <a href="../../Console/Console.html#method___construct">
-<abbr title="Console\Console">Console</abbr></a> at line 19</div>
+<abbr title="Console\Console">Console</abbr></a> at line 20</div>
         <code>                    
     <strong>__construct</strong>(string $fieldName = &quot;&quot;)
         </code>
@@ -2364,7 +2373,7 @@ don't bleed into next question if instance is reused.</p></p>
                     <div class="method-item">
                     <h3 id="method_argOptionValidate">
         <div class="location">in <a href="../../Console/Console.html#method_argOptionValidate">
-<abbr title="Console\Console">Console</abbr></a> at line 41</div>
+<abbr title="Console\Console">Console</abbr></a> at line 42</div>
         <code>        static            void
     <strong>argOptionValidate</strong>(string $field, string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, array $validators = [], bool $defaultNone = false)
         </code>
@@ -2433,7 +2442,7 @@ supply are appended to list of default validators.</p></td>
                     <div class="method-item">
                     <h3 id="method_choice">
         <div class="location">in <a href="../../Console/Console.html#method_choice">
-<abbr title="Console\Console">Console</abbr></a> at line 73</div>
+<abbr title="Console\Console">Console</abbr></a> at line 74</div>
         <code>        static            mixed
     <strong>choice</strong>(string $message, array $choices, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null)
         </code>
@@ -2492,7 +2501,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_confirm">
         <div class="location">in <a href="../../Console/Console.html#method_confirm">
-<abbr title="Console\Console">Console</abbr></a> at line 91</div>
+<abbr title="Console\Console">Console</abbr></a> at line 92</div>
         <code>        static            mixed
     <strong>confirm</strong>(string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = true)
         </code>
@@ -2546,7 +2555,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_getInstance">
         <div class="location">in <a href="../../Console/Console.html#method_getInstance">
-<abbr title="Console\Console">Console</abbr></a> at line 105</div>
+<abbr title="Console\Console">Console</abbr></a> at line 106</div>
         <code>        static            <a href="../../Console/Console.html"><abbr title="Console\Console">Console</abbr></a>
     <strong>getInstance</strong>(string $fieldName = &quot;&quot;)
         </code>
@@ -2589,7 +2598,7 @@ user does not provide an answer.</p></td>
                     <div class="method-item">
                     <h3 id="method_prompt">
         <div class="location">in <a href="../../Console/Console.html#method_prompt">
-<abbr title="Console\Console">Console</abbr></a> at line 130</div>
+<abbr title="Console\Console">Console</abbr></a> at line 132</div>
         <code>        static            string
     <strong>prompt</strong>(string $message, <a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question, array $attributes = [], array $suggestions = [], <abbr title="Console\string|bool|int|float|null">string|bool|int|float|null</abbr> $default = null, bool $defaultNone = false)
         </code>
@@ -2651,7 +2660,8 @@ supply are appended to list of default validators.</p></td>
                     <table class="table table-condensed">
         <tr>
             <td>string</td>
-            <td><p>The user response.</p></td>
+            <td><p>The user response.  The command exits with a status of
+Command::FAILURE if the response is blank.</p></td>
         </tr>
     </table>
 
@@ -2911,6 +2921,48 @@ supply are appended to list of default validators.</p></td>
         <tr>
             <td>void</td>
             <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_showPrompt">
+        <div class="location">at line 98</div>
+        <code>        static            string
+    <strong>showPrompt</strong>(<a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a> $question)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Asks user which log they want to view.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="../../Console/FrameworkQuestion.html"><abbr title="Console\FrameworkQuestion">FrameworkQuestion</abbr></a></td>
+                <td>$question</td>
+                <td><p>Instance of FrameworkQuestion class.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td><p>The log type selected by the user.</p></td>
         </tr>
     </table>
 

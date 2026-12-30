@@ -237,6 +237,17 @@ that updates timestamps.</p></div>
                 <td></td>
             </tr>
                     <tr>
+                <td class="type" id="property__storedFields">
+                                                            private                    <abbr title="Core\array&lt;int,string&gt;">array&lt;int,string&gt;</abbr>
+                                                                                
+                                    </td>
+                <td>$_storedFields</td>
+                <td class="last"><p>Names of the properties that had a value when the record was loaded or last
+saved.  Used to find out which fields were changed to null.</p></td>
+                <td><small>from&nbsp;<a href="../../Core/Model.html#property__storedFields">
+<abbr title="Core\Model">Model</abbr></a></small></td>
+            </tr>
+                    <tr>
                 <td class="type" id="property__modelName">
                                         protected                                        string
                                                                                 
@@ -365,6 +376,16 @@ that updates timestamps.</p></div>
                                     </td>
                 <td>$payload</td>
                 <td class="last">Payload</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_locks">
+                    static                                        private                    <abbr title="Core\Models\array&lt;int,\Core\Lib\Queue\JobLock&gt;">JobLock&gt;</abbr>
+                                                                                
+                                    </td>
+                <td>$locks</td>
+                <td class="last"><p>Locks for the jobs that were reserved by this process, with the id of the
+job as the key.</p></td>
                 <td></td>
             </tr>
             </table>
@@ -1042,7 +1063,10 @@ is a wrapper function for the DB::count function.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_getColumnsForSave">getColumnsForSave</a>()
         
-                                            <p><p>Gets an associative array of field values for insert or updating.</p></p>                </div>
+                                            <p><p>Gets an associative array of field values for insert or updating.  A null
+is only included when the field had a value before.  Otherwise, columns
+that were not loaded would be erased, and new records would not use the
+default values from the database.</p></p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Core/Model.html#method_getColumnsForSave">
 <abbr title="Core\Model">Model</abbr></a></small></div>
             </div>
@@ -1218,6 +1242,17 @@ a value for how you want the name of the field represented in error
 messages.  If this value is not provided then the name attribute is
 used in messaging.</p></p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Core/Model.html#method_runValidation">
+<abbr title="Core\Model">Model</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_rememberStoredFields">rememberStoredFields</a>()
+        
+                                            <p><p>Records which properties have a value in the database.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../Core/Model.html#method_rememberStoredFields">
 <abbr title="Core\Model">Model</abbr></a></small></div>
             </div>
                     <div class="row">
@@ -1405,6 +1440,19 @@ called from within this class.</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;int
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_recoverInterrupted">recoverInterrupted</a>(string $queueName)
+        
+                                            <p><p>Makes jobs available again when the worker that was running them was killed
+or the server lost power.  These do not count as an attempt since the job
+did not fail.  A job that is interrupted too many times is marked as failed
+because it may be the reason that the worker stops.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;void
                 </div>
                 <div class="col-md-8">
@@ -1416,12 +1464,33 @@ skips null values, so the field is updated directly.</p></p>                </di
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;array
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_reserved">reserved</a>(string|null $queueName = null)
+        
+                                            <p><p>Finds jobs that were started and have not finished or failed.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_reservedBy">reservedBy</a>()
+        
+                                            <p><p>Information about the worker that reserved the job.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;<a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a>
                 </div>
                 <div class="col-md-8">
                     <a href="#method_reservedAt">reservedAt</a>(<a href="../../Core/DB.html"><abbr title="Core\DB">DB</abbr></a> $db, <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job)
         
-                                            <p><p>Updates reserved_at field.</p></p>                </div>
+                                            <p><p>Updates reserved_at field and locks the job so that other workers can tell
+if this one stops.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -1452,6 +1521,16 @@ skips null values, so the field is updated directly.</p></p>                </di
                     <a href="#method_setAvailableAt">setAvailableAt</a>(int $delay, <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job)
         
                                             <p><p>Sets when job is available.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_unlock">unlock</a>(int $jobId)
+        
+                                            <p><p>Removes the lock for a job that was reserved by this process.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -3391,7 +3470,7 @@ protected and private properties are excluded.</p></p>
                     <div class="method-item">
                     <h3 id="method___construct">
         <div class="location">in <a href="../../Core/Model.html#method___construct">
-<abbr title="Core\Model">Model</abbr></a> at line 66</div>
+<abbr title="Core\Model">Model</abbr></a> at line 73</div>
         <code>                    
     <strong>__construct</strong>()
         </code>
@@ -3415,7 +3494,7 @@ protected and private properties are excluded.</p></p>
                     <div class="method-item">
                     <h3 id="method_afterDelete">
         <div class="location">in <a href="../../Core/Model.html#method_afterDelete">
-<abbr title="Core\Model">Model</abbr></a> at line 76</div>
+<abbr title="Core\Model">Model</abbr></a> at line 85</div>
         <code>                    void
     <strong>afterDelete</strong>()
         </code>
@@ -3448,7 +3527,7 @@ protected and private properties are excluded.</p></p>
                     <div class="method-item">
                     <h3 id="method_afterSave">
         <div class="location">in <a href="../../Core/Model.html#method_afterSave">
-<abbr title="Core\Model">Model</abbr></a> at line 83</div>
+<abbr title="Core\Model">Model</abbr></a> at line 92</div>
         <code>                    void
     <strong>afterSave</strong>()
         </code>
@@ -3481,7 +3560,7 @@ protected and private properties are excluded.</p></p>
                     <div class="method-item">
                     <h3 id="method_assign">
         <div class="location">in <a href="../../Core/Model.html#method_assign">
-<abbr title="Core\Model">Model</abbr></a> at line 101</div>
+<abbr title="Core\Model">Model</abbr></a> at line 110</div>
         <code>                    <a href="../../Core/Model.html"><abbr title="Core\Model">Model</abbr></a>
     <strong>assign</strong>(array $params, array $list = [], string $assignmentFilter = self::BLACKLIST)
         </code>
@@ -3542,7 +3621,7 @@ rejected and everything else is assignable (fail-open).</li>
                     <div class="method-item">
                     <h3 id="method_beforeDelete">
         <div class="location">in <a href="../../Core/Model.html#method_beforeDelete">
-<abbr title="Core\Model">Model</abbr></a> at line 134</div>
+<abbr title="Core\Model">Model</abbr></a> at line 143</div>
         <code>                    void
     <strong>beforeDelete</strong>()
         </code>
@@ -3574,7 +3653,7 @@ rejected and everything else is assignable (fail-open).</li>
             </div>
                     <div class="method-item">
                     <h3 id="method_beforeSave">
-        <div class="location">at line 110</div>
+        <div class="location">at line 119</div>
         <code>                    void
     <strong>beforeSave</strong>()
         </code>
@@ -3607,7 +3686,7 @@ rejected and everything else is assignable (fail-open).</li>
                     <div class="method-item">
                     <h3 id="method_count">
         <div class="location">in <a href="../../Core/Model.html#method_count">
-<abbr title="Core\Model">Model</abbr></a> at line 149</div>
+<abbr title="Core\Model">Model</abbr></a> at line 158</div>
         <code>        static            int
     <strong>count</strong>()
         </code>
@@ -3641,7 +3720,7 @@ is a wrapper function for the DB::count function.</p></p>
                     <div class="method-item">
                     <h3 id="method_data">
         <div class="location">in <a href="../../Core/Model.html#method_data">
-<abbr title="Core\Model">Model</abbr></a> at line 158</div>
+<abbr title="Core\Model">Model</abbr></a> at line 167</div>
         <code>                    <a target="_blank" rel="noopener" href="https://www.php.net/stdClass">stdClass</a>
     <strong>data</strong>()
         </code>
@@ -3674,7 +3753,7 @@ is a wrapper function for the DB::count function.</p></p>
                     <div class="method-item">
                     <h3 id="method_delete">
         <div class="location">in <a href="../../Core/Model.html#method_delete">
-<abbr title="Core\Model">Model</abbr></a> at line 179</div>
+<abbr title="Core\Model">Model</abbr></a> at line 188</div>
         <code>                    bool
     <strong>delete</strong>()
         </code>
@@ -3708,7 +3787,7 @@ return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_getColumns">
         <div class="location">in <a href="../../Core/Model.html#method_getColumns">
-<abbr title="Core\Model">Model</abbr></a> at line 201</div>
+<abbr title="Core\Model">Model</abbr></a> at line 210</div>
         <code>        static            array
     <strong>getColumns</strong>()
         </code>
@@ -3742,7 +3821,7 @@ from a database table.</p></td>
                     <div class="method-item">
                     <h3 id="method_getColumnsForSave">
         <div class="location">in <a href="../../Core/Model.html#method_getColumnsForSave">
-<abbr title="Core\Model">Model</abbr></a> at line 211</div>
+<abbr title="Core\Model">Model</abbr></a> at line 223</div>
         <code>                    array
     <strong>getColumnsForSave</strong>()
         </code>
@@ -3752,7 +3831,10 @@ from a database table.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Gets an associative array of field values for insert or updating.</p></p>                        
+                            <p><p>Gets an associative array of field values for insert or updating.  A null
+is only included when the field had a value before.  Otherwise, columns
+that were not loaded would be erased, and new records would not use the
+default values from the database.</p></p>                        
         </div>
         <div class="tags">
             
@@ -3776,7 +3858,7 @@ from model object.</p></td>
                     <div class="method-item">
                     <h3 id="method_getDb">
         <div class="location">in <a href="../../Core/Model.html#method_getDb">
-<abbr title="Core\Model">Model</abbr></a> at line 240</div>
+<abbr title="Core\Model">Model</abbr></a> at line 258</div>
         <code>        static            <a href="../../Core/DB.html"><abbr title="Core\DB">DB</abbr></a>
     <strong>getDb</strong>()
         </code>
@@ -3809,7 +3891,7 @@ from model object.</p></td>
                     <div class="method-item">
                     <h3 id="method_getErrorMessages">
         <div class="location">in <a href="../../Core/Model.html#method_getErrorMessages">
-<abbr title="Core\Model">Model</abbr></a> at line 253</div>
+<abbr title="Core\Model">Model</abbr></a> at line 271</div>
         <code>                    array
     <strong>getErrorMessages</strong>()
         </code>
@@ -3843,7 +3925,7 @@ validation.</p></td>
                     <div class="method-item">
                     <h3 id="method__fetchStyleParams">
         <div class="location">in <a href="../../Core/Model.html#method__fetchStyleParams">
-<abbr title="Core\Model">Model</abbr></a> at line 263</div>
+<abbr title="Core\Model">Model</abbr></a> at line 281</div>
         <code>        static    protected        array
     <strong>_fetchStyleParams</strong>(array $params)
         </code>
@@ -3886,7 +3968,7 @@ validation.</p></td>
                     <div class="method-item">
                     <h3 id="method_find">
         <div class="location">in <a href="../../Core/Model.html#method_find">
-<abbr title="Core\Model">Model</abbr></a> at line 277</div>
+<abbr title="Core\Model">Model</abbr></a> at line 295</div>
         <code>        static            <abbr title="Core\array|bool">array|bool</abbr>
     <strong>find</strong>(array $params = [])
         </code>
@@ -3930,7 +4012,7 @@ the table in our database.  The default value is an empty array.</p></td>
                     <div class="method-item">
                     <h3 id="method_findAllByUserId">
         <div class="location">in <a href="../../Core/Model.html#method_findAllByUserId">
-<abbr title="Core\Model">Model</abbr></a> at line 293</div>
+<abbr title="Core\Model">Model</abbr></a> at line 311</div>
         <code>        static            array
     <strong>findAllByUserId</strong>(int $user_id, array $params = [])
         </code>
@@ -3979,7 +4061,7 @@ default value is an empty array.</p></td>
                     <div class="method-item">
                     <h3 id="method_findById">
         <div class="location">in <a href="../../Core/Model.html#method_findById">
-<abbr title="Core\Model">Model</abbr></a> at line 310</div>
+<abbr title="Core\Model">Model</abbr></a> at line 328</div>
         <code>        static            <abbr title="Core\object|bool">object|bool</abbr>
     <strong>findById</strong>(int $id)
         </code>
@@ -4022,7 +4104,7 @@ default value is an empty array.</p></td>
                     <div class="method-item">
                     <h3 id="method_findByTable">
         <div class="location">in <a href="../../Core/Model.html#method_findByTable">
-<abbr title="Core\Model">Model</abbr></a> at line 326</div>
+<abbr title="Core\Model">Model</abbr></a> at line 344</div>
         <code>        static            <abbr title="Core\array|bool">array|bool</abbr>
     <strong>findByTable</strong>(string $table, array $params = [])
         </code>
@@ -4073,7 +4155,7 @@ selecting from related tables).</p></p>
                     <div class="method-item">
                     <h3 id="method_findFirst">
         <div class="location">in <a href="../../Core/Model.html#method_findFirst">
-<abbr title="Core\Model">Model</abbr></a> at line 342</div>
+<abbr title="Core\Model">Model</abbr></a> at line 360</div>
         <code>        static            <abbr title="Core\object|bool">object|bool</abbr>
     <strong>findFirst</strong>(array $params = [])
         </code>
@@ -4117,7 +4199,7 @@ the table in our database.  The default value is an empty array.</p></td>
                     <div class="method-item">
                     <h3 id="method_findTotal">
         <div class="location">in <a href="../../Core/Model.html#method_findTotal">
-<abbr title="Core\Model">Model</abbr></a> at line 357</div>
+<abbr title="Core\Model">Model</abbr></a> at line 375</div>
         <code>        static            int
     <strong>findTotal</strong>(array $params = [])
         </code>
@@ -4162,7 +4244,7 @@ the table in our database.  The default value is an empty array.</p></td>
                     <div class="method-item">
                     <h3 id="method_insert">
         <div class="location">in <a href="../../Core/Model.html#method_insert">
-<abbr title="Core\Model">Model</abbr></a> at line 372</div>
+<abbr title="Core\Model">Model</abbr></a> at line 390</div>
         <code>                    bool
     <strong>insert</strong>(array $fields)
         </code>
@@ -4206,7 +4288,7 @@ use to populate a database record.  The default value is an empty array.</p></td
                     <div class="method-item">
                     <h3 id="method_isNew">
         <div class="location">in <a href="../../Core/Model.html#method_isNew">
-<abbr title="Core\Model">Model</abbr></a> at line 384</div>
+<abbr title="Core\Model">Model</abbr></a> at line 402</div>
         <code>                    bool
     <strong>isNew</strong>()
         </code>
@@ -4240,7 +4322,7 @@ return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_onConstruct">
         <div class="location">in <a href="../../Core/Model.html#method_onConstruct">
-<abbr title="Core\Model">Model</abbr></a> at line 417</div>
+<abbr title="Core\Model">Model</abbr></a> at line 435</div>
         <code>                    void
     <strong>onConstruct</strong>()
         </code>
@@ -4273,7 +4355,7 @@ return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_populateObjData">
         <div class="location">in <a href="../../Core/Model.html#method_populateObjData">
-<abbr title="Core\Model">Model</abbr></a> at line 425</div>
+<abbr title="Core\Model">Model</abbr></a> at line 443</div>
         <code>            protected        void
     <strong>populateObjData</strong>(<abbr title="Core\array|object">array|object</abbr> $result)
         </code>
@@ -4316,7 +4398,7 @@ return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_query">
         <div class="location">in <a href="../../Core/Model.html#method_query">
-<abbr title="Core\Model">Model</abbr></a> at line 440</div>
+<abbr title="Core\Model">Model</abbr></a> at line 458</div>
         <code>                    <a href="../../Core/DB.html"><abbr title="Core\DB">DB</abbr></a>
     <strong>query</strong>(string $sql, array $bind = [])
         </code>
@@ -4365,7 +4447,7 @@ The default value is an empty array.</p></td>
                     <div class="method-item">
                     <h3 id="method_runValidation">
         <div class="location">in <a href="../../Core/Model.html#method_runValidation">
-<abbr title="Core\Model">Model</abbr></a> at line 462</div>
+<abbr title="Core\Model">Model</abbr></a> at line 480</div>
         <code>                    void
     <strong>runValidation</strong>(<abbr title="Core\bool|string">bool|string</abbr> $param, array $validators = [], string|null $fieldName = null)
         </code>
@@ -4426,9 +4508,42 @@ error message.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_rememberStoredFields">
+        <div class="location">in <a href="../../Core/Model.html#method_rememberStoredFields">
+<abbr title="Core\Model">Model</abbr></a> at line 501</div>
+        <code>                private    void
+    <strong>rememberStoredFields</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Records which properties have a value in the database.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_save">
         <div class="location">in <a href="../../Core/Model.html#method_save">
-<abbr title="Core\Model">Model</abbr></a> at line 485</div>
+<abbr title="Core\Model">Model</abbr></a> at line 513</div>
         <code>                    bool
     <strong>save</strong>()
         </code>
@@ -4463,7 +4578,7 @@ we return false.</p></td>
                     <div class="method-item">
                     <h3 id="method__softDeleteParams">
         <div class="location">in <a href="../../Core/Model.html#method__softDeleteParams">
-<abbr title="Core\Model">Model</abbr></a> at line 526</div>
+<abbr title="Core\Model">Model</abbr></a> at line 555</div>
         <code>        static    protected        array
     <strong>_softDeleteParams</strong>(array $params)
         </code>
@@ -4507,7 +4622,7 @@ delete.</p></td>
                     <div class="method-item">
                     <h3 id="method_toOptions">
         <div class="location">in <a href="../../Core/Model.html#method_toOptions">
-<abbr title="Core\Model">Model</abbr></a> at line 568</div>
+<abbr title="Core\Model">Model</abbr></a> at line 597</div>
         <code>        static            array
     <strong>toOptions</strong>(string $valueField, string $labelField, array $conditions = [])
         </code>
@@ -4569,7 +4684,7 @@ name: toOptions('acl', 'acl'). For a typical lookup: toOptions('id', 'name').</p
                     <div class="method-item">
                     <h3 id="method_update">
         <div class="location">in <a href="../../Core/Model.html#method_update">
-<abbr title="Core\Model">Model</abbr></a> at line 591</div>
+<abbr title="Core\Model">Model</abbr></a> at line 620</div>
         <code>                    bool
     <strong>update</strong>(array $fields)
         </code>
@@ -4614,7 +4729,7 @@ we return false.</p></td>
                     <div class="method-item">
                     <h3 id="method_updateWhere">
         <div class="location">in <a href="../../Core/Model.html#method_updateWhere">
-<abbr title="Core\Model">Model</abbr></a> at line 621</div>
+<abbr title="Core\Model">Model</abbr></a> at line 650</div>
         <code>        static            int
     <strong>updateWhere</strong>(array $fields, array $params)
         </code>
@@ -4676,7 +4791,7 @@ Supports:</p>
                     <div class="method-item">
                     <h3 id="method_validationPassed">
         <div class="location">in <a href="../../Core/Model.html#method_validationPassed">
-<abbr title="Core\Model">Model</abbr></a> at line 631</div>
+<abbr title="Core\Model">Model</abbr></a> at line 660</div>
         <code>                    bool
     <strong>validationPassed</strong>()
         </code>
@@ -4710,7 +4825,7 @@ false if there is a failure.</p></td>
                     <div class="method-item">
                     <h3 id="method_validator">
         <div class="location">in <a href="../../Core/Model.html#method_validator">
-<abbr title="Core\Model">Model</abbr></a> at line 642</div>
+<abbr title="Core\Model">Model</abbr></a> at line 671</div>
         <code>                    void
     <strong>validator</strong>()
         </code>
@@ -4778,7 +4893,7 @@ called from within this class.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_calcRetryDelay">
-        <div class="location">at line 92</div>
+        <div class="location">at line 101</div>
         <code>        static        private    int
     <strong>calcRetryDelay</strong>(<a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job, array|null $payload)
         </code>
@@ -4825,7 +4940,7 @@ called from within this class.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_exceptionMessaging">
-        <div class="location">at line 121</div>
+        <div class="location">at line 130</div>
         <code>        static            void
     <strong>exceptionMessaging</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a> $e, array $queueJob)
         </code>
@@ -4872,7 +4987,7 @@ called from within this class.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_failedAt">
-        <div class="location">at line 148</div>
+        <div class="location">at line 157</div>
         <code>        static        private    string
     <strong>failedAt</strong>()
         </code>
@@ -4904,7 +5019,7 @@ called from within this class.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findFirstWithLock">
-        <div class="location">at line 159</div>
+        <div class="location">at line 168</div>
         <code>        static        private    <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a>|null
     <strong>findFirstWithLock</strong>(string $queueName)
         </code>
@@ -4946,7 +5061,7 @@ called from within this class.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findJob">
-        <div class="location">at line 176</div>
+        <div class="location">at line 185</div>
         <code>        static        private    <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a>|null
     <strong>findJob</strong>(array $queueJob)
         </code>
@@ -4988,7 +5103,7 @@ called from within this class.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findQueueByName">
-        <div class="location">at line 190</div>
+        <div class="location">at line 199</div>
         <code>        static            <abbr title="Core\Models\object|bool">object|bool</abbr>
     <strong>findQueueByName</strong>(string $name)
         </code>
@@ -5031,7 +5146,7 @@ particular queue.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_hasExceededMaxAttempts">
-        <div class="location">at line 201</div>
+        <div class="location">at line 210</div>
         <code>        static        private    bool
     <strong>hasExceededMaxAttempts</strong>(<a href="../../Core/DB.html"><abbr title="Core\DB">DB</abbr></a> $db, <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job)
         </code>
@@ -5078,7 +5193,7 @@ particular queue.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_isQueueableClass">
-        <div class="location">at line 223</div>
+        <div class="location">at line 232</div>
         <code>        static        private    bool
     <strong>isQueueableClass</strong>(mixed $jobClass)
         </code>
@@ -5121,7 +5236,7 @@ Otherwise, we return false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_maxAttempts">
-        <div class="location">at line 233</div>
+        <div class="location">at line 242</div>
         <code>        static        private    int
     <strong>maxAttempts</strong>(array $payload)
         </code>
@@ -5162,8 +5277,53 @@ Otherwise, we return false.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_recoverInterrupted">
+        <div class="location">at line 255</div>
+        <code>        static            int
+    <strong>recoverInterrupted</strong>(string $queueName)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Makes jobs available again when the worker that was running them was killed
+or the server lost power.  These do not count as an attempt since the job
+did not fail.  A job that is interrupted too many times is marked as failed
+because it may be the reason that the worker stops.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$queueName</td>
+                <td><p>The name of the queue.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>int</td>
+            <td><p>The number of jobs that are available again.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_releaseReservation">
-        <div class="location">at line 244</div>
+        <div class="location">at line 301</div>
         <code>        static            void
     <strong>releaseReservation</strong>(int $jobId)
         </code>
@@ -5205,8 +5365,82 @@ skips null values, so the field is updated directly.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_reserved">
+        <div class="location">at line 315</div>
+        <code>        static            array
+    <strong>reserved</strong>(string|null $queueName = null)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Finds jobs that were started and have not finished or failed.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string|null</td>
+                <td>$queueName</td>
+                <td><p>The name of the queue, or null for all queues.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td><p>The jobs.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_reservedBy">
+        <div class="location">at line 329</div>
+        <code>                    array|null
+    <strong>reservedBy</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Information about the worker that reserved the job.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array|null</td>
+            <td><p>The information, or null if there is none.</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_reservedAt">
-        <div class="location">at line 258</div>
+        <div class="location">at line 343</div>
         <code>        static        private    <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a>
     <strong>reservedAt</strong>(<a href="../../Core/DB.html"><abbr title="Core\DB">DB</abbr></a> $db, <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job)
         </code>
@@ -5216,7 +5450,8 @@ skips null values, so the field is updated directly.</p></p>
             
 
         <div class="method-description">
-                            <p><p>Updates reserved_at field.</p></p>                        
+                            <p><p>Updates reserved_at field and locks the job so that other workers can tell
+if this one stops.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -5253,7 +5488,7 @@ skips null values, so the field is updated directly.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_reserveNext">
-        <div class="location">at line 294</div>
+        <div class="location">at line 383</div>
         <code>        static            <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a>|null
     <strong>reserveNext</strong>(string $queueName)
         </code>
@@ -5315,7 +5550,7 @@ was found at this time.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_resolveBackoffDelay">
-        <div class="location">at line 323</div>
+        <div class="location">at line 418</div>
         <code>        static        private    int
     <strong>resolveBackoffDelay</strong>(mixed $backoff, <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job)
         </code>
@@ -5362,7 +5597,7 @@ was found at this time.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_setAvailableAt">
-        <div class="location">at line 339</div>
+        <div class="location">at line 434</div>
         <code>        static        private    void
     <strong>setAvailableAt</strong>(int $delay, <a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job)
         </code>
@@ -5408,8 +5643,50 @@ was found at this time.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_unlock">
+        <div class="location">at line 445</div>
+        <code>        static            void
+    <strong>unlock</strong>(int $jobId)
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Removes the lock for a job that was reserved by this process.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$jobId</td>
+                <td><p>The id of the job.</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_updateAttempts">
-        <div class="location">at line 350</div>
+        <div class="location">at line 457</div>
         <code>        static        private    void
     <strong>updateAttempts</strong>(<a href="../../Core/Models/Queue.html"><abbr title="Core\Models\Queue">Queue</abbr></a> $job)
         </code>

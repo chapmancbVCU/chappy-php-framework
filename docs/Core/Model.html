@@ -232,6 +232,16 @@ extendability.</p></p>                    </div>
                 <td></td>
             </tr>
                     <tr>
+                <td class="type" id="property__storedFields">
+                                                            private                    <abbr title="Core\array&lt;int,string&gt;">array&lt;int,string&gt;</abbr>
+                                                                                
+                                    </td>
+                <td>$_storedFields</td>
+                <td class="last"><p>Names of the properties that had a value when the record was loaded or last
+saved.  Used to find out which fields were changed to null.</p></td>
+                <td></td>
+            </tr>
+                    <tr>
                 <td class="type" id="property__modelName">
                                         protected                                        string
                                                                                 
@@ -936,7 +946,10 @@ is a wrapper function for the DB::count function.</p></p>                </div>
                 <div class="col-md-8">
                     <a href="#method_getColumnsForSave">getColumnsForSave</a>()
         
-                                            <p><p>Gets an associative array of field values for insert or updating.</p></p>                </div>
+                                            <p><p>Gets an associative array of field values for insert or updating.  A null
+is only included when the field had a value before.  Otherwise, columns
+that were not loaded would be erased, and new records would not use the
+default values from the database.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -1096,6 +1109,16 @@ the value of the field's name attribute, an array of validators, and
 a value for how you want the name of the field represented in error
 messages.  If this value is not provided then the name attribute is
 used in messaging.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_rememberStoredFields">rememberStoredFields</a>()
+        
+                                            <p><p>Records which properties have a value in the database.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -2979,7 +3002,7 @@ by every browser and by Chappy's JavaScript datetime utilities.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_jsonSerialize">
-        <div class="location">at line 395</div>
+        <div class="location">at line 413</div>
         <code>                    mixed
     <strong>jsonSerialize</strong>()
         </code>
@@ -3102,7 +3125,7 @@ protected and private properties are excluded.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location">at line 66</div>
+        <div class="location">at line 73</div>
         <code>                    
     <strong>__construct</strong>()
         </code>
@@ -3125,7 +3148,7 @@ protected and private properties are excluded.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_afterDelete">
-        <div class="location">at line 76</div>
+        <div class="location">at line 85</div>
         <code>                    void
     <strong>afterDelete</strong>()
         </code>
@@ -3157,7 +3180,7 @@ protected and private properties are excluded.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_afterSave">
-        <div class="location">at line 83</div>
+        <div class="location">at line 92</div>
         <code>                    void
     <strong>afterSave</strong>()
         </code>
@@ -3189,7 +3212,7 @@ protected and private properties are excluded.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_assign">
-        <div class="location">at line 101</div>
+        <div class="location">at line 110</div>
         <code>                    <a href="../Core/Model.html"><abbr title="Core\Model">Model</abbr></a>
     <strong>assign</strong>(array $params, array $list = [], string $assignmentFilter = self::BLACKLIST)
         </code>
@@ -3249,7 +3272,7 @@ rejected and everything else is assignable (fail-open).</li>
             </div>
                     <div class="method-item">
                     <h3 id="method_beforeDelete">
-        <div class="location">at line 134</div>
+        <div class="location">at line 143</div>
         <code>                    void
     <strong>beforeDelete</strong>()
         </code>
@@ -3281,7 +3304,7 @@ rejected and everything else is assignable (fail-open).</li>
             </div>
                     <div class="method-item">
                     <h3 id="method_beforeSave">
-        <div class="location">at line 141</div>
+        <div class="location">at line 150</div>
         <code>                    void
     <strong>beforeSave</strong>()
         </code>
@@ -3313,7 +3336,7 @@ rejected and everything else is assignable (fail-open).</li>
             </div>
                     <div class="method-item">
                     <h3 id="method_count">
-        <div class="location">at line 149</div>
+        <div class="location">at line 158</div>
         <code>        static            int
     <strong>count</strong>()
         </code>
@@ -3346,7 +3369,7 @@ is a wrapper function for the DB::count function.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_data">
-        <div class="location">at line 158</div>
+        <div class="location">at line 167</div>
         <code>                    <a target="_blank" rel="noopener" href="https://www.php.net/stdClass">stdClass</a>
     <strong>data</strong>()
         </code>
@@ -3378,7 +3401,7 @@ is a wrapper function for the DB::count function.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_delete">
-        <div class="location">at line 179</div>
+        <div class="location">at line 188</div>
         <code>                    bool
     <strong>delete</strong>()
         </code>
@@ -3411,7 +3434,7 @@ return false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getColumns">
-        <div class="location">at line 201</div>
+        <div class="location">at line 210</div>
         <code>        static            array
     <strong>getColumns</strong>()
         </code>
@@ -3444,7 +3467,7 @@ from a database table.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getColumnsForSave">
-        <div class="location">at line 211</div>
+        <div class="location">at line 223</div>
         <code>                    array
     <strong>getColumnsForSave</strong>()
         </code>
@@ -3454,7 +3477,10 @@ from a database table.</p></td>
             
 
         <div class="method-description">
-                            <p><p>Gets an associative array of field values for insert or updating.</p></p>                        
+                            <p><p>Gets an associative array of field values for insert or updating.  A null
+is only included when the field had a value before.  Otherwise, columns
+that were not loaded would be erased, and new records would not use the
+default values from the database.</p></p>                        
         </div>
         <div class="tags">
             
@@ -3477,7 +3503,7 @@ from model object.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getDb">
-        <div class="location">at line 240</div>
+        <div class="location">at line 258</div>
         <code>        static            <a href="../Core/DB.html"><abbr title="Core\DB">DB</abbr></a>
     <strong>getDb</strong>()
         </code>
@@ -3509,7 +3535,7 @@ from model object.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getErrorMessages">
-        <div class="location">at line 253</div>
+        <div class="location">at line 271</div>
         <code>                    array
     <strong>getErrorMessages</strong>()
         </code>
@@ -3542,7 +3568,7 @@ validation.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method__fetchStyleParams">
-        <div class="location">at line 263</div>
+        <div class="location">at line 281</div>
         <code>        static    protected        array
     <strong>_fetchStyleParams</strong>(array $params)
         </code>
@@ -3584,7 +3610,7 @@ validation.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_find">
-        <div class="location">at line 277</div>
+        <div class="location">at line 295</div>
         <code>        static            <abbr title="Core\array|bool">array|bool</abbr>
     <strong>find</strong>(array $params = [])
         </code>
@@ -3627,7 +3653,7 @@ the table in our database.  The default value is an empty array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_findAllByUserId">
-        <div class="location">at line 293</div>
+        <div class="location">at line 311</div>
         <code>        static            array
     <strong>findAllByUserId</strong>(int $user_id, array $params = [])
         </code>
@@ -3675,7 +3701,7 @@ default value is an empty array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_findById">
-        <div class="location">at line 310</div>
+        <div class="location">at line 328</div>
         <code>        static            <abbr title="Core\object|bool">object|bool</abbr>
     <strong>findById</strong>(int $id)
         </code>
@@ -3717,7 +3743,7 @@ default value is an empty array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_findByTable">
-        <div class="location">at line 326</div>
+        <div class="location">at line 344</div>
         <code>        static            <abbr title="Core\array|bool">array|bool</abbr>
     <strong>findByTable</strong>(string $table, array $params = [])
         </code>
@@ -3767,7 +3793,7 @@ selecting from related tables).</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findFirst">
-        <div class="location">at line 342</div>
+        <div class="location">at line 360</div>
         <code>        static            <abbr title="Core\object|bool">object|bool</abbr>
     <strong>findFirst</strong>(array $params = [])
         </code>
@@ -3810,7 +3836,7 @@ the table in our database.  The default value is an empty array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_findTotal">
-        <div class="location">at line 357</div>
+        <div class="location">at line 375</div>
         <code>        static            int
     <strong>findTotal</strong>(array $params = [])
         </code>
@@ -3854,7 +3880,7 @@ the table in our database.  The default value is an empty array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_insert">
-        <div class="location">at line 372</div>
+        <div class="location">at line 390</div>
         <code>                    bool
     <strong>insert</strong>(array $fields)
         </code>
@@ -3897,7 +3923,7 @@ use to populate a database record.  The default value is an empty array.</p></td
             </div>
                     <div class="method-item">
                     <h3 id="method_isNew">
-        <div class="location">at line 384</div>
+        <div class="location">at line 402</div>
         <code>                    bool
     <strong>isNew</strong>()
         </code>
@@ -3930,7 +3956,7 @@ return false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_onConstruct">
-        <div class="location">at line 417</div>
+        <div class="location">at line 435</div>
         <code>                    void
     <strong>onConstruct</strong>()
         </code>
@@ -3962,7 +3988,7 @@ return false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_populateObjData">
-        <div class="location">at line 425</div>
+        <div class="location">at line 443</div>
         <code>            protected        void
     <strong>populateObjData</strong>(<abbr title="Core\array|object">array|object</abbr> $result)
         </code>
@@ -4004,7 +4030,7 @@ return false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_query">
-        <div class="location">at line 440</div>
+        <div class="location">at line 458</div>
         <code>                    <a href="../Core/DB.html"><abbr title="Core\DB">DB</abbr></a>
     <strong>query</strong>(string $sql, array $bind = [])
         </code>
@@ -4052,7 +4078,7 @@ The default value is an empty array.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_runValidation">
-        <div class="location">at line 462</div>
+        <div class="location">at line 480</div>
         <code>                    void
     <strong>runValidation</strong>(<abbr title="Core\bool|string">bool|string</abbr> $param, array $validators = [], string|null $fieldName = null)
         </code>
@@ -4113,8 +4139,40 @@ error message.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_rememberStoredFields">
+        <div class="location">at line 501</div>
+        <code>                private    void
+    <strong>rememberStoredFields</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+    
+            
+
+        <div class="method-description">
+                            <p><p>Records which properties have a value in the database.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_save">
-        <div class="location">at line 485</div>
+        <div class="location">at line 513</div>
         <code>                    bool
     <strong>save</strong>()
         </code>
@@ -4148,7 +4206,7 @@ we return false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method__softDeleteParams">
-        <div class="location">at line 526</div>
+        <div class="location">at line 555</div>
         <code>        static    protected        array
     <strong>_softDeleteParams</strong>(array $params)
         </code>
@@ -4191,7 +4249,7 @@ delete.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_toOptions">
-        <div class="location">at line 568</div>
+        <div class="location">at line 597</div>
         <code>        static            array
     <strong>toOptions</strong>(string $valueField, string $labelField, array $conditions = [])
         </code>
@@ -4252,7 +4310,7 @@ name: toOptions('acl', 'acl'). For a typical lookup: toOptions('id', 'name').</p
             </div>
                     <div class="method-item">
                     <h3 id="method_update">
-        <div class="location">at line 591</div>
+        <div class="location">at line 620</div>
         <code>                    bool
     <strong>update</strong>(array $fields)
         </code>
@@ -4296,7 +4354,7 @@ we return false.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_updateWhere">
-        <div class="location">at line 621</div>
+        <div class="location">at line 650</div>
         <code>        static            int
     <strong>updateWhere</strong>(array $fields, array $params)
         </code>
@@ -4357,7 +4415,7 @@ Supports:</p>
             </div>
                     <div class="method-item">
                     <h3 id="method_validationPassed">
-        <div class="location">at line 631</div>
+        <div class="location">at line 660</div>
         <code>                    bool
     <strong>validationPassed</strong>()
         </code>
@@ -4390,7 +4448,7 @@ false if there is a failure.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_validator">
-        <div class="location">at line 642</div>
+        <div class="location">at line 671</div>
         <code>                    void
     <strong>validator</strong>()
         </code>
